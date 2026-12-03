@@ -1,0 +1,174 @@
+# PaperFlow 分类体系（可编辑）
+#
+# 说明
+# ----
+# 1. 本文件是**分类的唯一事实来源**。模型只能从这个体系里选分类，
+#    不允许自由发明一级/二级分类（见 app/classification/classifier.py）。
+# 2. 层级不限深度：children 可以继续嵌套。分类输出取路径上的前三级
+#    （l1 / l2 / l3），更深层级仍会写入详情但不在表格中展示。
+# 3. `id` 必须全局唯一且保持稳定（改名可以，改 id 会让历史记录失联）。
+# 4. `aliases` 用于容忍模型的不同写法（大小写、缩写、同义词）。
+# 5. 想新增方向时，在对应父级下追加 children 即可，无需改代码。
+#
+# 修改后建议执行：python -m app.classification.run_classification --taxonomy
+# 以确认体系能被正确解析。
+
+version: "1.0"
+name: PaperFlow 默认分类体系
+
+categories:
+  - id: machine-learning
+    name: Machine Learning
+    aliases: [ML, 机器学习]
+    description: 机器学习方法与理论研究
+    children:
+      - id: supervised-learning
+        name: Supervised Learning
+        aliases: [监督学习]
+        description: 有监督的预测与分类回归
+      - id: unsupervised-learning
+        name: Unsupervised Learning
+        aliases: [无监督学习, 自监督学习]
+        description: 聚类、降维、自监督表示学习
+      - id: reinforcement-learning
+        name: Reinforcement Learning
+        aliases: [RL, 强化学习]
+        description: 基于奖励信号的序贯决策
+      - id: deep-learning
+        name: Deep Learning
+        aliases: [DL, 深度学习, 神经网络]
+        description: 深度神经网络方法
+        children:
+          - id: cnn
+            name: CNN
+            aliases: [Convolutional Neural Network, 卷积神经网络]
+            description: 卷积神经网络
+          - id: transformer
+            name: Transformer
+            aliases: [注意力机制, Attention, Self-Attention]
+            description: 基于自注意力的架构
+          - id: multimodal-learning
+            name: Multimodal Learning
+            aliases: [多模态学习, 多模态融合, Multimodal Fusion, 跨模态]
+            description: 多模态表示、对齐与融合
+
+  - id: information-retrieval
+    name: Information Retrieval
+    aliases: [IR, 信息检索]
+    description: 检索与排序
+    children:
+      - id: dense-retrieval
+        name: Dense Retrieval
+        aliases: [稠密检索, 向量检索, Dense Passage Retrieval]
+        description: 基于向量表示的检索
+      - id: reranking
+        name: Reranking
+        aliases: [重排序, 重排]
+        description: 检索结果重排序
+      - id: rag
+        name: RAG
+        aliases: [Retrieval-Augmented Generation, 检索增强生成]
+        description: 检索增强的生成式系统
+
+  - id: optimization
+    name: Optimization
+    aliases: [优化]
+    description: 优化理论与算法
+    children:
+      - id: evolutionary-algorithms
+        name: Evolutionary Algorithms
+        aliases: [进化算法, 遗传算法, Genetic Algorithm]
+        description: 基于种群演化的优化
+      - id: swarm-intelligence
+        name: Swarm Intelligence
+        aliases: [群智能, 粒子群, PSO]
+        description: 群体智能优化
+      - id: convex-optimization
+        name: Convex Optimization
+        aliases: [凸优化]
+        description: 凸优化理论与求解
+
+  - id: statistics
+    name: Statistics
+    aliases: [统计, 统计学]
+    description: 统计方法与概率建模
+    children:
+      - id: statistical-learning
+        name: Statistical Learning
+        aliases: [统计学习]
+        description: 统计学习理论
+      - id: bayesian-methods
+        name: Bayesian Methods
+        aliases: [贝叶斯方法, 贝叶斯推断, Bayesian Inference]
+        description: 贝叶斯建模与推断
+      - id: data-fusion
+        name: Data Fusion
+        aliases: [数据融合, 信息融合]
+        description: 多源数据融合
+
+  - id: natural-language-processing
+    name: Natural Language Processing
+    aliases: [NLP, 自然语言处理]
+    description: 自然语言处理
+    children:
+      - id: machine-translation
+        name: Machine Translation
+        aliases: [机器翻译, MT]
+        description: 自动翻译
+      - id: language-modeling
+        name: Language Modeling
+        aliases: [语言建模, 大语言模型, LLM]
+        description: 语言模型与预训练
+
+  - id: computer-vision
+    name: Computer Vision
+    aliases: [CV, 计算机视觉]
+    description: 视觉感知与理解
+    children:
+      - id: image-classification
+        name: Image Classification
+        aliases: [图像分类]
+        description: 图像级分类识别
+      - id: vision-language
+        name: Vision-Language
+        aliases: [视觉语言, 图文匹配, VLM]
+        description: 视觉与语言联合建模
+
+# ---------------------------------------------------------------------------
+# 标签词表（可选）
+#   - method_tags：方法标签的受控词表，命中则规范化为标准写法（source=controlled）
+#   - application_domains：应用领域词表，用于归一化模型输出
+#   - 未命中的标签仍会保留，但标记 source=free，便于后续治理
+# ---------------------------------------------------------------------------
+method_tags:
+  - Transformer
+  - Attention
+  - CNN
+  - RNN
+  - LSTM
+  - GAN
+  - Diffusion Model
+  - Contrastive Learning
+  - Self-Supervised Learning
+  - Fine-tuning
+  - LoRA
+  - Prompt Engineering
+  - Knowledge Distillation
+  - Reinforcement Learning from Human Feedback
+  - Mixture of Experts
+  - Retrieval-Augmented Generation
+  - Cross-Attention
+  - Knowledge Graph
+
+application_domains:
+  - Natural Language Processing
+  - Computer Vision
+  - Speech
+  - Multimodal
+  - Recommendation
+  - Information Retrieval
+  - Healthcare
+  - Finance
+  - Education
+  - Robotics
+  - Scientific Research

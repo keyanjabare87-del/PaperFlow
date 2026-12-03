@@ -1,0 +1,1484 @@
+app:
+  description: PaperFlow 科研助手——论文发现 / 自动化处理 / 任务中心 / 文献库 / RAG 问答 / 库内重算。全部业务由 PaperFlow FastAPI 承担，Dify 只做交互与路由。
+  icon: 📚
+  icon_background: '#E0F2FE'
+  mode: advanced-chat
+  name: PaperFlow 科研助手
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.2.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: PaperFlow FastAPI 地址（Dify 容器内访问宿主机）
+    id: env-paperflow-url
+    name: PAPERFLOW_API_URL
+    selector:
+    - env
+    - PAPERFLOW_API_URL
+    value: http://host.docker.internal:8600
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+    opening_statement: 我是 PaperFlow 科研助手，可以：① 检索学术论文（论文发现）；② 一键“检索→下载→解析→分类→入库”； ③ 查询任务进度；④ 浏览本地文献库；⑤ 基于文献库原文回答问题（带页码引文）； ⑥ 对库内论文重新解析/重新分类。试试：**“搜索 2023 年以后的多模态对齐论文”**。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      configs: []
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 搜索 2023 年以后的多模态对齐论文
+    - 文献库里有哪些综述？
+    - 任务进度如何？
+    - Attention 论文的优化器是什么？
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: question-classifier
+      id: edge-start-intent
+      source: node_start
+      sourceHandle: source
+      target: node_intent
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: code
+      id: edge-intent-qa
+      source: node_intent
+      sourceHandle: '1'
+      target: code_qa_body
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-qa-http
+      source: code_qa_body
+      sourceHandle: source
+      target: http_qa
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-qa-render
+      source: http_qa
+      sourceHandle: source
+      target: code_render_qa
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-qa-ans
+      source: code_render_qa
+      sourceHandle: source
+      target: ans_qa
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: llm
+      id: edge-intent-search
+      source: node_intent
+      sourceHandle: '2'
+      target: llm_extract_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: code
+      id: edge-search-body
+      source: llm_extract_search
+      sourceHandle: source
+      target: code_search_body
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-search-http
+      source: code_search_body
+      sourceHandle: source
+      target: http_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-search-render
+      source: http_search
+      sourceHandle: source
+      target: code_render_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-search-ans
+      source: code_render_search
+      sourceHandle: source
+      target: ans_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: llm
+      id: edge-intent-pipeline
+      source: node_intent
+      sourceHandle: '3'
+      target: llm_extract_pipeline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: code
+      id: edge-pipeline-body
+      source: llm_extract_pipeline
+      sourceHandle: source
+      target: code_pipeline_body
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-pipeline-http
+      source: code_pipeline_body
+      sourceHandle: source
+      target: http_pipeline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-pipeline-render
+      source: http_pipeline
+      sourceHandle: source
+      target: code_render_pipeline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-pipeline-ans
+      source: code_render_pipeline
+      sourceHandle: source
+      target: ans_pipeline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: code
+      id: edge-intent-tasks
+      source: node_intent
+      sourceHandle: '4'
+      target: code_tasks_path
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-tasks-http
+      source: code_tasks_path
+      sourceHandle: source
+      target: http_tasks
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-tasks-render
+      source: http_tasks
+      sourceHandle: source
+      target: code_render_tasks
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-tasks-ans
+      source: code_render_tasks
+      sourceHandle: source
+      target: ans_tasks
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: llm
+      id: edge-intent-library
+      source: node_intent
+      sourceHandle: '5'
+      target: llm_extract_library
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: code
+      id: edge-library-path
+      source: llm_extract_library
+      sourceHandle: source
+      target: code_library_path
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-library-http
+      source: code_library_path
+      sourceHandle: source
+      target: http_library
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-library-render
+      source: http_library
+      sourceHandle: source
+      target: code_render_library
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-library-ans
+      source: code_render_library
+      sourceHandle: source
+      target: ans_library
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: code
+      id: edge-intent-compare
+      source: node_intent
+      sourceHandle: '7'
+      target: code_compare_body
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-compare-http
+      source: code_compare_body
+      sourceHandle: source
+      target: http_compare
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-compare-render
+      source: http_compare
+      sourceHandle: source
+      target: code_render_compare
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-compare-ans
+      source: code_render_compare
+      sourceHandle: source
+      target: ans_compare
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: question-classifier
+        targetType: llm
+      id: edge-intent-action
+      source: node_intent
+      sourceHandle: '6'
+      target: llm_extract_action
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: code
+      id: edge-action-path
+      source: llm_extract_action
+      sourceHandle: source
+      target: code_library_action
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: http-request
+      id: edge-action-http
+      source: code_library_action
+      sourceHandle: source
+      target: http_library_action
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: http-request
+        targetType: code
+      id: edge-action-render
+      source: http_library_action
+      sourceHandle: source
+      target: code_render_action
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: code
+        targetType: answer
+      id: edge-action-ans
+      source: code_render_action
+      sourceHandle: source
+      target: ans_action
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - id: edge-intent-dashboard
+      source: node_intent
+      sourceHandle: '9'
+      target: http_dashboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    - id: edge-dashboard-http
+      source: http_dashboard
+      sourceHandle: source
+      target: code_render_dashboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    - id: edge-dashboard-render
+      source: code_render_dashboard
+      sourceHandle: source
+      target: ans_dashboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    - id: edge-intent-models
+      source: node_intent
+      sourceHandle: '8'
+      target: http_models
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    - id: edge-models-http
+      source: http_models
+      sourceHandle: source
+      target: code_render_models
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    - id: edge-models-render
+      source: code_render_models
+      sourceHandle: source
+      target: ans_models
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      data:
+        isInIteration: false
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 90
+      id: node_start
+      position:
+        x: 40
+        y: 380
+      type: custom
+      width: 244
+    - data:
+        classes:
+        - id: '1'
+          name: 论文问答：针对本地文献库里已有论文的内容提问（方法/实验/结论/优化器等）
+        - id: '2'
+          name: 论文发现：搜索外部学术论文，想看看领域里有什么新论文
+        - id: '3'
+          name: 流水线处理：自动下载开放 PDF、解析、分类、保存到文献库
+        - id: '4'
+          name: 任务中心：查询提交过的任务进度、状态、结果或取消任务
+        - id: '5'
+          name: 文献库浏览：查看本地文献库列表、按条件筛选、查看某篇论文详情/分析报告/分类标签
+        - id: '6'
+          name: 库内重算：对库里某篇论文重新解析、重新分析或重新分类
+        - id: '7'
+          name: 论文比较：对比两篇或多篇库内论文的异同，生成比较报告
+        - id: '8'
+          name: 模型设置：查看当前默认模型、任务级模型绑定、供应商能力，或想配置/切换模型
+        - id: '9'
+          name: 首页概览：查看论文总数、索引状态、任务概况、模型调用量等整体统计
+        desc: 九类科研操作的路由
+        instructions: 根据用户输入判断属于哪一类。判别要点：提到“搜论文/找论文/最近有什么”→ 论文发现； 提到“下载/解析/入库/自动处理/流水线”→ 流水线处理；提到“任务/进度/还在跑吗”→ 任务中心； 提到“文献库/我的库/库里有什么/详情/分析报告”→ 文献库浏览； 提到“重新解析/重新分类/重新分析”→ 库内重算； 提到“比较/对比/差异/异同”且给出两个以上 P- 论文 ID → 论文比较； 对论文内容本身提问（多少层/什么优化器/结论是什么）→ 论文问答。无法判断时选论文问答。 提到“当前模型/默认模型/配置模型/换模型/任务绑定/API Key/供应商/用量”→ 模型设置； 提到“概览/首页/总览/统计/多少篇论文/索引了多少”→ 首页概览。
+        model:
+          completion_params:
+            num_predict: 200
+            temperature: 0
+          mode: chat
+          name: qwen3:4b
+          provider: langgenius/ollama/ollama
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 意图分类
+        topic_selection: false
+        type: question-classifier
+      height: 250
+      id: node_intent
+      position:
+        x: 340
+        y: 380
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\n\n\ndef main(question: str) -> dict:\n    body = {\"question\": (question or \"\").strip(), \"top_k\": 6}\n    m = re.search(r\"P-[0-9a-f]{12}\", question or \"\")\n    if m:\n        body[\"paper_id\"] = m.group(0)\n    # 用户显式写了 cfg-xxx 时，本次问答使用该模型配置（不改变全局默认）\n    cfg = re.search(r\"cfg-[a-z0-9]{6,}\", question or \"\")\n    if cfg:\n        body[\"model_config_id\"] = cfg.group(0)\n    return {\"body\": json.dumps(body, ensure_ascii=False)}\n"
+        code_language: python3
+        desc: 问题 + 可选的 P- 论文限定
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: 构造问答请求
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: question
+      height: 160
+      id: code_qa_body
+      position:
+        x: 640
+        y: 80
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{{#code_qa_body.body#}}'
+          type: json
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 180
+          write: 10
+        title: 调用 RAG 问答
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/qa'
+        variables: []
+      height: 140
+      id: http_qa
+      position:
+        x: 940
+        y: 80
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"问答失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    if not d.get(\"answerable\"):\n        return {\"result\": \"**未找到依据**\\n\\n%s\\n\\n（文献库中没有足以回答该问题的原文证据。）\" % d.get(\"reason\", \"\")}\n    lines = [\"**AI 回答**\", \"\", d.get(\"answer\", \"\"), \"\", \"**依据（原文引文）**\", \"\"]\n    for c in d.get(\"citations\") or []:\n        lines.append('- 《%s》第 %s 页：\"%s\"' % (c.get(\"title\") or \"未知\", c.get(\"page\"), (c.get(\"quote\") or \"\")[:220]))\n    if d.get(\"inference_count\"):\n        lines.append(\"\")\n        lines.append(\"（另有 %d 条推断未采信；回答仅基于通过原文核验的证据。）\" % d[\"inference_count\"])\n    return {\"result\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染问答
+        type: code
+        variables:
+        - value_selector:
+          - http_qa
+          - body
+          variable: api_response
+      height: 200
+      id: code_render_qa
+      position:
+        x: 1240
+        y: 80
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_qa.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：问答
+        type: answer
+        variables: []
+      height: 110
+      id: ans_qa
+      position:
+        x: 1540
+        y: 80
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            num_predict: 300
+            temperature: 0
+          mode: chat
+          name: qwen3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: sys-extract-search
+          role: system
+          text: '你是检索参数提取器。从用户输入中提取检索条件，只输出一个 JSON 对象，不要输出任何解释：
+
+            {"query":"检索主题","year_start":起始年份或null,"year_end":结束年份或null,"authors":["作者"],"venue":"期刊或会议或null","sources":["arxiv"|"openalex"|"crossref"|"semantic_scholar"],"limit":数量}
+
+            规则：query 必填（把用户描述压缩成学术检索主题短语，保留原语言）；
+
+            authors 保留用户写的作者名（中文就写中文），未提到则为空数组；
+
+            venue 是期刊/会议名，未提到为 null；
+
+            sources 只在用户明确指定数据源时填写（如“只用 arXiv”），未提到为空数组表示全部源；
+
+            没提到的字段用 null / 空数组；limit 默认 8，最大 50。
+
+            示例输入：“搜索 2023 年以后 LeCun 在多模态对齐的论文，要 5 篇，只看 arXiv”
+
+            示例输出：{"query":"multimodal alignment","year_start":2023,"year_end":null,"authors":["LeCun"],"venue":null,"sources":["arxiv"],"limit":5}
+
+            '
+        selected: false
+        structure_output_enabled: false
+        title: 提取检索参数
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 200
+      id: llm_extract_search
+      position:
+        x: 640
+        y: 320
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\n\nVALID_SOURCES = (\"arxiv\", \"openalex\", \"crossref\", \"semantic_scholar\")\n\n\ndef main(llm_output: str) -> dict:\n    text = (llm_output or \"\").strip()\n    m = re.search(r\"\\{.*\\}\", text, re.S)\n    payload = {}\n    if m:\n        try:\n            payload = json.loads(m.group(0))\n        except Exception:\n            payload = {}\n    query = str(payload.get(\"query\") or \"\").strip()\n    if not query:\n        return {\"body\": \"{}\"}\n    body = {\"query\": query, \"limit\": 8}\n    try:\n        body[\"limit\"] = max(1, min(int(payload.get(\"limit\") or 8), 50))\n    except Exception:\n        pass\n    for k in (\"year_start\", \"year_end\"):\n        v = payload.get(k)\n        if v not in (None, \"\", \"null\"):\n            try:\n                body[k] = int(v)\n            except Exception:\n                pass\n\n    authors = payload.get(\"authors\")\n    if isinstance(authors, list):\n        names = [str(x).strip() for x in\
+          \ authors if str(x).strip()]\n        if names:\n            body[\"authors\"] = names[:10]\n\n    venue = payload.get(\"venue\")\n    if venue not in (None, \"\", \"null\", \"None\"):\n        body[\"venue\"] = str(venue).strip()[:200]\n\n    sources = payload.get(\"sources\")\n    if isinstance(sources, list):\n        picked = [s for s in (str(x).strip().lower() for x in sources) if s in VALID_SOURCES]\n        if picked:\n            body[\"sources\"] = picked[:4]\n\n    return {\"body\": json.dumps(body, ensure_ascii=False)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: 构造检索请求
+        type: code
+        variables:
+        - value_selector:
+          - llm_extract_search
+          - text
+          variable: llm_output
+      height: 180
+      id: code_search_body
+      position:
+        x: 940
+        y: 320
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{{#code_search_body.body#}}'
+          type: json
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 90
+          write: 10
+        title: 调用论文检索
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/search'
+        variables: []
+      height: 140
+      id: http_search
+      position:
+        x: 1240
+        y: 320
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"检索失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    items = d.get(\"results\") or []\n    if not items:\n        return {\"result\": \"没有找到相关论文。建议换个主题表述，或放宽年份/来源限制。\"}\n    lines = [\"**论文发现（共 %d 条）**｜检索快照 %s\" % (len(items), d.get(\"search_id\", \"\")), \"\"]\n    for i, p in enumerate(items, 1):\n        authors = p.get(\"authors\") or []\n        if isinstance(authors, list):\n            authors = \", \".join(str(a) for a in authors[:4]) + (\" 等\" if len(authors) > 4 else \"\")\n        meta = []\n        if p.get(\"year\"):\n            meta.append(\"年份 %s\" % p[\"year\"])\n        if p.get(\"publication\"):\n            meta.append(str(p[\"publication\"\
+          ]))\n        if p.get(\"citation_count\") is not None:\n            meta.append(\"被引 %s\" % p[\"citation_count\"])\n        meta.append(\"开放获取\" if p.get(\"is_open_access\") else \"非 OA\")\n        meta.append(\"有 PDF\" if (p.get(\"pdf_url\") or p.get(\"arxiv_id\")) else \"暂无 PDF\")\n        lines.append(\"**%d. %s**\" % (i, p.get(\"title\") or \"\"))\n        lines.append(\"- 作者：%s\" % (authors or \"未知\"))\n        lines.append(\"- %s\" % \"｜\".join(str(x) for x in meta))\n        if p.get(\"doi\"):\n            lines.append(\"- DOI：%s\" % p[\"doi\"])\n        lines.append(\"- 候选ID：%s｜来源：%s\" % (p.get(\"paper_id\", \"\"), \",\".join(p.get(\"sources\") or [])))\n        abstract = (p.get(\"abstract\") or \"\").strip()\n        if abstract:\n            lines.append(\"- 摘要：%s…\" % abstract[:160])\n        lines.append(\"\")\n    lines.append(\"> 需要自动下载并分析入库？回复“**流水线处理 主题**”。\")\n    return {\"result\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染检索结果
+        type: code
+        variables:
+        - value_selector:
+          - http_search
+          - body
+          variable: api_response
+      height: 240
+      id: code_render_search
+      position:
+        x: 1540
+        y: 320
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_search.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：论文发现
+        type: answer
+        variables: []
+      height: 110
+      id: ans_search
+      position:
+        x: 1840
+        y: 320
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            num_predict: 300
+            temperature: 0
+          mode: chat
+          name: qwen3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: sys-extract-pipeline
+          role: system
+          text: "你是流水线参数提取器。从用户输入提取条件，只输出一个 JSON 对象：\n{\"query\":\"检索主题\",\"year_start\":null,\"year_end\":null,\"limit\":3,\n \"auto_download\":true,\"auto_analyze\":true,\"auto_classify\":true}\n规则：query 必填；用户说“只检索/先看看”→ 三个 auto 都为 false；\n说“下载但先不分析”→ auto_download=true 其余 false；\n默认全部 true。没提到的年份用 null。\n"
+        selected: false
+        structure_output_enabled: false
+        title: 提取流水线参数
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 200
+      id: llm_extract_pipeline
+      position:
+        x: 640
+        y: 620
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\n\ndef main(llm_output: str) -> dict:\n    text = (llm_output or \"\").strip()\n    m = re.search(r\"\\{.*\\}\", text, re.S)\n    payload = {}\n    if m:\n        try:\n            payload = json.loads(m.group(0))\n        except Exception:\n            payload = {}\n\n    def as_bool(v, default=True):\n        if isinstance(v, bool):\n            return v\n        s = str(v).strip().lower()\n        if s in (\"true\", \"1\", \"yes\", \"是\", \"y\"):\n            return True\n        if s in (\"false\", \"0\", \"no\", \"否\", \"n\"):\n            return False\n        return default\n\n    query = str(payload.get(\"query\") or \"\").strip()\n    if not query:\n        return {\"body\": \"{}\"}\n    try:\n        limit = max(1, min(int(payload.get(\"limit\") or 3), 20))\n    except Exception:\n        limit = 3\n    body = {\n        \"query\": query,\n        \"limit\": limit,\n        \"auto_download\": as_bool(payload.get(\"auto_download\"), True),\n      \
+          \  \"auto_analyze\": as_bool(payload.get(\"auto_analyze\"), True),\n        \"auto_classify\": as_bool(payload.get(\"auto_classify\"), True),\n    }\n    for k in (\"year_start\", \"year_end\"):\n        v = payload.get(k)\n        if v not in (None, \"\", \"null\"):\n            try:\n                body[k] = int(v)\n            except Exception:\n                pass\n    return {\"body\": json.dumps(body, ensure_ascii=False)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: 构造流水线请求
+        type: code
+        variables:
+        - value_selector:
+          - llm_extract_pipeline
+          - text
+          variable: llm_output
+      height: 200
+      id: code_pipeline_body
+      position:
+        x: 940
+        y: 620
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{{#code_pipeline_body.body#}}'
+          type: json
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 提交流水线
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/pipeline'
+        variables: []
+      height: 140
+      id: http_pipeline
+      position:
+        x: 1240
+        y: 620
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str, user_text: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"提交失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    tid = d.get(\"task_id\", \"\")\n    return {\n        \"result\": (\n            \"**流水线已提交**\\n\\n- 任务ID：%s\\n- 状态：%s\\n\\n\"\n            \"每篇论文约 1–2 分钟（下载 + 本地模型分析）。可以随时回复：“任务 %s 进度”或“任务中心”。\"\n            % (tid, d.get(\"status\", \"\"), tid)\n        )\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染提交结果
+        type: code
+        variables:
+        - value_selector:
+          - http_pipeline
+          - body
+          variable: api_response
+        - value_selector:
+          - sys
+          - query
+          variable: user_text
+      height: 180
+      id: code_render_pipeline
+      position:
+        x: 1540
+        y: 620
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_pipeline.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：流水线
+        type: answer
+        variables: []
+      height: 110
+      id: ans_pipeline
+      position:
+        x: 1840
+        y: 620
+      type: custom
+      width: 244
+    - data:
+        code: "import re\n\ndef main(user_text: str) -> dict:\n    t = (user_text or \"\").strip()\n    m = re.search(r\"task-[0-9a-f]{12}\", t)\n    if m:\n        return {\"path\": \"/\" + m.group(0)}\n    return {\"path\": \"?limit=10\"}\n"
+        code_language: python3
+        desc: 提到具体 task-id 则查单个，否则列最近 10 个
+        outputs:
+          path:
+            children: null
+            type: string
+        selected: false
+        title: 构造任务查询路径
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: user_text
+      height: 160
+      id: code_tasks_path
+      position:
+        x: 640
+        y: 920
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: ''
+          type: none
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 查询任务中心
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/tasks{{#code_tasks_path.path#}}'
+        variables: []
+      height: 140
+      id: http_tasks
+      position:
+        x: 940
+        y: 920
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\nSTAGE_EN = {\n    \"parse_query\": \"Understanding\", \"search_papers\": \"Searching\",\n    \"deduplicating\": \"Deduplicating\", \"filtering\": \"Filtering\",\n    \"review_candidates\": \"Review\", \"download_papers\": \"Downloading\",\n    \"analyzing\": \"Analyzing\", \"parsing\": \"Parsing\",\n    \"classify_papers\": \"Classifying\", \"save_to_library\": \"Saving\",\n    \"generate_summary\": \"Completed (Summary)\",\n}\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"查询失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    items = d.get(\"items\") if isinstance(d.get(\"items\"), list) else [d]\n    if not items:\n        return {\"result\": \"当前没有任务记录。\"}\n    mark = {\n        \"pending\": \"待执行\"\
+          , \"running\": \"运行中\", \"completed\": \"已完成\",\n        \"failed\": \"失败\", \"cancelled\": \"已取消\",\n    }\n    lines = [\"**任务中心**\", \"\"]\n    for t in items[:10]:\n        stage = t.get(\"stage\") or \"\"\n        stage_en = STAGE_EN.get(stage, stage or \"-\")\n        summary = t.get(\"result_summary\") or {}\n        counts = \"\"\n        if summary.get(\"success_count\") is not None:\n            counts = \"成功 %s / 失败 %s\" % (summary.get(\"success_count\"), summary.get(\"failure_count\"))\n        lines.append(\"**%s**（%s）\" % (t.get(\"task_id\", \"\"), t.get(\"kind\", \"\")))\n        lines.append(\"- 状态：%s｜阶段：%s\" % (\n            mark.get(t.get(\"status\"), t.get(\"status\")),\n            stage_en or \"-\",\n        ))\n        if t.get(\"duration\") is not None:\n            lines.append(\"- 耗时：%.0fs\" % t[\"duration\"])\n        if counts:\n            lines.append(\"- %s\" % counts)\n        if t.get(\"status\") == \"failed\" and t.get(\"error_message\"):\n    \
+          \        lines.append(\"- 错误：%s\" % t[\"error_message\"][:160])\n        lines.append(\"\")\n    lines.append(\"> 提交时返回的 task_id 可直接发给我查询单个任务详情；运行中的任务会随阶段推进自动更新。\")\n    # 单任务详情 + compare 完成 → 直接展开比较报告\n    if len(items) == 1:\n        t = items[0]\n        result = t.get(\"result\") or {}\n        if t.get(\"kind\") == \"compare\" and t.get(\"status\") == \"completed\" and result.get(\"markdown\"):\n            lines.append(\"\")\n            lines.append(result[\"markdown\"])\n    return {\"result\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染任务列表
+        type: code
+        variables:
+        - value_selector:
+          - http_tasks
+          - body
+          variable: api_response
+      height: 220
+      id: code_render_tasks
+      position:
+        x: 1240
+        y: 920
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_tasks.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：任务中心
+        type: answer
+        variables: []
+      height: 110
+      id: ans_tasks
+      position:
+        x: 1540
+        y: 920
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            num_predict: 200
+            temperature: 0
+          mode: chat
+          name: qwen3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: sys-extract-library
+          role: system
+          text: '你是文献库查询参数提取器。只输出一个 JSON 对象：
+
+            {"keyword":"标题或主题关键词或null","category":"领域分类或null","year":年份或null,"author":"作者名或null"}
+
+            规则：用户想看全部时字段都为 null；keyword 与 author 保留原语言（中文就输出中文）。
+
+            '
+        selected: false
+        structure_output_enabled: false
+        title: 提取文献库筛选条件
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 200
+      id: llm_extract_library
+      position:
+        x: 640
+        y: 1220
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\nfrom urllib.parse import quote\n\n\ndef main(llm_output: str, user_text: str) -> dict:\n    # 用户直接给了 P- 论文 ID 时，走详情接口\n    m = re.search(r\"P-[0-9a-f]{12}\", user_text or \"\")\n    if m:\n        return {\"path\": \"/\" + m.group(0)}\n    text = (llm_output or \"\").strip()\n    mm = re.search(r\"\\{.*\\}\", text, re.S)\n    payload = {}\n    if mm:\n        try:\n            payload = json.loads(mm.group(0))\n        except Exception:\n            payload = {}\n\n    def clean(v):\n        s = str(v or \"\").strip()\n        return \"\" if s.lower() in (\"\", \"null\", \"none\") else s\n\n    qs = []\n    kw = clean(payload.get(\"keyword\"))\n    if kw:\n        qs.append(\"keyword=\" + quote(kw))\n    cat = clean(payload.get(\"category\"))\n    if cat:\n        qs.append(\"category=\" + quote(cat))\n    y = payload.get(\"year\")\n    if y not in (None, \"\", \"null\"):\n        try:\n            qs.append(\"year=%d\" % int(y))\n        except Exception:\n\
+          \            pass\n    author = clean(payload.get(\"author\"))\n    if author:\n        qs.append(\"author=\" + quote(author))\n    qs += [\"page=1\", \"page_size=10\"]\n    return {\"path\": \"?\" + \"&\".join(qs)}\n"
+        code_language: python3
+        desc: 有 P- ID → 详情；否则列表 + 筛选
+        outputs:
+          path:
+            children: null
+            type: string
+        selected: false
+        title: 构造文献库请求路径
+        type: code
+        variables:
+        - value_selector:
+          - llm_extract_library
+          - text
+          variable: llm_output
+        - value_selector:
+          - sys
+          - query
+          variable: user_text
+      height: 200
+      id: code_library_path
+      position:
+        x: 940
+        y: 1220
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: ''
+          type: none
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 查询文献库
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/papers{{#code_library_path.path#}}'
+        variables: []
+      height: 140
+      id: http_library
+      position:
+        x: 1240
+        y: 1220
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"查询失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n\n    # ---- 详情形态 ----\n    if \"paper\" in d:\n        paper = d.get(\"paper\") or {}\n        analysis = d.get(\"analysis\") or {}\n        classification = d.get(\"classification\") or {}\n        tags = d.get(\"tags\") or {}\n        lines = [\"**论文详情**\", \"\", \"- 标题：%s\" % paper.get(\"title\"), \"- ID：%s\" % paper.get(\"paper_id\")]\n        lines.append(\"- 作者：%s\" % (paper.get(\"authors\") or \"未知\"))\n        lines.append(\"- 年份：%s｜页数：%s｜索引状态：%s\" % (paper.get(\"year\"), paper.get(\"total_pages\"), paper.get(\"index_status\")))\n        if paper.get(\"category\"):\n            lines.append(\"- 导入分类：%s\"\
+          \ % paper[\"category\"])\n        lines.append(\"\")\n        lines.append(\"**分析**：%s｜抽取字段 %s 个｜证据核验 %s/%s\"\n                     % (analysis.get(\"analysis_status\") or \"未分析\",\n                        analysis.get(\"filled_fields\", 0),\n                        analysis.get(\"evidence_passed\", 0), analysis.get(\"evidence_total\", 0)))\n        path = classification.get(\"path_names\")\n        if path:\n            lines.append(\"**自动分类**：%s（置信度 %s%s）\" % (\n                \" / \".join(path), classification.get(\"confidence\"),\n                \"，待人工确认\" if classification.get(\"needs_review\") else \"\"))\n        tag_items = tags.get(\"items\") if isinstance(tags, dict) else tags\n        if tag_items:\n            by_type = {}\n            for t in tag_items:\n                by_type.setdefault(t.get(\"tag_type\", \"\"), []).append(t.get(\"tag\", \"\"))\n            for ttype, names in by_type.items():\n                lines.append(\"- %s：%s\" % (ttype, \", \".join(names)))\n\
+          \        if analysis.get(\"error_message\"):\n            lines.append(\"- 分析告警：%s\" % str(analysis[\"error_message\"])[:150])\n        lines.append(\"\")\n        lines.append(\"> 可回复：“重新解析 %s”或“重新分类 %s”。\" % (paper.get(\"paper_id\"), paper.get(\"paper_id\")))\n        return {\"result\": \"\\n\".join(lines)}\n\n    # ---- 列表形态 ----\n    items = d.get(\"items\") or []\n    if not items:\n        return {\"result\": \"文献库中没有符合条件的论文。\"}\n    lines = [\"**文献库（共 %d 篇，本页 %d）**\" % (d.get(\"total\", len(items)), len(items)), \"\"]\n    for i, p in enumerate(items, 1):\n        lines.append(\"%d. **%s**\" % (i, p.get(\"title\") or \"\"))\n        lines.append(\"   - %s｜%s｜分类：%s｜索引：%s\" % (\n            p.get(\"paper_id\"), p.get(\"year\"), p.get(\"category\") or \"-\", p.get(\"index_status\")))\n    lines.append(\"\")\n    lines.append(\"> 想看详情/分析报告/分类标签：直接回复论文的 P- ID（如“详情 P-d87d482d5ae7”）。\")\n    return {\"result\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        desc: 兼容列表与详情两种返回
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染文献库
+        type: code
+        variables:
+        - value_selector:
+          - http_library
+          - body
+          variable: api_response
+      height: 260
+      id: code_render_library
+      position:
+        x: 1540
+        y: 1220
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_library.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：文献库
+        type: answer
+        variables: []
+      height: 110
+      id: ans_library
+      position:
+        x: 1840
+        y: 1220
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            num_predict: 200
+            temperature: 0
+          mode: chat
+          name: qwen3:4b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: sys-extract-action
+          role: system
+          text: '你是库内重算参数提取器。只输出一个 JSON 对象：
+
+            {"action":"reparse"或"reclassify"或"analyze","paper_id":"P-xxxxxxxxxxxx"}
+
+            规则：重新解析→reparse；重新分类→reclassify；重新分析→analyze；
+
+            paper_id 必须是用户给出的 P- 开头 12 位十六进制的完整 ID；没给就输出空字符串。
+
+            '
+        selected: false
+        structure_output_enabled: false
+        title: 提取重算参数
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 200
+      id: llm_extract_action
+      position:
+        x: 640
+        y: 1520
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\n\ndef main(llm_output: str, user_text: str) -> dict:\n    text = (llm_output or \"\").strip()\n    m = re.search(r\"\\{.*\\}\", text, re.S)\n    payload = {}\n    if m:\n        try:\n            payload = json.loads(m.group(0))\n        except Exception:\n            payload = {}\n    action = str(payload.get(\"action\") or \"analyze\").strip().lower()\n    if action not in (\"reparse\", \"reclassify\", \"analyze\"):\n        action = \"analyze\"\n    pid = str(payload.get(\"paper_id\") or \"\").strip()\n    if not pid:\n        mm = re.search(r\"P-[0-9a-f]{12}\", user_text or \"\")\n        pid = mm.group(0) if mm else \"\"\n    if not pid:\n        return {\"path\": \"\", \"message\": \"请提供论文 ID（P- 开头），例如：重新解析 P-d87d482d5ae7\"}\n    return {\"path\": \"/%s/%s\" % (pid, action), \"message\": \"\"}\n"
+        code_language: python3
+        desc: 输出 /{paper_id}/{action} 路径
+        outputs:
+          message:
+            children: null
+            type: string
+          path:
+            children: null
+            type: string
+        selected: false
+        title: 构造重算请求路径
+        type: code
+        variables:
+        - value_selector:
+          - llm_extract_action
+          - text
+          variable: llm_output
+        - value_selector:
+          - sys
+          - query
+          variable: user_text
+      height: 200
+      id: code_library_action
+      position:
+        x: 940
+        y: 1520
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: ''
+          type: none
+        desc: path 为空说明缺论文 ID；直接命中 404，由渲染层提示
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 提交重算任务
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/papers{{#code_library_action.path#}}'
+        variables: []
+      height: 140
+      id: http_library_action
+      position:
+        x: 1240
+        y: 1520
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str, missing_hint: str) -> dict:\n    if missing_hint:\n        return {\"result\": missing_hint}\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"提交失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    tid = d.get(\"task_id\", \"\")\n    return {\"result\": \"**重算任务已提交**\\n\\n- 任务ID：%s\\n- 状态：%s\\n\\n回复“任务 %s 进度”可查询。分析约 1–2 分钟，分类约 20 秒。\" % (tid, d.get(\"status\", \"\"), tid)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染重算结果
+        type: code
+        variables:
+        - value_selector:
+          - http_library_action
+          - body
+          variable: api_response
+        - value_selector:
+          - code_library_action
+          - message
+          variable: missing_hint
+      height: 180
+      id: code_render_action
+      position:
+        x: 1540
+        y: 1520
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_action.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：库内重算
+        type: answer
+        variables: []
+      height: 110
+      id: ans_action
+      position:
+        x: 1840
+        y: 1520
+      type: custom
+      width: 244
+    - data:
+        code: "import json, re\n\ndef main(user_text: str) -> dict:\n    ids = list(dict.fromkeys(re.findall(r\"P-[0-9a-f]{12}\", user_text or \"\")))\n    use_llm = not any(k in (user_text or \"\") for k in (\"仅对照\", \"不要归纳\", \"不用模型\"))\n    if len(ids) < 2:\n        return {\"body\": \"{}\", \"message\": \"请提供至少两篇论文的 P- ID（例如：比较 P-de24ede0f541 与 P-a629895e6647）\"}\n    return {\"body\": json.dumps({\"paper_ids\": ids[:10], \"use_llm\": use_llm}), \"message\": \"\"}\n"
+        code_language: python3
+        desc: 从用户输入提取 P- ID（2–10 个）
+        outputs:
+          body:
+            children: null
+            type: string
+          message:
+            children: null
+            type: string
+        selected: false
+        title: 构造比较请求
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          variable: user_text
+      height: 180
+      id: code_compare_body
+      position:
+        x: 640
+        y: 1820
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: '{{#code_compare_body.body#}}'
+          type: json
+        desc: ''
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        title: 提交比较任务
+        type: http-request
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/compare'
+        variables: []
+      height: 140
+      id: http_compare
+      position:
+        x: 940
+        y: 1820
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(api_response: str, missing_hint: str) -> dict:\n    if missing_hint:\n        return {\"result\": missing_hint}\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"提交失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    tid = d.get(\"task_id\", \"\")\n    if d.get(\"duplicate\"):\n        return {\"result\": \"该比较请求已在执行中（任务 %s），回复“任务 %s 进度”查看。\" % (tid, tid)}\n    return {\"result\": \"**比较任务已提交**\\n\\n- 任务ID：%s\\n- 预计 20–40 秒（含本地模型归纳）\\n\\n回复“任务 %s 进度”查看；完成后任务详情会直接给出比较报告。\" % (tid, tid)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 渲染比较提交结果
+        type: code
+        variables:
+        - value_selector:
+          - http_compare
+          - body
+          variable: api_response
+        - value_selector:
+          - code_compare_body
+          - message
+          variable: missing_hint
+      height: 180
+      id: code_render_compare
+      position:
+        x: 1240
+        y: 1820
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#code_render_compare.result#}}'
+        desc: ''
+        selected: false
+        title: 回复：论文比较
+        type: answer
+        variables: []
+      height: 110
+      id: ans_compare
+      position:
+        x: 1540
+        y: 1820
+      type: custom
+      width: 244
+    - id: http_dashboard
+      type: custom
+      position:
+        x: 940
+        y: 1240
+      width: 244
+      height: 140
+      data:
+        type: http-request
+        title: 查询概览
+        method: get
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/dashboard'
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        params: ''
+        body:
+          type: none
+          data: ''
+        authorization:
+          type: no-auth
+          config: null
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        retry_config:
+          retry_enabled: true
+          max_retries: 1
+          retry_interval: 1000
+        variables: []
+        selected: false
+        desc: ''
+    - id: code_render_dashboard
+      type: custom
+      position:
+        x: 1240
+        y: 1240
+      width: 244
+      height: 220
+      data:
+        type: code
+        title: 渲染概览
+        code_language: python3
+        code: "import json\n\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"查询失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    p = d.get(\"papers\") or {}\n    t = d.get(\"tasks\") or {}\n    m = d.get(\"models\") or {}\n    usage = m.get(\"usage\") or {}\n    default = m.get(\"default\") or {}\n    lines = [\"**PaperFlow 概览**\", \"\"]\n    lines.append(\"- 论文：%s 篇｜已索引 %s｜待索引 %s｜索引失败 %s\" % (\n        p.get(\"total\", 0), p.get(\"indexed\", 0),\n        p.get(\"pending_index\", 0), p.get(\"failed_index\", 0),\n    ))\n    counts = t.get(\"counts\") or {}\n    if counts:\n        lines.append(\"- 任务：运行中 %s｜待执行 %s｜已完成 %s｜失败 %s\" % (\n            counts.get(\"running\", 0), counts.get(\"pending\", 0),\n            counts.get(\"completed\"\
+          , 0), counts.get(\"failed\", 0),\n        ))\n    lines.append(\"- 默认模型：%s / %s（本地优先：%s）\" % (\n        default.get(\"provider\") or \"-\", default.get(\"model\") or \"-\",\n        \"是\" if m.get(\"local_first\") else \"否\",\n    ))\n    if usage:\n        lines.append(\"- 模型调用：%s 次｜输入 %s tok｜输出 %s tok｜累计 %.1fs\" % (\n            usage.get(\"model_call_count\", 0), usage.get(\"input_tokens\", 0),\n            usage.get(\"output_tokens\", 0), usage.get(\"llm_seconds\", 0),\n        ))\n    lines.append(\"- 本地 Ollama：%s\" % d.get(\"ollama\", \"unknown\"))\n    cats = p.get(\"by_category\") or {}\n    if cats:\n        lines.append(\"- 分类分布：\" + \"；\".join(\n            \"%s %s\" % (k, v) for k, v in list(cats.items())[:6]\n        ))\n    recent = d.get(\"recent_papers\") or []\n    if recent:\n        lines.append(\"\")\n        lines.append(\"**最近入库**\")\n        for row in recent[:5]:\n            lines.append(\"- %s（%s，%s）\" % (\n                row.get(\"title\") or \"-\",\
+          \ row.get(\"year\") or \"-\", row.get(\"paper_id\") or \"-\",\n            ))\n    failed = [x for x in (t.get(\"recent\") or []) if x.get(\"status\") == \"failed\"]\n    if failed:\n        lines.append(\"\")\n        lines.append(\"**最近失败任务**\")\n        for row in failed[:3]:\n            lines.append(\"- %s（%s）：%s\" % (\n                row.get(\"task_id\"), row.get(\"kind\"), (row.get(\"error_message\") or \"\")[:120],\n            ))\n    lines.append(\"\")\n    lines.append(\"> 数据来自 /api/v1/dashboard；任务详情可继续问“任务中心”。\")\n    return {\"result\": \"\\n\".join(lines)}\n"
+        variables:
+        - variable: api_response
+          value_selector:
+          - http_dashboard
+          - body
+        outputs:
+          result:
+            type: string
+            children: null
+        selected: false
+        desc: ''
+    - id: ans_dashboard
+      type: custom
+      position:
+        x: 1540
+        y: 1240
+      width: 244
+      height: 110
+      data:
+        type: answer
+        title: 回复：首页概览
+        answer: '{{#code_render_dashboard.result#}}'
+        variables: []
+        selected: false
+        desc: ''
+    - id: http_models
+      type: custom
+      position:
+        x: 940
+        y: 1520
+      width: 244
+      height: 140
+      data:
+        type: http-request
+        title: 查询生效模型
+        method: get
+        url: '{{#env.PAPERFLOW_API_URL#}}/api/v1/models/effective'
+        headers: 'X-API-Key: {{#env.PAPERFLOW_API_KEY#}}'
+        params: ''
+        body:
+          type: none
+          data: ''
+        authorization:
+          type: no-auth
+          config: null
+        timeout:
+          connect: 10
+          read: 30
+          write: 10
+        retry_config:
+          retry_enabled: true
+          max_retries: 1
+          retry_interval: 1000
+        variables: []
+        selected: false
+        desc: ''
+    - id: code_render_models
+      type: custom
+      position:
+        x: 1240
+        y: 1520
+      width: 244
+      height: 220
+      data:
+        type: code
+        title: 渲染模型状态
+        code_language: python3
+        code: "import json\n\nTASK_LABELS = {\n    \"analysis\": \"论文结构化分析\", \"classification\": \"论文分类\", \"qa\": \"文献库问答\",\n    \"deep_reading\": \"深度阅读\", \"comparison\": \"多论文比较\",\n    \"research\": \"科研辅助\", \"intent\": \"意图解析\",\n}\n\n\ndef main(api_response: str) -> dict:\n    try:\n        data = json.loads(api_response or \"{}\")\n    except Exception:\n        return {\"result\": \"PaperFlow API 返回格式异常，请检查服务是否在线。\"}\n    if not data.get(\"success\"):\n        return {\"result\": \"查询失败（%s）：%s\" % (data.get(\"error_code\"), data.get(\"message\"))}\n    d = data.get(\"data\") or {}\n    default = d.get(\"default\") or {}\n    embedding = d.get(\"embedding\") or {}\n    tasks = d.get(\"tasks\") or {}\n    lines = [\"**当前模型配置**\", \"\"]\n    if default:\n        lines.append(\"- 默认对话模型：**%s / %s**（配置 %s）\" % (\n            default.get(\"provider\"), default.get(\"model_name\"), default.get(\"id\"),\n        ))\n    else:\n        lines.append(\"- 默认对话模型：未设置\")\n    if embedding:\n\
+          \        lines.append(\"- 向量嵌入模型：%s / %s\" % (\n            embedding.get(\"provider\"), embedding.get(\"model_name\"),\n        ))\n    lines.append(\"- 凭证后端：%s｜本地优先：%s｜自动切云：%s\" % (\n        d.get(\"crypto_backend\", \"-\"),\n        \"是\" if d.get(\"local_first\") else \"否\",\n        \"是\" if d.get(\"cloud_auto_switch\") else \"否\",\n    ))\n    if tasks:\n        lines.append(\"\")\n        lines.append(\"**任务级绑定**\")\n        for key, item in tasks.items():\n            resolved = item.get(\"resolved\") or {}\n            lines.append(\"- %s：%s / %s（来源：%s）\" % (\n                TASK_LABELS.get(key, key),\n                resolved.get(\"provider\") or \"-\",\n                resolved.get(\"model_name\") or \"-\",\n                \"任务绑定\" if item.get(\"source\") == \"binding\" else \"全局默认\",\n            ))\n    lines.append(\"\")\n    lines.append(\"**如何修改**\")\n    lines.append(\"- 本机打开 `http://127.0.0.1:8600/admin`（模型设置页）：新增/编辑/测试/启停/设默认/绑定任务。\")\n    lines.append(\"-\
+          \ API Key 采用密码输入，提交后由后端加密保存，**不会**在对话中回显或存储。\")\n    lines.append(\"- 出于安全考虑，对话里不收集 API Key；这里只展示状态。\")\n    return {\"result\": \"\\n\".join(lines)}\n"
+        variables:
+        - variable: api_response
+          value_selector:
+          - http_models
+          - body
+        outputs:
+          result:
+            type: string
+            children: null
+        selected: false
+        desc: ''
+    - id: ans_models
+      type: custom
+      position:
+        x: 1540
+        y: 1520
+      width: 244
+      height: 110
+      data:
+        type: answer
+        title: 回复：模型设置
+        answer: '{{#code_render_models.result#}}'
+        variables: []
+        selected: false
+        desc: ''

@@ -1,0 +1,57 @@
+{
+  "iterations": 15,
+  "papers": {
+    "P-a629895e6647": {
+      "title": "A Survey of State of the Art Large Vision Language Models: A",
+      "endpoint": {
+        "n": 15,
+        "mean_ms": 88.52,
+        "p50_ms": 85.56,
+        "p95_ms": 122.83,
+        "min_ms": 52.44,
+        "max_ms": 142.06
+      }
+    },
+    "P-de24ede0f541": {
+      "title": "A Comprehensive Survey on Graph Neural Networks",
+      "endpoint": {
+        "n": 15,
+        "mean_ms": 79.55,
+        "p50_ms": 77.28,
+        "p95_ms": 101.11,
+        "min_ms": 70.25,
+        "max_ms": 102.1
+      }
+    },
+    "P-d87d482d5ae7": {
+      "title": "Attention is All you Need",
+      "endpoint": {
+        "n": 15,
+        "mean_ms": 80.54,
+        "p50_ms": 79.28,
+        "p95_ms": 95.85,
+        "min_ms": 65.66,
+        "max_ms": 96.08
+      }
+    }
+  },
+  "micro": {
+    "new_count_for_paper": {
+      "n": 45,
+      "mean_ms": 3.84,
+      "p50_ms": 3.85,
+      "p95_ms": 5.97,
+      "min_ms": 1.66,
+      "max_ms": 13.49
+    },
+    "old_full_scan": {
+      "n": 45,
+      "mean_ms": 112.7,
+      "p50_ms": 109.77,
+      "p95_ms": 143.99,
+      "min_ms": 87.63,
+      "max_ms": 146.18
+    },
+    "speedup_mean": 29.4
+  }
+}

@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# PaperFlow .gitignore
+# 原则：源码/文档/测试/资产入库；用户数据、凭证、备份、缓存不入库。
+# ---------------------------------------------------------------------------
+
+# 用户数据（论文、解析结果、SQLite、Chroma、日志、评测数据）
+data/
+
+# 凭证与环境
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# 备份与快照（体积大、含数据）
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# 日志
+*.log
+logs/
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+
+# 操作系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# WorkBuddy 会话与记忆（项目数据，不对外）
+.workbuddy/
+.workbuddy-ai/

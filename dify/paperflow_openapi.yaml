@@ -1,0 +1,539 @@
+openapi: 3.0.3
+info:
+  title: PaperFlow API
+  description: >
+    PaperFlow 学术论文流水线的业务接口（检索 / 下载 / 流水线 / 任务中心 / 文献库 / RAG 问答）。
+    在 Dify 中通过「工具 → 自定义 → 导入 OpenAPI」导入本文件即可获得全部工具。
+  version: 0.1.0
+servers:
+  # Dify 容器访问宿主机上的 PaperFlow API（Docker Desktop 支持 host.docker.internal）。
+  # 若 PaperFlow API 部署在别处，导入后可在 Dify 工具设置里修改服务器地址。
+  - url: http://host.docker.internal:8600
+tags:
+  - name: discovery
+  - name: pipeline
+  - name: tasks
+  - name: library
+  - name: qa
+  - name: models
+  - name: system
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+security:
+  - ApiKeyAuth: []
+paths:
+  /api/v1/search:
+    post:
+      tags: [discovery]
+      operationId: paperflow_search
+      summary: 学术论文检索（不下载，返回候选列表）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query:
+                  type: string
+                  description: 检索主题（自然语言）
+                year_start:
+                  type: integer
+                  description: 起始年份
+                year_end:
+                  type: integer
+                  description: 结束年份
+                authors:
+                  type: array
+                  items: { type: string }
+                  description: 作者过滤（可选）
+                venue:
+                  type: string
+                  description: 发表场所过滤（可选）
+                limit:
+                  type: integer
+                  default: 8
+                  maximum: 50
+                sources:
+                  type: array
+                  items: { type: string, enum: [arxiv, openalex, crossref, semantic_scholar] }
+      responses:
+        "200":
+          description: 检索结果（data.results 含 C- 前缀候选 ID，可用于下载/流水线）
+        "422": { description: 参数错误 }
+        "502": { description: 全部检索源失败 }
+  /api/v1/download:
+    post:
+      tags: [pipeline]
+      operationId: paperflow_download
+      summary: 提交批量下载任务（异步）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paper_ids]
+              properties:
+                paper_ids:
+                  type: array
+                  items: { type: string }
+                  description: /search 返回的候选 ID（C- 前缀）
+                search_id:
+                  type: string
+                  description: 可选，限定在某轮检索结果内查找候选
+                confirm:
+                  type: boolean
+                  default: false
+                  description: 批量（>1 篇）下载必须为 true 才执行
+      responses:
+        "200": { description: "返回 task_id" }
+        "422": { description: 候选未找到 }
+  /api/v1/pipeline:
+    post:
+      tags: [pipeline]
+      operationId: paperflow_pipeline
+      summary: 自动化处理流水线（检索→下载→分析→分类→入库，异步）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: { type: string, description: 检索主题 }
+                year_start: { type: integer }
+                year_end: { type: integer }
+                limit: { type: integer, default: 3, maximum: 20 }
+                auto_download: { type: boolean, default: true }
+                auto_analyze: { type: boolean, default: true }
+                auto_classify: { type: boolean, default: true }
+                sources:
+                  type: array
+                  items: { type: string }
+      responses:
+        "200": { description: "返回 task_id；用 GET /tasks/{task_id} 轮询" }
+        "422": { description: 非法开关组合 }
+  /api/v1/tasks/{task_id}:
+    get:
+      tags: [tasks]
+      operationId: paperflow_task_status
+      summary: 查询任务状态 / 阶段 / 进度 / 结果 / 错误
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 任务详情 }
+        "404": { description: 任务不存在 }
+  /api/v1/tasks:
+    get:
+      tags: [tasks]
+      operationId: paperflow_task_list
+      summary: 任务列表（最近提交的优先）
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [pending, running, completed, failed, cancelled] }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 10 }
+      responses:
+        "200": { description: 任务数组 }
+  /api/v1/tasks/{task_id}/cancel:
+    post:
+      tags: [tasks]
+      operationId: paperflow_task_cancel
+      summary: 取消任务（pending 直接取消；download 协作式取消）
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 已请求取消 }
+        "409": { description: 任务已结束或不支持运行中取消 }
+  /api/v1/tasks/{task_id}/resume:
+    post:
+      tags: [tasks]
+      operationId: paperflow_task_resume
+      summary: 从断点恢复失败的流水线任务
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 返回新 task_id }
+        "409": { description: 不可恢复 }
+  /api/v1/papers:
+    get:
+      tags: [library]
+      operationId: paperflow_list_papers
+      summary: 文献库分页列表
+      parameters:
+        - in: query
+          name: keyword
+          schema: { type: string }
+          description: 标题/摘要/关键词模糊匹配
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: year
+          schema: { type: integer }
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: page_size
+          schema: { type: integer, default: 10 }
+      responses:
+        "200": { description: 论文数组 }
+  /api/v1/papers/{paper_id}:
+    get:
+      tags: [library]
+      operationId: paperflow_paper_detail
+      summary: 论文详情（元数据+分析+分类标签+下载记录）
+      parameters:
+        - in: path
+          name: paper_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 详情 }
+        "404": { description: 论文不存在 }
+  /api/v1/papers/{paper_id}/analyze:
+    post:
+      tags: [library]
+      operationId: paperflow_analyze_paper
+      summary: 提交单篇论文的结构化分析任务（异步，52–102s）
+      parameters:
+        - in: path
+          name: paper_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: "返回 task_id" }
+        "404": { description: 论文不存在 }
+  /api/v1/papers/{paper_id}/reparse:
+    post:
+      tags: [library]
+      operationId: paperflow_reparse_paper
+      summary: 重新解析论文（PDF→解析→结构化抽取，异步）
+      parameters:
+        - in: path
+          name: paper_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: "返回 task_id" }
+        "404": { description: 论文不存在 }
+  /api/v1/papers/{paper_id}/reclassify:
+    post:
+      tags: [library]
+      operationId: paperflow_reclassify_paper
+      summary: 重新分类论文（强制重跑分类与标签，异步）
+      parameters:
+        - in: path
+          name: paper_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: "返回 task_id" }
+        "404": { description: 论文不存在 }
+  /api/v1/compare:
+    post:
+      tags: [library]
+      operationId: paperflow_compare
+      summary: 多论文比较（异步，2–10 篇；返回 task_id，结果含 markdown 报告）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paper_ids]
+              properties:
+                paper_ids:
+                  type: array
+                  items: { type: string }
+                  description: 2–10 个 P- 前缀论文 ID
+                use_llm:
+                  type: boolean
+                  default: true
+                  description: false 时仅结构化对照（秒级）
+                model_config_id:
+                  type: string
+                  description: 可选，本次比较使用的模型配置 ID
+      responses:
+        "200": { description: "返回 task_id" }
+        "404": { description: 论文不在库中 }
+  /api/v1/qa:
+    post:
+      tags: [qa]
+      operationId: paperflow_qa
+      summary: RAG 证据问答（基于文献库）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string, description: 问题 }
+                paper_id: { type: string, description: 可选，限定论文（P- 前缀） }
+                top_k: { type: integer, default: 6 }
+                model_config_id:
+                  type: string
+                  description: 可选，本次问答使用的模型配置 ID（不传则用任务绑定/全局默认）
+      responses:
+        "200": { description: "answer + citations（引文/页码） + evidence" }
+        "502": { description: 模型推理失败 }
+  /api/v1/health:
+    get:
+      tags: [system]
+      operationId: paperflow_health
+      summary: 健康检查（Ollama 可用性）
+      security: []
+      responses:
+        "200": { description: OK }
+
+  # ---------------------------- Dashboard ---------------------------- #
+  /api/v1/dashboard:
+    get:
+      tags: [system]
+      operationId: paperflow_dashboard
+      summary: 首页概览（论文/索引/任务/模型/用量的真实聚合）
+      responses:
+        "200": { description: "papers / tasks / models / ollama 聚合数据" }
+
+  # ---------------------------- 模型管理 ---------------------------- #
+  /api/v1/models:
+    get:
+      tags: [models]
+      operationId: paperflow_models_list
+      summary: 列出模型配置（只返回掩码，不返回密钥）
+      parameters:
+        - name: kind
+          in: query
+          schema: { type: string, enum: [chat, embedding] }
+        - name: enabled_only
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        "200": { description: "items + stats；密钥只有 key_hint" }
+    post:
+      tags: [models]
+      operationId: paperflow_model_create
+      summary: 新增模型配置（API Key 只在此请求体出现一次）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, model_name]
+              properties:
+                provider:
+                  type: string
+                  description: "供应商：ollama/openai/deepseek/qwen/zhipu/moonshot/doubao/openai_compatible/anthropic/gemini"
+                model_name: { type: string }
+                kind: { type: string, enum: [chat, embedding], default: chat }
+                display_name: { type: string }
+                base_url: { type: string }
+                api_version: { type: string }
+                api_key: { type: string, description: 仅写入，不会回传 }
+                timeout_s: { type: number, default: 120 }
+                temperature: { type: number, default: 0.2 }
+                max_tokens: { type: integer, default: 0 }
+                make_default: { type: boolean, default: false }
+      responses:
+        "201": { description: 创建成功（不含明文 Key） }
+        "422": { description: 参数非法或缺少 Key }
+  /api/v1/models/effective:
+    get:
+      tags: [models]
+      operationId: paperflow_models_effective
+      summary: 当前实际生效的默认模型与任务绑定
+      responses:
+        "200": { description: "default / tasks / embedding / crypto_backend" }
+  /api/v1/models/capabilities:
+    get:
+      tags: [models]
+      operationId: paperflow_models_capabilities
+      summary: 供应商能力目录（结构化输出/流式/工具调用等）
+      responses:
+        "200": { description: providers + task_types }
+  /api/v1/models/usage:
+    get:
+      tags: [models]
+      operationId: paperflow_models_usage
+      summary: 模型调用概览与最近调用（缺失 usage 为 null，不估算）
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 500 }
+      responses:
+        "200": { description: totals + recent }
+  /api/v1/models/default:
+    get:
+      tags: [models]
+      operationId: paperflow_model_get_default
+      summary: 查看默认模型
+      responses:
+        "200": { description: 默认模型配置 }
+        "404": { description: 尚未设置默认模型 }
+    put:
+      tags: [models]
+      operationId: paperflow_model_set_default
+      summary: 设置默认模型（显式操作，不会自动切云）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [config_id]
+              properties:
+                config_id: { type: string }
+      responses:
+        "200": { description: 已更新 }
+  /api/v1/models/tasks:
+    get:
+      tags: [models]
+      operationId: paperflow_model_bindings
+      summary: 任务级模型绑定（含每个任务实际解析结果）
+      responses:
+        "200": { description: tasks + bindings }
+  /api/v1/models/tasks/{task_type}:
+    put:
+      tags: [models]
+      operationId: paperflow_model_bind_task
+      summary: 绑定/解绑任务模型
+      parameters:
+        - name: task_type
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [analysis, classification, qa, deep_reading, comparison, research, intent]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                config_id:
+                  type: string
+                  nullable: true
+                  description: null 表示解绑，回退到全局默认
+      responses:
+        "200": { description: 已更新 }
+  /api/v1/models/{config_id}:
+    put:
+      tags: [models]
+      operationId: paperflow_model_update
+      summary: 部分更新模型配置（不传 api_key 则保留旧凭证）
+      parameters:
+        - name: config_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model_name: { type: string }
+                display_name: { type: string }
+                base_url: { type: string }
+                api_key: { type: string, description: 空串=清除；不传=保留 }
+                timeout_s: { type: number }
+                temperature: { type: number }
+                max_tokens: { type: integer }
+                enabled: { type: boolean }
+                make_default: { type: boolean }
+      responses:
+        "200": { description: 已更新 }
+        "404": { description: 配置不存在 }
+    delete:
+      tags: [models]
+      operationId: paperflow_model_delete
+      summary: 删除模型配置（默认模型/最后一个对话模型不可删）
+      parameters:
+        - name: config_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 已删除 }
+        "422": { description: 不允许删除 }
+  /api/v1/models/{config_id}/test:
+    post:
+      tags: [models]
+      operationId: paperflow_model_test
+      summary: 连接测试（优先无额度探测，必要时 1-token）
+      parameters:
+        - name: config_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: "ok / status / latency_ms / note" }
+  /api/v1/models/{config_id}/enable:
+    post:
+      tags: [models]
+      operationId: paperflow_model_enable
+      summary: 启用模型配置
+      parameters:
+        - name: config_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 已启用 }
+  /api/v1/models/{config_id}/disable:
+    post:
+      tags: [models]
+      operationId: paperflow_model_disable
+      summary: 禁用模型配置（默认模型不可禁用）
+      parameters:
+        - name: config_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 已禁用 }
+        "422": { description: 不允许禁用 }
+  /api/v1/papers/{paper_id}/reindex:
+    post:
+      tags: [library]
+      operationId: paperflow_reindex_paper
+      summary: 重建单篇论文的向量索引（删除旧分块后重写）
+      parameters:
+        - name: paper_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: "返回 task_id" }
+        "404": { description: 论文不在库中 }
+  /api/v1/models/embedding:
+    get:
+      tags: [models]
+      operationId: paperflow_embedding_status
+      summary: 向量集合的 embedding 模型/维度状态（只读）
+      responses:
+        "200": { description: "current_model / recorded_model / needs_reindex" }

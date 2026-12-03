@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PaperFlow 管理台</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1e222b;
+    --border: #2a2f3a;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #5b8cff;
+    --ok: #37b26c;
+    --warn: #d9a441;
+    --err: #e05b5b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--panel);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .3px; }
+  header .spacer { flex: 1; }
+  .key-box { display: flex; gap: 8px; align-items: center; }
+  .key-box input { width: 220px; }
+  nav { display: flex; gap: 6px; padding: 12px 22px 0; flex-wrap: wrap; }
+  nav button {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  }
+  nav button.active { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+  main { padding: 16px 22px 60px; max-width: 1280px; }
+  section { display: none; }
+  section.active { display: block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card .label { color: var(--muted); font-size: 12px; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .card .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .panel h2 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  input, select, textarea {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 9px; border-radius: 6px; font: inherit; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+  label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  button.btn {
+    background: var(--accent); color: #fff; border: 0; border-radius: 7px;
+    padding: 8px 14px; cursor: pointer; font: inherit; white-space: nowrap;
+  }
+  button.btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  button.btn.danger { background: var(--err); }
+  button.btn.small { padding: 4px 9px; font-size: 12px; }
+  button.btn:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.ok { color: var(--ok); border-color: rgba(55,178,108,.4); }
+  .tag.err { color: var(--err); border-color: rgba(224,91,91,.4); }
+  .tag.warn { color: var(--warn); border-color: rgba(217,164,65,.4); }
+  .muted { color: var(--muted); }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+  #toast {
+    position: fixed; right: 20px; bottom: 20px; max-width: 420px; padding: 12px 16px;
+    border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border);
+    display: none; z-index: 50; white-space: pre-wrap;
+  }
+  #toast.err { border-color: var(--err); }
+  #toast.ok { border-color: var(--ok); }
+  .empty { color: var(--muted); padding: 18px 0; }
+  details summary { cursor: pointer; color: var(--muted); }
+  .warnbox { border-left: 3px solid var(--warn); padding: 8px 12px; background: rgba(217,164,65,.07); color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PaperFlow 管理台</h1>
+  <span class="tag">本地优先</span>
+  <div class="spacer"></div>
+  <div class="key-box">
+    <label for="accessKey" style="margin:0">访问 Key（可选）</label>
+    <input id="accessKey" type="password" placeholder="PAPERFLOW_API_KEY" autocomplete="off" />
+    <button class="btn ghost small" onclick="saveKey()">保存</button>
+  </div>
+</header>
+
+<nav>
+  <button data-tab="dashboard" class="active" onclick="switchTab('dashboard')">概览</button>
+  <button data-tab="models" onclick="switchTab('models')">模型设置</button>
+  <button data-tab="tasks" onclick="switchTab('tasks')">任务中心</button>
+  <button data-tab="library" onclick="switchTab('library')">文献库</button>
+</nav>
+
+<main>
+<section id="tab-dashboard" class="active">
+  <div class="cards" id="dashCards"></div>
+  <div class="panel">
+    <h2>最近任务</h2>
+    <div id="dashTasks" class="empty">加载中…</div>
+  </div>
+  <div class="panel">
+    <h2>最近入库</h2>
+    <div id="dashPapers" class="empty">加载中…</div>
+  </div>
+</section>
+
+<section id="tab-models">
+  <div class="panel">
+    <h2>当前生效</h2>
+    <div id="effectiveBox" class="empty">加载中…</div>
+  </div>
+
+  <div class="panel">
+    <h2>向量索引</h2>
+    <div id="embeddingBox" class="empty">加载中…</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" onclick="ensureEmbeddingMetadata()">补齐集合元数据</button>
+      <span class="muted">只写模型名/维度，不重建、不清空向量。</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>新增模型</h2>
+    <div class="grid">
+      <div><label>供应商</label><select id="mProvider" onchange="onProviderChange()"></select></div>
+      <div><label>模型名 / 端点 ID</label><input id="mModel" placeholder="deepseek-chat" /></div>
+      <div><label>显示名（可选）</label><input id="mDisplay" placeholder="DeepSeek Chat" /></div>
+      <div><label>用途</label><select id="mKind"><option value="chat">对话</option><option value="embedding">向量嵌入</option></select></div>
+      <div><label>Base URL（留空用默认）</label><input id="mBase" placeholder="https://..." /></div>
+      <div><label>API 版本（可选）</label><input id="mVersion" placeholder="2023-06-01" /></div>
+      <div><label>API Key（密码）</label><input id="mKey" type="password" autocomplete="new-password" placeholder="仅提交一次，不落前端" /></div>
+      <div><label>超时（秒）</label><input id="mTimeout" type="number" value="120" min="1" max="600" /></div>
+      <div><label>Temperature</label><input id="mTemp" type="number" value="0.2" step="0.1" min="0" max="2" /></div>
+      <div><label>Max Tokens（0=默认）</label><input id="mMax" type="number" value="0" min="0" /></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="row" style="margin:0"><input id="mDefault" type="checkbox" style="width:auto" /> 设为默认</label>
+      <button class="btn" onclick="createModel()">创建</button>
+      <span class="muted" id="providerHint"></span>
+    </div>
+    <div class="warnbox">云端模型创建后不会自动启用。只有“设为默认”或“绑定任务”后，请求才会发送到第三方服务。</div>
+  </div>
+
+  <div class="panel">
+    <h2>配置列表</h2>
+    <div id="modelTable" class="empty">加载中…</div>
+  </div>
+
+  <div class="panel">
+    <h2>任务级绑定</h2>
+    <div id="bindingBox" class="empty">加载中…</div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" onclick="saveBindings()">保存绑定</button>
+      <span class="muted">未绑定的任务使用全局默认模型。</span>
+    </div>
+  </div>
+
+  <div class="panel" id="usagePanel" style="display:none">
+    <h2>调用用量 <span class="muted mono" id="usageTitle"></span></h2>
+    <div id="usageBox"></div>
+  </div>
+</section>
+
+<section id="tab-tasks">
+  <div class="panel">
+    <div class="row">
+      <div style="width:180px"><label>状态筛选</label>
+        <select id="taskStatus" onchange="loadTasks()">
+          <option value="">全部</option>
+          <option value="running">运行中</option>
+          <option value="pending">待执行</option>
+          <option value="completed">已完成</option>
+          <option value="failed">失败</option>
+          <option value="cancelled">已取消</option>
+        </select>
+      </div>
+      <button class="btn ghost" onclick="loadTasks()">刷新</button>
+    </div>
+    <div id="taskTable" class="empty" style="margin-top:12px">加载中…</div>
+  </div>
+</section>
+
+<section id="tab-library">
+  <div class="panel">
+    <div class="grid">
+      <div><label>关键词</label><input id="libKeyword" placeholder="标题 / 摘要 / 关键词" /></div>
+      <div><label>分类</label><input id="libCategory" placeholder="如 NLP" /></div>
+      <div><label>年份</label><input id="libYear" type="number" placeholder="2024" /></div>
+      <div><label>作者</label><input id="libAuthor" placeholder="作者名" /></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="loadLibrary()">查询</button>
+      <span class="muted">删除论文未开放（涉及不可逆数据操作，需单独确认）。</span>
+    </div>
+    <div id="libTable" class="empty" style="margin-top:12px">加载中…</div>
+  </div>
+</section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let STATE = { models: [], providers: [], bindings: {}, editing: null };
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function toast(message, kind = "") {
+  const box = $("toast");
+  box.textContent = message;
+  box.className = kind;
+  box.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { box.style.display = "none"; }, 6000);
+}
+
+function saveKey() {
+  const value = $("accessKey").value.trim();
+  if (value) sessionStorage.setItem("pf_access_key", value);
+  else sessionStorage.removeItem("pf_access_key");
+  toast("访问 Key 已保存（仅当前标签页）", "ok");
+  refreshCurrent();
+}
+
+async function api(path, options = {}) {
+  const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+  const key = sessionStorage.getItem("pf_access_key");
+  if (key) headers["X-API-Key"] = key;
+  const response = await fetch(path, Object.assign({}, options, { headers }));
+  let payload = null;
+  try { payload = await response.json(); } catch (e) { payload = null; }
+  if (!response.ok || !payload || payload.success === false) {
+    const code = payload && payload.error_code ? payload.error_code : response.status;
+    const msg = payload && payload.message ? payload.message : "请求失败";
+    throw new Error(`${code}: ${msg}`);
+  }
+  return payload.data;
+}
+
+function switchTab(name) {
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll("main section").forEach((s) => s.classList.toggle("active", s.id === `tab-${name}`));
+  refreshCurrent();
+}
+
+function refreshCurrent() {
+  const active = document.querySelector("nav button.active");
+  const tab = active ? active.dataset.tab : "dashboard";
+  if (tab === "dashboard") loadDashboard();
+  if (tab === "models") loadModels();
+  if (tab === "tasks") loadTasks();
+  if (tab === "library") loadLibrary();
+}
+
+/* ------------------------------ Dashboard ------------------------------ */
+async function loadDashboard() {
+  try {
+    const d = await api("/api/v1/dashboard");
+    const p = d.papers || {}, t = d.tasks || {}, m = d.models || {};
+    const usage = m.usage || {};
+    const cards = [
+      ["论文总数", p.total ?? 0, `已索引 ${p.indexed ?? 0}｜待索引 ${p.pending_index ?? 0}`],
+      ["索引失败", p.failed_index ?? 0, "需要重建索引"],
+      ["运行中任务", t.running ?? 0, `待执行 ${t.pending ?? 0}`],
+      ["失败任务", t.failed ?? 0, "可在任务中心重试"],
+      ["模型调用", usage.model_call_count ?? 0, `累计 ${usage.llm_seconds ?? 0}s`],
+      ["默认模型", (m.default && m.default.model) || "-", (m.default && m.default.provider) || "-"],
+      ["本地 Ollama", d.ollama || "unknown", "本地优先，不自动切云"],
+    ];
+    $("dashCards").innerHTML = cards.map(([label, value, sub]) => `
+      <div class="card"><div class="label">${esc(label)}</div>
+      <div class="value">${esc(value)}</div><div class="sub">${esc(sub)}</div></div>`).join("");
+
+    const rows = (t.recent || []).map((r) => `
+      <tr><td class="mono">${esc(r.task_id)}</td><td>${esc(r.kind)}</td>
+      <td>${statusTag(r.status)}</td><td>${esc(r.current_stage || "-")}</td>
+      <td>${r.duration_s != null ? esc(r.duration_s) + "s" : "-"}</td>
+      <td class="muted">${esc((r.error_message || "").slice(0, 80))}</td></tr>`).join("");
+    $("dashTasks").className = rows ? "" : "empty";
+    $("dashTasks").innerHTML = rows
+      ? `<table><thead><tr><th>任务</th><th>类型</th><th>状态</th><th>阶段</th><th>耗时</th><th>错误</th></tr></thead><tbody>${rows}</tbody></table>`
+      : "暂无任务记录。";
+
+    const papers = (d.recent_papers || []).map((r) => `
+      <tr><td class="mono">${esc(r.paper_id)}</td><td>${esc(r.title)}</td>
+      <td>${esc(r.year || "-")}</td><td>${esc(r.category || "-")}</td>
+      <td>${statusTag(r.index_status)}</td></tr>`).join("");
+    $("dashPapers").className = papers ? "" : "empty";
+    $("dashPapers").innerHTML = papers
+      ? `<table><thead><tr><th>ID</th><th>标题</th><th>年份</th><th>分类</th><th>索引</th></tr></thead><tbody>${papers}</tbody></table>`
+      : "暂无论文。";
+  } catch (e) { toast(e.message, "err"); }
+}
+
+function statusTag(status) {
+  const map = { completed: "ok", indexed: "ok", failed: "err", running: "warn", pending: "warn", cancelled: "" };
+  return `<span class="tag ${map[status] || ""}">${esc(status || "-")}</span>`;
+}
+
+/* ------------------------------ Models ------------------------------ */
+async function loadModels() {
+  try {
+    const [list, effective, providers, bindings] = await Promise.all([
+      api("/api/v1/models"), api("/api/v1/models/effective"),
+      api("/api/v1/models/providers"), api("/api/v1/models/tasks")
+    ]);
+    STATE.models = list.items || [];
+    STATE.providers = providers.providers || [];
+    STATE.bindings = bindings.tasks || {};
+    renderProviders();
+    renderEffective(effective);
+    renderModelTable();
+    renderBindings();
+    loadEmbedding();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function loadEmbedding() {
+  try {
+    const d = await api("/api/v1/models/embedding");
+    const rows = [
+      ["集合", d.collection, `${d.vectors} 条向量`],
+      ["当前模型", d.current_model, `维度 ${d.current_dim ?? "-"}`],
+      ["集合记录", d.recorded_model || "未记录", `维度 ${d.recorded_dim ?? "-"}`],
+      ["一致性", d.needs_reindex ? "需要重建索引" : "一致", (d.reasons || []).join("；")],
+    ];
+    $("embeddingBox").className = "";
+    $("embeddingBox").innerHTML = `<table><tbody>` + rows.map(([k, v, s]) => `
+      <tr><td class="muted">${esc(k)}</td><td><b>${esc(v)}</b></td><td class="muted">${esc(s)}</td></tr>`).join("") + `</tbody></table>`;
+  } catch (e) {
+    $("embeddingBox").className = "empty";
+    $("embeddingBox").textContent = "向量索引状态不可用：" + e.message;
+  }
+}
+
+async function ensureEmbeddingMetadata() {
+  try {
+    await api("/api/v1/models/embedding/ensure-metadata", { method: "POST" });
+    toast("集合元数据已补齐", "ok");
+    loadEmbedding();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+function renderProviders() {
+  const select = $("mProvider");
+  if (select.options.length) return;
+  select.innerHTML = STATE.providers.map((p) =>
+    `<option value="${esc(p.provider)}">${esc(p.label)}${p.local ? "（本地）" : ""}</option>`).join("");
+  onProviderChange();
+}
+
+function onProviderChange() {
+  const provider = $("mProvider").value;
+  const spec = STATE.providers.find((p) => p.provider === provider);
+  if (!spec) return;
+  $("mBase").placeholder = spec.default_base_url || "必填";
+  $("mVersion").placeholder = spec.default_api_version || "可选";
+  $("providerHint").textContent = spec.requires_key
+    ? `需要 API Key；JSON 模式：${spec.supports_json_mode ? "支持" : "仅提示词约束"}`
+    : "本地服务，无需 API Key";
+}
+
+function renderEffective(d) {
+  const def = d.default || {};
+  const emb = d.embedding || {};
+  const tasks = d.tasks || {};
+  const lines = [];
+  lines.push(`<div class="row"><span>默认对话模型：</span><b>${esc(def.provider || "-")} / ${esc(def.model_name || "-")}</b>
+    <span class="tag">${esc(def.id || "未设置")}</span></div>`);
+  lines.push(`<div class="row" style="margin-top:6px"><span>向量嵌入：</span><b>${esc(emb.provider || "-")} / ${esc(emb.model_name || "-")}</b></div>`);
+  lines.push(`<div class="row" style="margin-top:6px"><span>凭证后端：</span><span class="mono">${esc(d.crypto_backend || "-")}</span>
+    <span class="tag">本地优先 ${d.local_first ? "是" : "否"}</span><span class="tag">自动切云 ${d.cloud_auto_switch ? "是" : "否"}</span></div>`);
+  const items = Object.values(tasks).map((t) => {
+    const r = t.resolved || {};
+    return `<tr><td>${esc(t.label || t.task_type)}</td>
+      <td>${esc(r.provider || "-")} / ${esc(r.model_name || "-")}</td>
+      <td>${t.source === "binding" ? '<span class="tag warn">任务绑定</span>' : '<span class="tag">全局默认</span>'}</td></tr>`;
+  }).join("");
+  lines.push(`<table style="margin-top:10px"><thead><tr><th>任务</th><th>实际模型</th><th>来源</th></tr></thead><tbody>${items}</tbody></table>`);
+  $("effectiveBox").className = "";
+  $("effectiveBox").innerHTML = lines.join("");
+}
+
+function renderModelTable() {
+  if (!STATE.models.length) { $("modelTable").className = "empty"; $("modelTable").textContent = "暂无配置。"; return; }
+  const rows = STATE.models.map((m) => {
+    const status = m.last_status === "ok" ? "ok" : (m.last_status === "unknown" ? "" : "err");
+    return `<tr>
+      <td><b>${esc(m.display_name || m.model_name)}</b><div class="muted mono">${esc(m.id)}</div></td>
+      <td>${esc(m.provider)}<div class="muted">${esc(m.kind)}</div></td>
+      <td class="mono">${esc(m.model_name)}</td>
+      <td>${m.is_default ? '<span class="tag ok">默认</span>' : ""} ${m.enabled ? "" : '<span class="tag err">已禁用</span>'}</td>
+      <td>${m.has_key ? `<span class="mono">${esc(m.key_hint)}</span>` : '<span class="muted">无</span>'}</td>
+      <td><span class="tag ${status}">${esc(m.last_status || "unknown")}</span></td>
+      <td class="row">
+        <button class="btn ghost small" onclick="testModel('${esc(m.id)}')">测试</button>
+        <button class="btn ghost small" onclick="setDefault('${esc(m.id)}')">设默认</button>
+        <button class="btn ghost small" onclick="toggleModel('${esc(m.id)}', ${m.enabled ? "false" : "true"})">${m.enabled ? "禁用" : "启用"}</button>
+        <button class="btn ghost small" onclick="editModel('${esc(m.id)}')">编辑</button>
+        <button class="btn ghost small" onclick="showUsage('${esc(m.id)}')">用量</button>
+        <button class="btn danger small" onclick="deleteModel('${esc(m.id)}')">删除</button>
+      </td></tr>`;
+  }).join("");
+  $("modelTable").className = "";
+  $("modelTable").innerHTML = `<table><thead><tr><th>配置</th><th>供应商</th><th>模型名</th><th>状态</th><th>Key</th><th>最近测试</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderBindings() {
+  const entries = Object.values(STATE.bindings);
+  if (!entries.length) { $("bindingBox").className = "empty"; $("bindingBox").textContent = "暂无任务类型。"; return; }
+  const options = ['<option value="">（使用全局默认）</option>'].concat(
+    STATE.models.filter((m) => m.kind === "chat" && m.enabled).map((m) =>
+      `<option value="${esc(m.id)}">${esc(m.display_name || m.model_name)}（${esc(m.provider)}）</option>`)
+  ).join("");
+  const rows = entries.map((t) => {
+    const current = t.config_id || "";
+    return `<tr><td>${esc(t.label || t.task_type)}<div class="muted mono">${esc(t.task_type)}</div></td>
+      <td><select data-task="${esc(t.task_type)}" onchange="markBinding(this)">${options}</select></td></tr>`;
+  }).join("");
+  $("bindingBox").className = "";
+  $("bindingBox").innerHTML = `<table><thead><tr><th>任务</th><th>绑定模型</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.querySelectorAll("select[data-task]").forEach((sel) => {
+    const task = sel.dataset.task;
+    const item = STATE.bindings[task] || {};
+    sel.value = item.config_id || "";
+  });
+}
+
+function markBinding() { /* 变更在保存时统一提交 */ }
+
+async function saveBindings() {
+  try {
+    const selects = Array.from(document.querySelectorAll("select[data-task]"));
+    for (const sel of selects) {
+      await api(`/api/v1/models/tasks/${encodeURIComponent(sel.dataset.task)}`, {
+        method: "PUT", body: JSON.stringify({ config_id: sel.value || null })
+      });
+    }
+    toast("任务绑定已保存", "ok");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function createModel() {
+  const provider = $("mProvider").value;
+  const spec = STATE.providers.find((p) => p.provider === provider) || {};
+  const body = {
+    provider,
+    model_name: $("mModel").value.trim(),
+    display_name: $("mDisplay").value.trim() || null,
+    kind: $("mKind").value,
+    base_url: $("mBase").value.trim() || null,
+    api_version: $("mVersion").value.trim() || null,
+    timeout_s: Number($("mTimeout").value || 120),
+    temperature: Number($("mTemp").value || 0.2),
+    max_tokens: Number($("mMax").value || 0),
+    make_default: $("mDefault").checked,
+  };
+  const key = $("mKey").value;
+  if (key) body.api_key = key;
+  if (!body.model_name) { toast("请填写模型名", "err"); return; }
+  try {
+    await api("/api/v1/models", { method: "POST", body: JSON.stringify(body) });
+    $("mKey").value = "";
+    toast("模型配置已创建", "ok");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function testModel(id) {
+  try {
+    toast("正在测试连接…");
+    const r = await api(`/api/v1/models/${encodeURIComponent(id)}/test`, { method: "POST" });
+    toast(`测试${r.ok ? "成功" : "失败"}：${r.status}｜${r.latency_ms}ms\n${r.note || ""}`, r.ok ? "ok" : "err");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function setDefault(id) {
+  try {
+    await api("/api/v1/models/default", { method: "PUT", body: JSON.stringify({ config_id: id }) });
+    toast("默认模型已更新", "ok");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function toggleModel(id, enable) {
+  try {
+    await api(`/api/v1/models/${encodeURIComponent(id)}/${enable ? "enable" : "disable"}`, { method: "POST" });
+    toast(enable ? "已启用" : "已禁用", "ok");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function deleteModel(id) {
+  if (!confirm(`确认删除模型配置 ${id}？\n将同时清除其加密凭证，且不可恢复。`)) return;
+  try {
+    await api(`/api/v1/models/${encodeURIComponent(id)}`, { method: "DELETE" });
+    toast("已删除", "ok");
+    loadModels();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+function editModel(id) {
+  const m = STATE.models.find((x) => x.id === id);
+  if (!m) return;
+  const display = prompt("显示名：", m.display_name || m.model_name);
+  if (display === null) return;
+  const modelName = prompt("模型名 / 端点 ID：", m.model_name);
+  if (modelName === null) return;
+  const baseUrl = prompt("Base URL（留空用默认）：", m.base_url || "");
+  if (baseUrl === null) return;
+  const temperature = prompt("Temperature（0–2）：", String(m.temperature));
+  if (temperature === null) return;
+  const newKey = prompt("新的 API Key（留空=保留旧凭证；输入 CLEAR=清除）：", "");
+  if (newKey === null) return;
+  const body = {
+    display_name: display, model_name: modelName, base_url: baseUrl || null,
+    temperature: Number(temperature),
+  };
+  if (newKey === "CLEAR") body.api_key = "";
+  else if (newKey.trim()) body.api_key = newKey.trim();
+  api(`/api/v1/models/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(body) })
+    .then(() => { toast("已更新", "ok"); loadModels(); })
+    .catch((e) => toast(e.message, "err"));
+}
+
+async function showUsage(id) {
+  try {
+    const d = await api(`/api/v1/models/${encodeURIComponent(id)}/usage?limit=50`);
+    const t = d.totals || {};
+    $("usagePanel").style.display = "block";
+    $("usageTitle").textContent = `${d.model || id}`;
+    const rows = (d.recent || []).slice().reverse().map((r) => `
+      <tr><td class="mono">${esc(r.ts || "")}</td><td>${esc(r.task_type || "-")}</td>
+      <td>${esc(r.input_tokens ?? "null")}</td><td>${esc(r.output_tokens ?? "null")}</td>
+      <td>${esc(r.duration_s ?? "-")}s</td><td>${r.cache_hit ? "是" : ""}</td>
+      <td>${r.error ? '<span class="tag err">错误</span>' : ""}</td></tr>`).join("");
+    $("usageBox").innerHTML = `
+      <div class="muted">调用 ${t.model_call_count ?? 0} 次｜输入 ${t.input_tokens ?? 0} tok｜输出 ${t.output_tokens ?? 0} tok｜累计 ${t.llm_seconds ?? 0}s
+      （token 为 null 表示上游未返回真实用量，不做估算）</div>
+      <table style="margin-top:8px"><thead><tr><th>时间</th><th>任务</th><th>输入</th><th>输出</th><th>耗时</th><th>缓存</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) { toast(e.message, "err"); }
+}
+
+/* ------------------------------ Tasks ------------------------------ */
+async function loadTasks() {
+  try {
+    const status = $("taskStatus").value;
+    const query = status ? `?status=${encodeURIComponent(status)}&limit=50` : "?limit=50";
+    const d = await api(`/api/v1/tasks${query}`);
+    const items = d.items || [];
+    if (!items.length) { $("taskTable").className = "empty"; $("taskTable").textContent = "没有匹配的任务。"; return; }
+    const rows = items.map((t) => `
+      <tr><td class="mono">${esc(t.task_id)}</td><td>${esc(t.kind)}</td>
+      <td>${statusTag(t.status)}</td><td>${esc(t.stage || t.current_stage || "-")}</td>
+      <td>${t.duration != null ? esc(t.duration) + "s" : "-"}</td>
+      <td class="muted">${esc((t.error_message || "").slice(0, 100))}</td>
+      <td class="row">
+        ${["running", "pending"].includes(t.status) ? `<button class="btn ghost small" onclick="cancelTask('${esc(t.task_id)}')">取消</button>` : ""}
+        <button class="btn ghost small" onclick="taskDetail('${esc(t.task_id)}')">详情</button>
+      </td></tr>`).join("");
+    $("taskTable").className = "";
+    $("taskTable").innerHTML = `<table><thead><tr><th>任务</th><th>类型</th><th>状态</th><th>阶段</th><th>耗时</th><th>错误</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function cancelTask(id) {
+  if (!confirm(`确认取消任务 ${id}？`)) return;
+  try {
+    await api(`/api/v1/tasks/${encodeURIComponent(id)}/cancel`, { method: "POST" });
+    toast("已请求取消", "ok");
+    loadTasks();
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function taskDetail(id) {
+  try {
+    const t = await api(`/api/v1/tasks/${encodeURIComponent(id)}`);
+    const progress = (t.progress || []).slice(-12).join("\n");
+    toast(`任务 ${id}\n状态：${t.status}｜阶段：${t.stage || "-"}\n${progress}`, "ok");
+  } catch (e) { toast(e.message, "err"); }
+}
+
+/* ------------------------------ Library ------------------------------ */
+async function loadLibrary() {
+  try {
+    const params = new URLSearchParams({ page: "1", page_size: "50" });
+    const keyword = $("libKeyword").value.trim();
+    const category = $("libCategory").value.trim();
+    const year = $("libYear").value.trim();
+    const author = $("libAuthor").value.trim();
+    if (keyword) params.set("keyword", keyword);
+    if (category) params.set("category", category);
+    if (year) params.set("year", year);
+    if (author) params.set("author", author);
+    const d = await api(`/api/v1/papers?${params.toString()}`);
+    const items = d.items || [];
+    if (!items.length) { $("libTable").className = "empty"; $("libTable").textContent = "没有匹配的论文。"; return; }
+    const rows = items.map((p) => `
+      <tr><td class="mono">${esc(p.paper_id)}</td><td>${esc(p.title)}</td>
+      <td>${esc(p.year || "-")}</td><td>${esc(p.category || "-")}</td>
+      <td>${statusTag(p.index_status)}</td>
+      <td class="row">
+        <button class="btn ghost small" onclick="reparse('${esc(p.paper_id)}')">重新解析</button>
+        <button class="btn ghost small" onclick="reclassify('${esc(p.paper_id)}')">重新分类</button>
+        <button class="btn ghost small" onclick="reindexPaper('${esc(p.paper_id)}')">重建索引</button>
+      </td></tr>`).join("");
+    $("libTable").className = "";
+    $("libTable").innerHTML = `<table><thead><tr><th>ID</th><th>标题</th><th>年份</th><th>分类</th><th>索引</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function reparse(id) {
+  if (!confirm(`重新解析 ${id}？会重新生成解析结果与分析，耗时较长。`)) return;
+  try {
+    await api(`/api/v1/papers/${encodeURIComponent(id)}/reparse`, { method: "POST" });
+    toast("已提交重新解析任务，可在任务中心查看进度", "ok");
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function reindexPaper(id) {
+  if (!confirm(`重建 ${id} 的向量索引？\n会先删除该论文的旧分块再按当前 embedding 重新写入。`)) return;
+  try {
+    await api(`/api/v1/papers/${encodeURIComponent(id)}/reindex`, { method: "POST" });
+    toast("已提交重建索引任务，可在任务中心查看进度", "ok");
+  } catch (e) { toast(e.message, "err"); }
+}
+
+async function reclassify(id) {
+  if (!confirm(`重新分类 ${id}？`)) return;
+  try {
+    await api(`/api/v1/papers/${encodeURIComponent(id)}/reclassify`, { method: "POST" });
+    toast("已提交重新分类任务，可在任务中心查看进度", "ok");
+  } catch (e) { toast(e.message, "err"); }
+}
+
+/* ------------------------------ init ------------------------------ */
+(function init() {
+  const saved = sessionStorage.getItem("pf_access_key");
+  if (saved) $("accessKey").value = saved;
+  loadDashboard();
+})();
+</script>
+</body>
+</html>
