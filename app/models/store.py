@@ -172,11 +172,19 @@ class ModelConfigStore:
                     ON model_configs(kind, enabled);
                 """
             )
-            conn.execute(
-                "INSERT OR REPLACE INTO schema_meta(key, value) VALUES('version', ?)",
-                (str(SCHEMA_VERSION),),
-            )
-            conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            # 版本号**未变时不写**。
+            # 实测（schema 已就绪的库）：`INSERT OR REPLACE` 同值 与 `PRAGMA user_version=N`
+            # 即使值完全相同也会真实写文件（文件变更计数器递增），而 `CREATE ... IF NOT EXISTS`
+            # 与 `PRAGMA journal_mode=WAL` 不会。本方法在每次构造 ModelConfigStore 时都会执行
+            # （AnalysisService -> PaperAnalyzer -> 模型路由），因此"只读操作也写库"。
+            row = conn.execute("SELECT value FROM schema_meta WHERE key='version'").fetchone()
+            if row is None or str(row[0]) != str(SCHEMA_VERSION):
+                conn.execute(
+                    "INSERT OR REPLACE INTO schema_meta(key, value) VALUES('version', ?)",
+                    (str(SCHEMA_VERSION),),
+                )
+            if int(conn.execute("PRAGMA user_version").fetchone()[0]) != SCHEMA_VERSION:
+                conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
             self._seed_defaults(conn)
 
     def _seed_defaults(self, conn: sqlite3.Connection) -> None:

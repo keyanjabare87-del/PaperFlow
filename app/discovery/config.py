@@ -9,6 +9,7 @@
 变量名                        用途
 ============================  ==========================================
 ``S2_API_KEY``                Semantic Scholar API Key（无 Key 时公共池极易 429）
+``PAPERFLOW_ALLOW_S2_ANONYMOUS``  是否允许无 Key 匿名访问 S2（默认否；置 1 可显式开启）
 ``OPENALEX_API_KEY``          OpenAlex API Key（可选；匿名可用但共享每日额度）
 ``OPENALEX_MAILTO``           OpenAlex 联系邮箱，进入 polite pool
 ``CROSSREF_MAILTO``           Crossref 联系邮箱，进入 polite pool
@@ -41,6 +42,7 @@ DEFAULT_MIN_INTERVALS: dict[str, float] = {
     "openalex": 0.25,
     "arxiv": 3.0,
     "crossref": 1.0,
+    "openreview": 1.0,
 }
 
 #: 各源建议的单请求超时（秒）。arXiv 的查询接口在大数据量/高负载时可能十几秒才返回，
@@ -50,6 +52,7 @@ DEFAULT_TIMEOUTS: dict[str, float] = {
     "openalex": 25.0,
     "arxiv": 45.0,
     "crossref": 25.0,
+    "openreview": 25.0,
 }
 
 
@@ -100,6 +103,13 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
 def _env_float(name: str, default: float) -> float:
     raw = os.environ.get(name)
     if not raw:
@@ -146,8 +156,11 @@ class DiscoveryConfig:
     #: 候选论文保存目录
     candidates_dir: Path = DEFAULT_CANDIDATES_DIR
 
-    #: 是否允许匿名访问 Semantic Scholar（无 Key）。默认允许但会告警并降速。
-    allow_s2_anonymous: bool = True
+    #: 是否允许匿名访问 Semantic Scholar。
+    #: 默认**不允许**：2026-12-05 从本机实测匿名请求立刻 429
+    #: （"Please wait and try again or apply for a key"），重试与降速都无法解决。
+    #: 配置 S2_API_KEY 后此开关失效；无 Key 但确实要试匿名池时置 1。
+    allow_s2_anonymous: bool = False
 
     @classmethod
     def from_env(cls) -> "DiscoveryConfig":
@@ -164,6 +177,7 @@ class DiscoveryConfig:
             http_timeout=_env_float("PAPERFLOW_HTTP_TIMEOUT", 20.0),
             http_max_retries=_env_int("PAPERFLOW_HTTP_RETRIES", 3),
             candidates_dir=Path(candidates) if candidates else DEFAULT_CANDIDATES_DIR,
+            allow_s2_anonymous=_env_bool("PAPERFLOW_ALLOW_S2_ANONYMOUS", False),
         )
         return config
 

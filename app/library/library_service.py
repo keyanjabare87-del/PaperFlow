@@ -31,6 +31,9 @@ DEFAULT_PARSED_DIR = PROJECT_ROOT / "data" / "parsed"
 
 #: 删除时按顺序清理的表（先子表后主表，便于将来加外键）
 _DELETE_ORDER = (
+    "paper_metadata_conflicts",
+    "paper_metadata_history",
+    "paper_metadata_provenance",
     "paper_tags",
     "paper_classification",
     "paper_analysis",
@@ -39,7 +42,20 @@ _DELETE_ORDER = (
 )
 
 #: 可修改的元数据字段（与 PaperRegistry.update_metadata 的白名单一致）
-EDITABLE_FIELDS = ("title", "authors", "year", "abstract", "keywords", "category")
+EDITABLE_FIELDS = (
+    "title",
+    "authors",
+    "year",
+    "abstract",
+    "keywords",
+    "category",
+    # CCF/SCI 分区判定的输入；用户可手工补录（例如本地导入的 PDF 没有检索候选元数据）
+    "publication",
+    "issn",
+    "eissn",
+    "doi",
+    "arxiv_id",
+)
 
 #: 语义检索时把 k 放大多少倍再过滤（过滤会砍掉一部分，留余量）
 SEMANTIC_OVERSCAN = 4
@@ -441,15 +457,24 @@ class LibraryService:
         if not paper:
             return {"success": False, "error": f"未找到论文：{paper_id}"}
 
-        tables = self.tables()
         detail: dict[str, Any] = {
             "success": True,
             "paper": paper,
             "tags": {},
             "file": _file_state(paper.get("file_path")),
+            "metadata_history": self.registry.metadata_history(paper_id),
+            "metadata_conflicts": self.registry.metadata_conflicts(paper_id),
         }
 
+        # 把 sqlite_master 查询并入同一连接：实测详情一次会开 4 个 SQLite 连接，
+        # 连接关闭占总耗时的大头（Windows 文件系统/杀软影响），能合并就合并。
         with self._connect() as connection:
+            tables = {
+                row["name"]
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+            }
             if "paper_analysis" in tables:
                 row = connection.execute(
                     "SELECT * FROM paper_analysis WHERE paper_id = ?", (paper_id,)
@@ -526,24 +551,57 @@ class LibraryService:
         return detail
 
     def _structured_highlights(self, paper_id: str) -> dict[str, Any] | None:
-        """抽取结构化分析的几个关键字段，供详情页展示（失败不影响详情）。"""
+        """抽取结构化分析的全部字段，供详情页展示（失败不影响详情）。
+
+        此前硬编码 4 个字段（research_problem / methodology / contributions /
+        limitations），10 个字段中 6 个没有 UI：dataset / evaluation_metrics /
+        experimental_results / research_field / research_motivation /
+        model_architecture（BUG-34）。
+
+        现在遍历 ``analysis.iter_fields()`` 全部字段，并带上**证据引文**
+        （quote + 页码 + 是否通过原文比对）——用户才能判断"这条结论的原文依据
+        是什么、是否核验过"，而不是只看到一个 verified 布尔值。
+        """
         try:
             analysis = self.analysis_store.load_analysis(paper_id)
         except Exception:
             return None
         if analysis is None:
             return None
-        highlights: dict[str, Any] = {"filled_fields": analysis.filled_field_count()}
-        for name in ("research_problem", "methodology", "contributions", "limitations"):
-            field_value = getattr(analysis, name, None)
-            if field_value is None:
+
+        from app.analysis.schemas import FIELD_LABELS
+
+        highlights: dict[str, Any] = {
+            "filled_fields": analysis.filled_field_count(),
+            "evidence_valid": analysis.evidence_valid,
+            "model": analysis.model,
+            "prompt_version": analysis.prompt_version,
+        }
+        for name, field_value in analysis.iter_fields():
+            if field_value is None or field_value.is_empty:
                 continue
-            summary = getattr(field_value, "summary", "") or ""
-            items = getattr(field_value, "items", []) or []
+            evidence = []
+            for item in getattr(field_value, "evidence", []) or []:
+                quote = (getattr(item, "quote", "") or "").strip()
+                if not quote:
+                    continue
+                evidence.append(
+                    {
+                        "quote": quote[:400],
+                        "page": getattr(item, "page", None),
+                        "verified": getattr(item, "verified", None),
+                    }
+                )
             highlights[name] = {
-                "summary": summary.strip(),
-                "items": [str(item) for item in items][:5],
+                "label": FIELD_LABELS.get(name, name),
+                "summary": (getattr(field_value, "summary", "") or "").strip(),
+                "items": [str(item) for item in (getattr(field_value, "items", []) or [])][:8],
                 "pages": list(getattr(field_value, "pages", []) or []),
+                "model_cited_pages": list(
+                    getattr(field_value, "model_cited_pages", None) or []
+                ),
+                "verified": getattr(field_value, "verified", None),
+                "evidence": evidence,
             }
         return highlights
 

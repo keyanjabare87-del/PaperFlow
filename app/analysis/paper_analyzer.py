@@ -63,6 +63,12 @@ class StructuredAnalysisError(RuntimeError):
         self.raw_output = raw_output
 
 
+#: 分析上下文字符预算上限。超过它会让整条提示词超出 8192 token 上下文，
+#: 被 Ollama 静默截断（实测 64k 字符时 prompt_eval=8194，低于 32k 时的 8743）。
+#: 取 20000 是给提示词模板留余量——OllamaClient 的输入守卫约在 26.4k 字符触发。
+MAX_CONTEXT_CHARS = 20000
+
+
 def default_context_chars() -> int:
     """分析上下文字符预算（Phase 4 O-11：可通过环境变量做 A/B）。
 
@@ -80,7 +86,11 @@ def default_context_chars() -> int:
 
     raw = os.environ.get("PAPERFLOW_ANALYSIS_CONTEXT_CHARS", "").strip()
     if raw.isdigit() and int(raw) >= 4000:
-        return int(raw)
+        # 上限保护：此前只校验下限（>=4000），设成 64000 时整条提示词超出 8192 token
+        # 上下文，被 Ollama **静默截断**——模型输出偏离 schema，而调用方只看到
+        # "模型答错了"（实测 64k 字符时 prompt_eval=8194，低于 32k 时的 8743）。
+        # 留出提示词模板的余量，取 20000（OllamaClient 的输入守卫约在 26.4k 字符触发）。
+        return min(int(raw), MAX_CONTEXT_CHARS)
     return 16000
 
 

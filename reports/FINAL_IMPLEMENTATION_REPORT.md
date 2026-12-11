@@ -1,272 +1,224 @@
-# FINAL_IMPLEMENTATION_REPORT.md — 阶段 9 增量交付
+# FINAL_IMPLEMENTATION_REPORT — React 前端 + 多模型 + 任务中心 + AI 助手
 
-> 交付时间：2026-12-03
-> 环境：Windows / Python 3.11.18（`D:/anaconda3/envs/local-agent/python.exe`）/ Ollama `qwen3:4b` + `nomic-embed-text`
-> 性质：**增量完善**。未推倒重建、未替换技术栈、未删除用户数据、未自动安装 Docker。
+> 日期：2026-12-03
+> 范围：阶段 1–7（阶段 1 已在上一轮完成，本轮从阶段 2 继续）
+> 原则：**只把跑通并验证过的功能写成"已完成"**；未测项单独列出，不用"应该可以"代替验证。
 
 ---
 
-## 一、完成情况总览
+## 一、总览
 
-| 阶段 | 内容 | 状态 |
+| 阶段 | 状态 | 说明 |
 |---|---|---|
-| 0 | 基线保护与审计差异确认 | ✅ 完成 |
-| 1 | 统一多模型抽象与 10 家 Provider | ✅ 完成 |
-| 2 | 旧 ChatOllama 链路迁移 | ✅ 完成（兼容工厂，非机械替换） |
-| 3 | 安全配置管理 + FastAPI 模型接口 | ✅ 完成 |
-| 4 | Dify 资产与交互层 | ⚠️ **资产完成，真机未部署** |
-| 5 | 性能优化 | ✅ 完成（有实测证据） |
-| 6 | 自动索引与索引一致性 | ✅ 完成（历史脏数据只诊断未删） |
-| 7 | 任务可靠性 | ✅ 完成 |
-| 8 | 统一测试 | ✅ 466 passed |
-| 9 | 文档与交付 | ✅ 完成 |
+| 1 React 框架 + API 客户端 | ✅ 已实现 / 已验证 | 上一轮完成；本轮补齐类型、代理覆盖、错误边界 |
+| 2 Dashboard + 文献库 + 论文发现 | ✅ 已实现 / 已验证（读路径） | 编辑/删除的后端 Router 有测试，未对生产论文执行写操作 |
+| 3 任务中心 + SSE | ✅ 已实现 / 已验证 | SSE 用真实任务验证；取消/恢复只做了单元与接口层验证 |
+| 4 多模型后端 | ✅ 已实现 / 部分验证 | 10 家供应商协议层已实现；仅本地 Ollama 做真实生成验证 |
+| 5 Model Settings 前端 | ✅ 已实现 / 已验证 | CRUD 全链路走真实 API（临时配置创建后删除） |
+| 6 AI 助手 | ✅ 已实现 / 已验证 | RAG 问答、引用、拒答、比较任务均为真实调用 |
+| 7 性能与验收 | ✅ 已实现 / 部分测量 | 见 §九；pipeline/分析未重测（破坏性） |
+
+后端测试 **472 passed**；前端 `typecheck` / `build` / `vitest`（9 项）全部通过。
 
 ---
 
-## 二、修改文件清单
+## 二、前端架构
 
-### 新增（核心）
+- 技术栈：React 18.3 + TypeScript 5.9 + Vite 6.4 + Ant Design 5.29 + React Router 6.30 +
+  TanStack Query 5.108 + Axios 1.22 + react-markdown 9（仅助手页使用）。
+- 布局：`MainLayout` = 侧栏（可折叠/断点）+ Header（连接状态）+ 内容区；每个页面包 `ErrorBoundary`。
+- 数据层：TanStack Query；`staleTime` 按数据性质设置（health 20s、dashboard 10s、列表 15s、
+  facets 60s、usage 20s），失败 `retry: 1`，不无限重试。
+- 状态呈现：`QueryState` 统一「加载 / 失败 + 重试 / 空」三态，**失败不伪装成空数据**。
+- 请求层：`api/client.ts` 统一 Base URL、超时、`X-API-Key`（sessionStorage）、
+  错误归一化（`ApiError` 带 `code/status/requestId`）、AbortSignal。
+- 主题：AntD `ConfigProvider` + CSS 变量，浅色学术风格、桌面优先、窄屏降级。
 
-```
-app/llm/base.py                         统一接口/能力/错误/重试
-app/llm/model_router.py                 任务级路由 + 实例缓存 + 配置快照
-app/llm/legacy.py                       旧链路 ChatOllama 兼容工厂
-app/llm/providers/__init__.py           10 家供应商注册表 + 工厂
-app/llm/providers/_http.py              共用错误/超时
-app/llm/providers/ollama_provider.py    包装既有 OllamaClient
-app/llm/providers/openai_compatible.py  OpenAI 兼容（6 家 + 自定义）
-app/llm/providers/anthropic_provider.py Messages API
-app/llm/providers/gemini_provider.py    generateContent v1beta
-app/models/crypto.py                    DPAPI / Fernet / 掩码
-app/models/store.py                     独立 SQLite + 默认唯一 + 任务绑定
-app/models/service.py                   校验/CRUD/连接测试/生效视图
-app/api/schemas_models.py               请求模型（SecretStr）
-app/api/routers/models.py               17 个模型管理端点
-app/api/static/index.html               本地管理台（/admin）
-app/rag/embedding_guard.py              集合元数据/维度守卫
-tools/validate_dify_assets.py           Dify 资产离线校验
-tools/check_index_consistency.py        索引一致性诊断/有限修复
-tools/bench_paper_detail.py             paper_detail 基准
-tests/test_models.py                    41 项
-tests/test_models_api.py                11 项
-tests/test_legacy_compat.py             5 项
-```
+### 页面
 
-### 修改（关键）
-
-```
-app/llm/client.py                LLMError 继承、/api/chat、流式、错误码、并发闸门
-app/llm/router.py                tier 兼容壳；client_for 委托任务路由
-app/llm/usage.py                 provider/config_id/task_type + by_provider
-app/analysis/paper_analyzer.py   默认客户端按 analysis 任务解析
-app/classification/classifier.py 默认客户端按 classification 任务解析
-app/assist/{qa,comparison,deep_reading,research}.py  任务级客户端
-app/workflow/nodes.py            意图客户端、自动索引、节点边界取消
-app/workflow/{state,graph,services}.py  取消异常、should_cancel、library 属性
-app/workflow/state.py            index_failures 字段
-app/api/services/api_service.py  ModelConfigService、Dashboard、reindex、取消翻译
-app/api/main.py                  注册 models 路由、/dashboard、/admin、health/preflight
-app/api/errors.py                8 个错误码 + map_llm_error + 校验脱敏
-app/api/{schemas,dependencies}.py  model_config_id、get_model_service
-app/api/task_manager.py          锁内幂等、TaskCancelled、pipeline 取消
-app/api/task_store.py            counts()
-app/api/routers/papers.py        author 筛选、reindex
-app/api/routers/qa.py            透传 model_config_id
-app/api/routers/analysis.py      透传 model_config_id
-app/library/library_service.py   ensure_indexed、count_for_paper、ingestion 隔离
-app/library/vector_index.py      count_for_paper、写入守卫
-app/rag/vector_store.py          env 模型名、客户端复用、元数据补齐、写入守卫
-app/services/paper_ingestion_service.py  复用共享 embedding
-app/rag/library_manager.py       延迟代理，避免 import 时开库
-app/memory/embedding.py          embedding 模型名 env 化
-data/database/paper_registry.py  author 筛选、recent()、stats()
-app/analysis/analysis_service.py 缓存签名 + provider/config_id
-app/classification/classification_service.py 同上
-requirements.txt                 httpx / cryptography / pywin32
-.env.example                     模型库 / 主密钥 / 并发 / 自动索引
-```
-
-Dify：`dify/paperflow_openapi.yaml`、`dify/dsl/paperflow_chatflow.yml`、`dify/README.md`。
-
----
-
-## 三、新增功能
-
-1. **统一多模型接入**：10 家供应商、统一 `generate/chat/stream/structured_output/health_check/capabilities`。
-2. **安全凭证管理**：DPAPI 优先、Fernet 兜底、掩码、本地独立库、默认唯一。
-3. **任务级模型路由**：分析/分类/QA/深读/比较/科研/意图可分别绑定；请求级 `config_id`。
-4. **模型管理 API**：CRUD、连接测试、启停、默认、绑定、生效视图、用量、能力目录、embedding 状态。
-5. **本地管理台 `/admin`**：概览、模型设置、任务中心、文献库（真实 API）。
-6. **Dashboard 聚合接口**：`/api/v1/dashboard`（3s 缓存）。
-7. **自动向量索引**：pipeline 入库后 `ensure_indexed`，幂等、非破坏。
-8. **Embedding 守卫**：集合记录模型/维度，写入前校验，不一致明确报错。
-9. **索引重建接口**：`POST /papers/{id}/reindex`（异步任务）。
-10. **协作式取消**：pipeline 在节点边界停止，可 resume。
-11. **一致性诊断工具**：只读报告 + 元数据补齐 + 缺索引补建（dry-run/--apply）。
-12. **Dify 扩展**：32 工具、40 节点、9 类意图、全 HTTP 节点鉴权头。
-
----
-
-## 四、修复的问题
-
-| # | 问题 | 修复 |
+| 路由 | 页面 | 真实数据来源 |
 |---|---|---|
-| 1 | 缓存签名实际未包含模型（`getattr(analyzer,"model","")` 恒为空） | 为 Analyzer/Classifier 增加 `model/provider/config_id` 属性，签名真实生效 |
-| 2 | 旧链路 3 处硬编码 `qwen3:4b` | 兼容工厂统一读取本地路由配置 |
-| 3 | 4 处硬编码 `nomic-embed-text` | `PAPERFLOW_EMBED_MODEL` 单一来源 |
-| 4 | `PaperIngestionService` 指向默认库，隔离服务会写生产向量 | 跟随 LibraryService 的 db_path/chroma_dir |
-| 5 | `LibraryService.ingestion` 忽略注入目录 | 同上（真 bug，已修） |
-| 6 | `paper_detail` 每次全量扫描向量元数据（230ms 热点） | `count_for_paper` Chroma where 过滤，29.4× |
-| 7 | `get_vector_store()` 每次新建客户端（9–10ms） | 进程级复用 |
-| 8 | Dify HTTP 节点 headers 为空，开鉴权后 401 | 全部补 `X-API-Key` |
-| 9 | 检索/文献库参数提取缺 authors/venue/sources/author | 补全 |
-| 10 | 幂等键并发提交可能创建两个任务 | 锁内二次检查 |
-| 11 | 队列计数受 `list(limit=50)` 截断 | 改用 `GROUP BY` 聚合 |
-| 12 | Pydantic 校验错误可能回显 API Key | `redact_validation_errors` |
-| 13 | B-03：流水线入库不建向量 | 自动索引 + 失败隔离 |
-| 14 | Chroma 集合无 embedding 元数据 | 元数据补齐 + 写入守卫 |
-| 15 | pipeline 运行中不可取消 | 节点边界协作式取消 |
+| `/` | 概览 | `GET /dashboard` + `GET /health` + `POST /llm/preflight` |
+| `/discovery` | 论文发现 | `POST /search`、`POST /download`、`POST /pipeline` |
+| `/library` | 我的文献库 | `GET /papers`、`/papers/facets`、`/papers/{id}`、`PUT`、`DELETE`、`POST /*/reparse|reclassify|reindex` |
+| `/tasks` | 任务中心 | `GET /tasks`、`/tasks/{id}`、SSE `/tasks/{id}/events`、cancel、resume |
+| `/assistant` | AI 助手 | `POST /qa`、`POST /compare`、`GET /tasks/{id}` |
+| `/models` | 模型设置 | `/models` CRUD、`/test`、`/default`、`/tasks/{type}`、`/embedding`、`/usage` |
+| `/settings` | 系统设置 | `/health`、`/models/embedding`、访问 Key（sessionStorage） |
 
 ---
 
-## 五、测试执行结果
+## 三、页面功能（已实现 / 已验证）
 
-```
-命令：D:/anaconda3/envs/local-agent/python.exe -m pytest tests -q
-结果：466 passed, 1 warning in 41.91s
-基线：400 passed（阶段 0）
-新增：66 项
-```
+### 3.1 概览
+论文总数/索引覆盖率/运行中任务/模型调用 4 个指标来自 `/dashboard`（不是前端拼装）；
+索引失败数、分类分布、最近任务、最近入库、失败任务原因均直接展示后端字段。
+模型检测按钮触发一次真实 1-token 推理，不在页面加载时自动调用。
 
-| 文件 | 数量 | 覆盖 |
+### 3.2 论文发现
+关键词/作者/年份区间/数据源/数量；结果表展示去重后来源、OA 状态、DOI/arXiv、
+引用数、相关度、是否已在库；支持单篇下载、批量下载（二次确认）、一键流水线（篇数/开关）。
+检索统计（原始数、去重数、合并组、各源耗时）与失败源告警均来自响应。
+
+### 3.3 我的文献库
+服务端分页 + 关键词/作者/分类/年份/索引状态筛选（筛选选项来自 `/papers/facets`）。
+详情抽屉含：概览、结构化分析（按字段折叠 + 页码）、分类与标签、原始 JSON。
+维护动作：编辑元数据（只提交改动字段）、重新解析、重新分类、重建索引、删除
+（默认保留 PDF，勾选才删文件）。所有动作跳转任务中心查看进度。
+
+### 3.4 任务中心
+状态分段筛选（含计数）、表格（类型/状态/阶段/消息/耗时/创建时间）、详情抽屉：
+生命周期、SSE 实时状态与进度日志、输入参数、结果摘要、取消、恢复。
+SSE 断线自动重连 3 次，前端断开不影响后台任务；列表仅在存在未完成任务时 5s 轮询。
+
+### 3.5 模型设置
+模型列表（供应商/用途/默认/启用/凭证掩码/连接状态/最近调用）、新增/编辑（Provider 动态字段、
+能力差异提示、云端数据外发提示）、连接测试（真实请求 + 延迟）、启停、设默认、删除（二次确认）、
+任务级绑定（7 类任务）、embedding 状态与元数据补齐、最近调用（token/耗时/缓存/错误）。
+
+### 3.6 AI 助手
+- 问答：可选论文范围、可选模型（默认本地）、Markdown 渲染、停止等待、错误提示；
+- 引用：每条事实的论文名/页码/原文 + `exact|normalized` 标记；证据折叠显示 `evidence_id`/score/excerpt；
+- 拒答：`answerable=false` 时显示原因，不生成"看似合理"的答案；
+- 比较：2–10 篇、可选 LLM 归纳、异步任务轮询、渲染后端 Markdown 报告；
+- 会话历史：localStorage（最多 30 条），不写后端、不跨设备（页面已明确说明）。
+
+---
+
+## 四、API 对接（本轮新增/修改）
+
+| 方法 | 路径 | 说明 |
 |---|---|---|
-| `tests/test_models.py` | 41 | 加密/掩码/明文不落库、CRUD 保护、路由优先级、四家协议、SSE、错误归一化、并发闸门、业务注入 |
-| `tests/test_models_api.py` | 11 | 信封、静态路由顺序、Key 不回显、422/404、SSRF、默认/删除保护、绑定、用量、embedding |
-| `tests/test_legacy_compat.py` | 5 | 旧链路模型来源、禁止直接 ChatOllama |
-| `tests/test_library.py`（增补） | +4 | `ensure_indexed` 幂等/缺文件/写失败不丢论文 |
-| `tests/test_workflow.py`（增补） | +3 | 自动索引调用、索引失败隔离、节点边界取消 |
-| `tests/test_observability.py`（增补） | +4 | 取消状态、异常不伪装成功、成功不误标、幂等 |
+| GET | `/api/v1/papers/facets` | 分类/年份/索引状态清单 |
+| PUT | `/api/v1/papers/{id}` | 元数据编辑（`extra=forbid`，同步卫星表） |
+| DELETE | `/api/v1/papers/{id}?delete_file=false` | 删除（向量→数据库→可选文件） |
+| GET | `/api/v1/papers` | 新增 `index_status`；分页与计数下推 SQL |
+| GET | `/api/v1/models` | `stats` 不再返回服务器 `db_path`；供应商目录带能力声明 |
+| GET | `/api/v1/models/providers` | 每个供应商附 `capabilities`（streaming/structured/tool_calling/notes） |
+| GET | `/api/v1/models/usage` | `totals.by_config` 新增，供"最近调用"按配置聚合 |
+| GET | `/api/v1/health` | 不再返回 `task_db` 绝对路径 |
+| GET | `/api/v1/dashboard` | 保持既有；前端改为直接消费 |
+| GET | `/`、`/library`… | FastAPI 托管 `frontend/dist`（SPA fallback） |
 
-未测试/未验证：
-
-- 真实云端 Key 的端到端生成（无凭证）；
-- Dify 真机导入/变量渲染/节点 schema；
-- LLM 62.3s、pipeline 85s、显存峰值、并发吞吐（本轮未重跑）。
-
----
-
-## 六、性能对比
-
-| 指标 | 改动前 | 改动后 | 说明 |
-|---|---|---|---|
-| 分块计数（同轮 A/B，n=45） | 112.70ms | **3.84ms** | 29.4×，`where` 过滤 |
-| `paper_detail` P50 | 历史 230ms | **77–86ms** | 非同一轮，方向性参考 |
-| 向量库构造（热） | 9–10ms | **0ms** | 进程级复用 |
-| Dashboard（缓存） | — | P50 **7.2ms** | 首次 163ms |
-| 自动索引（23 页/185 块） | 无（未建） | **6.07s**，第二次 0 嵌入 | 隔离副本 |
-| 文献库列表 | 历史 36ms | P50 17.3ms | 环境不同，仅记录 |
-
-完整方法与误差：`reports/PERFORMANCE_BENCHMARK.md`。
-**未宣称** LLM/端到端提升（本轮未重跑）。
+安全收敛：论文详情的 `file.path` / `download.pdf_path` 统一改为文件名；
+模型列表的 `db_path` 移除；`/api/*` 未匹配仍返回 JSON 404（不被 SPA 兜底成 HTML）。
 
 ---
 
-## 七、安全改进
+## 五、多模型与安全
 
-1. API Key 加密：DPAPI（Windows 用户级）/ Fernet（env 主密钥或 600 文件）；
-2. 全链路不泄露：响应掩码、日志无 Key、Prompt 无 Key、Dify 对话不收集 Key；
-3. 校验错误脱敏：`api_key` 输入替换 `***`；
-4. SSRF 基础防护：云端 Base URL 禁回环/私网；Ollama 允许本地；
-5. 默认模型/最后一个对话模型不可删/禁用；删除需二次确认；
-6. 写向量前校验 embedding 模型/维度，拒绝混维；
-7. 未新增任何"自动上云"路径；无隐藏 fallback；
-8. 单元测试断言数据库文件不含明文 Key、effective 视图不含 Key。
-
-残余风险见 `docs/SECURITY.md`（同用户进程可解密、内存中明文、无密钥轮换自动化）。
-
----
-
-## 八、数据迁移说明
-
-| 变更 | 类型 | 已执行 | 回滚 |
-|---|---|---|---|
-| `data/api/model_configs.sqlite` | 新文件 | 是（自动） | 删除文件 |
-| Chroma 集合元数据 `{model,dim,schema}` | 元数据 | 是 | `modify(metadata={})` |
-| 缓存签名加 provider/config_id | 逻辑 | 是 | 旧缓存自动失效重算 |
-| 流水线自动索引 | 行为 | 是（可关） | `PAPERFLOW_AUTO_INDEX=0` |
-
-- 未修改 `paper_registry_v2.sqlite` / `api_tasks.sqlite` 表结构；
-- 未删除论文、向量、日志；
-- 备份：`backups/source-baseline-20261203.zip`、`backups/chroma-before-phase6/`、
-  `backups/paperflow_*_before-phase4.yaml`；
-- 详细步骤：`docs/DATA_MIGRATION.md`。
+- 供应商：Ollama、OpenAI、DeepSeek、Qwen（百炼兼容模式）、智谱、Moonshot、豆包、
+  OpenAI-compatible 自定义、Anthropic、Gemini（共 10 个，4 种协议适配器）。
+- 能力声明来自各 Provider 类本身（`provider_capabilities()` 用探针实例读取，不复制声明）：
+  - 全部支持 chat；流式 10/10；结构化输出：`json_object`（OpenAI 兼容/Ollama）、
+    `json_mime`（Gemini）、`prompt_json`（Anthropic、未声明 JSON 模式的自定义商）；
+  - Tool Calling：仅 Anthropic / Gemini 标为 `true`（协议原生），其余标 `false`（未在本项目验证）。
+- 凭证：Windows DPAPI（`dpapi` 后端实测），其他环境 Fernet；响应只回 `has_key` / `key_hint`；
+  编辑时留空 = 保留，填新值 = 覆盖；删除配置连带清除密文。
+- 本地优先：默认 `ollama/qwen3:4b`；`cloud_auto_switch=false`；请求级 `model_config_id`
+  仅本次生效，不改变全局；云端模型在 UI 显式提示"论文片段会发送到该供应商"。
+- Embedding 与 Chat 解耦：`nomic-embed-text / 768`；集合元数据不一致时提示重建，
+  `ensure-metadata` 只写元数据不重建、不清库。
 
 ---
 
-## 九、Dify 部署状态
+## 六、Agent / RAG 集成
 
-| 项 | 状态 |
-|---|---|
-| Docker Desktop | ❌ 未安装 |
-| Dify 服务 | ❌ 未运行 |
-| OpenAPI 资产 | ✅ 29 路径 / 32 工具，路径与 FastAPI 路由逐一核对 |
-| Chatflow DSL | ✅ 40 节点 / 39 边 / 9 意图；16 代码节点 compile 通过 |
-| HTTP 鉴权头 | ✅ 9 个节点全部带 `X-API-Key` |
-| 真机导入 | ❌ **未验证** |
-| 本地替代入口 | ✅ `/admin`（模型/任务/文献库/概览） |
-
-结论：**Dify 交互层未真机验证**，不能宣称"已上线"。装 Docker 属于需用户确认的
-系统级操作，本轮未执行。
+没有重写 Agent：问答走既有 `QAService`（检索 → 证据约束生成 → 引用校验），
+比较走既有 `Comparer` + `render_comparison`。前端只负责参数、展示与取消等待。
+未新增聊天流式接口（后端目前没有流式 QA 端点），因此 UI 是"提交—等待—展示"，
+不伪造逐字输出。
 
 ---
 
-## 十、验收标准对照
+## 七、数据与迁移
 
-| # | 标准 | 状态 | 证据 |
-|---|---|---|---|
-| 1 | 本地 qwen3:4b 仍是默认 | ✅ | 种子配置 + `effective` 测试 |
-| 2 | 未主动选择不调用云端 | ✅ | 路由优先级测试 + 云配置存在时仍返回 ollama |
-| 3 | 多供应商统一接口 | ✅ | 10 家工厂测试 |
-| 4 | 模型配置可安全管理 | ✅ | 17 端点 + 41/11 项测试 |
-| 5 | Key 不在前端/日志泄露 | ✅ | 掩码/明文不落库/脱敏测试 |
-| 6 | 不重复实现论文功能 | ✅ | 全部复用既有 Service/Workflow |
-| 7 | RAG/LangGraph/Tool/SQLite/Chroma 正常 | ✅ | 466 测试 + 冒烟 |
-| 8 | 主流水线自动索引 | ✅ | save 节点 + 隔离实测 |
-| 9 | Dify 页面调真实 API | ⚠️ | 资产是真实路径；**未真机** |
-| 10 | 任务/SSE 展示真实状态 | ✅ | 任务中心 + SSE 源码/测试 |
-| 11 | 调用/缓存/耗时/资源可观测 | ✅ | usage + dashboard + resources |
-| 12 | 性能有可复现数据 | ✅ | benchmark 脚本 + 报告 |
-| 13 | 数据库变更可迁移/回滚 | ✅ | DATA_MIGRATION.md |
-| 14 | 测试区分通过/失败/跳过/未测 | ✅ | 466 passed；未测项单列 |
-| 15 | 文档完整 | ✅ | README + 7 份 docs |
-| 16 | 无无关大规模重构 | ✅ | 均为增量，旧接口保留 |
-| 17 | 未授权不删数据 | ✅ | 未删除任何论文/向量 |
-| 18 | 未伪造性能/功能 | ✅ | 未测项明确标注 |
+- 未删除任何论文、PDF、向量或任务；
+- 未修改 `paper_registry_v2.sqlite` 结构；新增查询只读；
+- 模型配置库新增的临时配置已在验证后删除（净变化 0）；
+- Chroma 未重建（本轮不需要）；
+- 唯一的数据写入是：任务/模型配置的正常 CRUD 与一次真实问答的用量账本记录。
 
 ---
 
-## 十一、遗留问题与风险
+## 八、测试结果
 
-1. **Dify 未真机部署**：需安装 Docker Desktop（管理员权限），再由用户确认后导入验证。
-2. **云端模型未用真实 Key 验证**：协议层正确不等于厂商行为一致；
-   建议按 provider 逐个做 1-token + JSON + 429 测试。
-3. **79 条孤儿向量**（UNIALIGN PDF 不在 Registry）+ **43 组重复分块**（Attention）：
-   工具只报告；清理需逐篇 `reindex`（会删该篇旧向量）或人工确认删除。
-4. **2 篇 `pending` 论文无向量**：可 `--reindex-missing --apply` 补建（约 6s/篇）。
-5. **无 Git 仓库**：本轮只做了源码快照；建议 `git init` + `.gitignore`（待确认）。
-6. **依赖未锁死**：建议 `pip freeze > requirements.lock.txt`。
-7. **LLM/显存/吞吐未重测**：不能对外宣称相应提升。
-8. **`openai` 新模型的 `max_completion_tokens`** 未适配；如遇 400 会原样上报。
+| 项 | 命令 | 结果 |
+|---|---|---|
+| 后端全量 | `python -m pytest tests -q` | **472 passed**, 1 warning（fitz 弃用） |
+| 前端类型 | `npm run typecheck` | 0 error（strict） |
+| 前端单元 | `npm run test` | 2 文件 / **9 passed**（SSE 帧解析、格式化） |
+| 前端构建 | `npm run build` | 3,414 modules，产物见性能报告 §9.6 |
+| 页面渲染 | 无头 Chrome 逐页 dump DOM | 7 个页面均渲染真实数据，无错误边界触发 |
+| API 冒烟 | 独立 8601 实例 | health/dashboard/facets/papers/tasks/models/usage/embedding/SSE 全部 200 |
+| 模型 CRUD | 真实 API 一次完整循环 | 创建→改名→测试(30ms)→设默认→恢复→绑定→解绑→停用→启用→删除 |
+| RAG | 真实问答 | 4 个问题；1 次拒答（0.18s），3 次有引用（5.7–153.7s） |
+| 检索 | 真实多源 | arXiv 单源 1.2s，去重字段正常，`RICHNESS_FIELDS` 泄漏已修复 |
 
 ---
 
-## 十二、下一步建议（按优先级）
+## 九、性能（本轮实测，详见 `reports/PERFORMANCE_BENCHMARK.md` §九）
 
-1. **确认是否初始化 Git**（排除 `data/`、`.env`、`backups/`），为后续改动提供回滚。
-2. **补建 2 篇 pending 论文的索引**：`tools/check_index_consistency.py --reindex-missing --apply`。
-3. **处理重复/孤儿向量**：先备份 Chroma；对 Attention 单篇 `reindex`；孤儿确认来源后再决定。
-4. **安装 Docker → 导入 Dify 资产**：重点验证 9 类意图、变量渲染、32 工具授权。
-5. **用真实 Key 做 provider 验收**：DeepSeek / Qwen / Moonshot 各 1 次；
-   检查 401/429/JSON/usage 行为。
-6. **同一硬件重跑 LLM 基准**：单篇分析、pipeline、显存峰值；再与历史 62.3s/85s 对比。
-7. **补充云端成本估算**：只有拿到真实价格与 usage 才计算，否则保持 `null`。
+- `/dashboard`：冷 218.7ms，热 6.7ms（3s 缓存）。
+- 文献库列表：3 篇时 19ms（连接开销主导）；5,003 篇合成数据下
+  SQL 分页 **18.01ms** vs 全表切片 **60.09ms（3.3×）**。
+- 问答：正常 5.7–8.9s；一次 153.7s 异常（同 token、疑重复循环重试，未复现）；拒答 0.18s。
+- GPU 峰值 5,774 / 6,144 MiB（空闲 5,739）。
+- **未测**：pipeline 端到端、单篇分析、比较耗时、首屏 LCP。
+
+---
+
+## 十、文件变更
+
+### 新增（主要）
+`frontend/`（39 个 src 文件：api 8、components 9、pages 8、hooks 2、lib 2、router/layouts/styles 等）
+`tests/test_papers_api.py`、`tools/bench_api.py`、`docs/FRONTEND_DEVELOPMENT.md`（重写）、
+`reports/benchmark-data/api.json`
+
+### 修改（后端）
+`app/api/{main,config,errors,schemas}.py`、`app/api/routers/papers.py`、
+`app/api/services/api_service.py`、`app/llm/providers/__init__.py`、`app/llm/usage.py`、
+`app/models/service.py`、`data/database/paper_registry.py`、`app/discovery/schemas.py`、
+`docs/API_ENDPOINTS.md`、`reports/PERFORMANCE_BENCHMARK.md`
+
+### 删除
+沿用上一轮：Dify 资产与 4 份 Dify 文档（已在 `reports/FRONTEND_MIGRATION_CLEANUP.md` 记录）。
+
+---
+
+## 十一、遗留问题
+
+1. **运行中的 8600 是旧进程**：新接口（dashboard/facets/models/papers 写接口）需要重启后端；
+   本轮验证在独立 8601 实例完成，未停止用户进程。
+2. 论文元数据编辑/删除**没有对生产数据执行**（避免不可逆修改）；Router 用桩测试，
+   Service 用临时库测试。需要在真实数据上试用一次再确认。
+3. 云端供应商只用 MockTransport/协议测试验证，**没有真实 Key 的端到端生成**。
+4. 取消/恢复运行中任务未做真机验证（需要长任务；会写入论文数据）。
+5. Ant Design 单块 1.14MB（gzip 357KB），未做路由级懒加载/按需引入。
+6. 会话历史仅 localStorage，不跨设备；停止生成只中断 HTTP 等待。
+7. 无深色主题/国际化。
+
+---
+
+## 十二、部署
+
+```bash
+# 后端（重启后新接口生效）
+D:/anaconda3/envs/local-agent/python.exe -m uvicorn app.api.main:app --host 127.0.0.1 --port 8600
+
+# 前端（开发）
+cd frontend && npm install && npm run dev     # http://localhost:5173
+
+# 前端（生产，由 FastAPI 同源托管）
+cd frontend && npm run build                  # 然后直接访问 http://127.0.0.1:8600/
+```
+
+---
+
+## 十三、下一步建议
+
+1. 重启 8600，真实走一遍「编辑元数据 → 重建索引 → 删除（保留 PDF）」，确认写路径；
+2. 给任务中心加"按 kind 过滤"和"批量清理历史任务"（后端需新增删除任务接口）；
+3. 用真实云端 Key 验证 1–2 家（推荐 DeepSeek + Gemini），核对 token 计费字段；
+4. 前端路由级懒加载，把 antd 拆到按需引入，目标首屏 gzip < 200KB；
+5. 若要逐字输出，需要后端新增 `/qa/stream`（SSE），前端再接流式渲染——本轮未做，避免伪造。

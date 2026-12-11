@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import threading
 import time
 import uuid
@@ -32,6 +33,25 @@ from app.api.task_store import TaskStore, _stable_params
 logger = logging.getLogger("paperflow.api.tasks")
 
 
+def _safe_error_text(value: str) -> str:
+    """Keep useful error text while removing common credential and local-path leaks."""
+    text = str(value)
+    text = re.sub(r"(?i)(api[_-]?key|token|authorization|password)(\s*[=:]\s*)[^\s,;]+", r"\1\2[REDACTED]", text)
+    text = re.sub(r"[A-Za-z]:\\(?:[^\s<>\"|?*]+\\?)+", "[LOCAL_PATH]", text)
+    text = re.sub(r"(?<!\w)/(?:[^\s<>\"|?*]+/)*[^\s<>\"|?*]+", "[LOCAL_PATH]", text)
+    return text[:500]
+
+
+def _failure_advice(kind: str, stage: str, code: str) -> tuple[bool, str]:
+    retryable = code in {"NETWORK_ERROR", "TIMEOUT", "RATE_LIMITED", "SERVICE_UNAVAILABLE",
+                         "SEARCH_TIMEOUT", "MODEL_TIMEOUT", "MODEL_RATE_LIMITED"}
+    if kind == "pipeline":
+        return True, "从 checkpoint 恢复；恢复前查看已完成阶段和输出"
+    if retryable:
+        return True, "确认网络或服务恢复后重新提交"
+    return False, f"先检查“{stage or '未知阶段'}”的输入与结果，再决定是否重新提交"
+
+
 class TaskCancelled(RuntimeError):
     """协作式取消：在阶段边界主动中止（不是执行失败）。"""
 
@@ -39,12 +59,14 @@ class TaskCancelled(RuntimeError):
 class TaskContext:
     """传给任务执行函数的句柄：更新进度 + 查询取消标志。"""
 
-    def __init__(self, task_id: str, kind: str, params: dict[str, Any], store: TaskStore, cancel_event: threading.Event) -> None:
+    def __init__(self, task_id: str, kind: str, params: dict[str, Any], store: TaskStore, cancel_event: threading.Event, progress_limit: int = 200) -> None:
         self.task_id = task_id
         self.kind = kind
         self.params = params
         self._store = store
         self._cancel_event = cancel_event
+        #: 每个任务保留的进度行数上限（来自 ApiSettings.progress_max_lines）
+        self._progress_limit = max(10, int(progress_limit))
 
     def emit(self, message: str, *, stage: str | None = None) -> None:
         """记录一行进度；``stage`` 同时更新 current_stage。"""
@@ -53,6 +75,7 @@ class TaskContext:
             stage=stage,
             message=message,
             append_progress=message,
+            progress_limit=self._progress_limit,
         )
         logger.info("task=%s [%s] %s", self.task_id, stage or "-", message)
 
@@ -63,14 +86,17 @@ class TaskContext:
 class TaskManager:
     """任务注册与执行（进程内线程池 + SQLite 持久化）。"""
 
-    def __init__(self, store: TaskStore, *, max_workers: int = 2, queue_max: int = 20) -> None:
+    def __init__(self, store: TaskStore, *, max_workers: int = 2, queue_max: int = 20, progress_limit: int = 200) -> None:
         self.store = store
         self.max_workers = max_workers
         self.queue_max = queue_max
+        #: 透传给 TaskContext.emit，让 ApiSettings.progress_max_lines 真正生效
+        self.progress_limit = progress_limit
         self._executor = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="paperflow-task")
         self._futures: dict[str, Future] = {}
         self._cancel_events: dict[str, threading.Event] = {}
         self._lock = threading.Lock()
+        self._resume_inflight: set[str] = set()
 
     # ---------------------------- 提交 ---------------------------- #
 
@@ -161,12 +187,23 @@ class TaskManager:
         from app.core.resources import snapshot
         from app.llm.usage import current_task_id, tracker
 
-        ctx = TaskContext(task_id, kind, params, self.store, cancel_event)
+        ctx = TaskContext(task_id, kind, params, self.store, cancel_event, self.progress_limit)
         # 用量归集：本线程内所有 Ollama 调用记到该 task 名下
         task_token = current_task_id.set(task_id)
         resources_start = snapshot()
         run_started = time.time()
         self.store.mark_started(task_id)
+        heartbeat_stop = threading.Event()
+
+        def keep_heartbeat() -> None:
+            while not heartbeat_stop.wait(10):
+                try:
+                    self.store.touch_heartbeat(task_id)
+                except Exception:  # heartbeat is best-effort; runner remains authoritative
+                    logger.exception("task=%s heartbeat update failed", task_id)
+
+        heartbeat_thread = threading.Thread(target=keep_heartbeat, name=f"task-heartbeat-{task_id}", daemon=True)
+        heartbeat_thread.start()
         log_event(
             "task.started",
             task_id=task_id,
@@ -228,12 +265,15 @@ class TaskManager:
                 duration_s=round(time.time() - run_started, 3),
             )
         except ApiError as exc:
+            retryable, advice = _failure_advice(kind, ctx._store.get(task_id).get("stage", ""), str(exc.code))
             self.store.mark_finished(
                 task_id,
                 status="failed",
                 message=exc.message,
                 result={"usage": tracker.task_usage(task_id)},
-                errors=[{"code": exc.code, "message": exc.message, **exc.details}],
+                errors=[{"code": exc.code, "message": _safe_error_text(exc.message),
+                         "stage": self.store.get(task_id).get("stage", ""),
+                         "retryable": retryable, "recommended_action": advice}],
                 result_summary={"error_code": exc.code},
             )
             log_event(
@@ -248,13 +288,16 @@ class TaskManager:
                 duration_s=round(time.time() - run_started, 3),
             )
         except Exception as exc:  # 未预期异常：完整记录，不让线程静默死亡
-            logger.exception("task=%s 执行异常", task_id)
+            logger.error("task=%s 执行异常 (%s)", task_id, type(exc).__name__)
+            stage = self.store.get(task_id).get("stage", "")
+            retryable, advice = _failure_advice(kind, stage, ErrorCode.INTERNAL_ERROR)
             self.store.mark_finished(
                 task_id,
                 status="failed",
-                message=f"{type(exc).__name__}: {exc}"[:500],
+                message=_safe_error_text(f"{type(exc).__name__}: {exc}"),
                 result={"usage": tracker.task_usage(task_id)},
-                errors=[{"code": ErrorCode.INTERNAL_ERROR, "message": str(exc)[:500]}],
+                errors=[{"code": ErrorCode.INTERNAL_ERROR, "message": _safe_error_text(str(exc)),
+                         "stage": stage, "retryable": retryable, "recommended_action": advice}],
                 result_summary={"error_code": ErrorCode.INTERNAL_ERROR},
             )
             log_event(
@@ -265,10 +308,12 @@ class TaskManager:
                 module="TaskManager",
                 operation="run",
                 error=type(exc).__name__,
-                error_message=str(exc)[:200],
+                error_message=_safe_error_text(str(exc))[:200],
                 duration_s=round(time.time() - run_started, 3),
             )
         finally:
+            heartbeat_stop.set()
+            heartbeat_thread.join(timeout=1)
             current_task_id.reset(task_token)
             with self._lock:
                 self._futures.pop(task_id, None)
@@ -301,6 +346,11 @@ class TaskManager:
                     status="cancelled",
                     message="任务在开始执行前被取消",
                 )
+                # ``_run`` 永不执行 → 它 finally 里的清理不会触发，
+                # 这里必须显式回收，否则每个被取消的 pending 任务泄漏
+                # 1 个 Future + 1 个 Event（长期运行内存缓慢增长）。
+                self._futures.pop(task_id, None)
+                self._cancel_events.pop(task_id, None)
                 return self.get(task_id)
             # future 已开始 → 走运行中分支
         kind = row["kind"]
@@ -327,18 +377,29 @@ class TaskManager:
             runner_factory: 接收原任务行，返回新的执行函数（由 API 层提供，
                 因为恢复需要重建 services/graph，任务管理器不依赖业务）。
         """
-        row = self.get(task_id)
-        if row["kind"] != "pipeline" or not row.get("thread_id"):
-            raise ApiError(ErrorCode.TASK_NOT_RESUMABLE, "只有 pipeline 任务支持断点恢复")
-        if row["status"] not in ("failed", "cancelled"):
-            raise ApiError(ErrorCode.TASK_NOT_RESUMABLE, f"任务当前状态为 {row['status']}，无需恢复")
-        return self.submit(
-            kind="pipeline",
-            params={**row["params"], "resume_of": task_id},
-            runner=runner_factory(row),
-            thread_id=row["thread_id"],
-            resume_of=task_id,
-        )
+        with self._lock:
+            row = self.get(task_id)
+            if row["kind"] != "pipeline" or not row.get("thread_id"):
+                raise ApiError(ErrorCode.TASK_NOT_RESUMABLE, "只有 pipeline 任务支持断点恢复")
+            if row["status"] not in ("failed", "cancelled"):
+                raise ApiError(ErrorCode.TASK_NOT_RESUMABLE, f"任务当前状态为 {row['status']}，无需恢复")
+            if task_id in self._resume_inflight:
+                raise ApiError(ErrorCode.TASK_NOT_RESUMABLE, "该任务的恢复请求正在提交")
+            prior_resume = self.store.find_resume(task_id)
+            if prior_resume:
+                if prior_resume["status"] in ("pending", "running"):
+                    return {**prior_resume, "duplicate": True}
+                raise ApiError(ErrorCode.TASK_NOT_RESUMABLE,
+                               f"该任务已创建恢复任务 {prior_resume['task_id']}；请在其失败后从该恢复任务继续")
+            self._resume_inflight.add(task_id)
+        try:
+            return self.submit(
+                kind="pipeline", params={**row["params"], "resume_of": task_id},
+                runner=runner_factory(row), thread_id=row["thread_id"], resume_of=task_id,
+            )
+        finally:
+            with self._lock:
+                self._resume_inflight.discard(task_id)
 
     def recover_interrupted(self) -> int:
         """进程启动时调用：把上次遗留的 pending/running 标记为 failed。"""

@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -13,13 +14,31 @@ DB_PATH = (
 )
 
 
+@contextmanager
 def get_connection():
+    """短连接 + 显式关闭。
+
+    ``with sqlite3.connect(...)`` 只提交/回滚事务、**不关闭连接**：Windows 下
+    文件句柄会一直占用到 GC，导致库文件无法删除/移动。长期运行后可能耗尽句柄
+    并抛 ``sqlite3.OperationalError: unable to open database file``。
+
+    本项目其他 store（``paper_registry`` / ``task_store`` / ``analysis_store``）
+    都已用 ``@contextmanager`` + ``finally: close()`` 修复，memory 此前遗漏。
+    改为上下文管理器后，5 处 ``with get_connection() as conn:`` 调用点无需改动。
+    """
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
 
-    return conn
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_memory_db():

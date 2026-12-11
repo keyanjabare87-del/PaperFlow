@@ -64,6 +64,12 @@ class Answer:
     rejected: list[dict[str, Any]] = field(default_factory=list)
     reason: str = ""
     error: str = ""
+    #: 错误类别：``""``（无错误）/ ``"model"``（模型调用失败）/ ``"parse"``（输出不是合法 JSON）。
+    #: API 层靠它区分"服务不可用"与"输出格式异常"——两者此前都被报成
+    #: "无法连接 Ollama"，把格式问题误导成服务故障。
+    error_kind: str = ""
+    #: 模型层归一化错误码（``LLMError.code``），供 API 层映射为语义化错误
+    error_code: str = ""
     paper_ids: list[str] = field(default_factory=list)
     elapsed_seconds: float = 0.0
 
@@ -249,6 +255,8 @@ class QAService:
                 answerable=False,
                 evidence=evidence,
                 error=f"{type(exc).__name__}: {exc}",
+                error_kind="model",
+                error_code=str(getattr(exc, "code", "") or ""),
                 reason=f"{INSUFFICIENT}（模型调用失败，未生成任何结论）",
                 paper_ids=scope,
                 elapsed_seconds=time.monotonic() - started,
@@ -261,6 +269,7 @@ class QAService:
                 answerable=False,
                 evidence=evidence,
                 error="模型输出不是合法 JSON",
+                error_kind="parse",
                 reason=f"{INSUFFICIENT}（模型输出格式异常，已拒绝输出未校验结论）",
                 paper_ids=scope,
                 elapsed_seconds=time.monotonic() - started,
@@ -338,7 +347,7 @@ class QAService:
         """把中文问句压成英文检索短语（不做问答，只做检索键）。
 
         Phase 4（O-04）：带 LRU 缓存。实测翻译调用 0.5–3s 且结果高度确定
-        （temperature=0），同一问题重复提问（Dify 轮询/重试场景很常见）
+        （temperature=0），同一问题重复提问（前端重试/多轮场景很常见）
         不应再付一次模型往返。
         """
         cached = self._translation_cache.get(question)

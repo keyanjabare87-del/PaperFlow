@@ -1,4 +1,8 @@
 # SECURITY_CHECKLIST.md — PaperFlow 安全核查表（Phase 8）
+> **更新（2026-12-03）**：Dify / Docker 交互方案已废弃并清理；当前前端为
+> `frontend/`（React + TypeScript + Vite）。本文中 Dify 相关章节仅作历史记录，
+> 请以 `README.md` 与 `docs/FRONTEND_DEVELOPMENT.md` 为准。
+
 
 > 每项含：要求 → 实现状态 → 证据（代码位置/实测命令）→ 配置建议。
 > 实测环境：Windows 本机，API 绑定 127.0.0.1:8600，`PAPERFLOW_API_KEY` 已启用。

@@ -29,6 +29,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Iterable, Sequence
 
 from .schemas import (
@@ -306,6 +307,9 @@ class Deduplicator:
         """把 ``other`` 合并进 ``target``，返回被补全的字段名列表。"""
         filled: list[str] = []
 
+        if target.title and other.title and target.title.strip() != other.title.strip():
+            self._record_conflict(target, "title", target.title, other.title)
+
         # ---- 标量字段：空则补 ----
         if not target.title and other.title:
             target.title = other.title
@@ -328,6 +332,10 @@ class Deduplicator:
             target.arxiv_id = other.arxiv_id
             filled.append("arxiv_id")
 
+        if not target.venue_hint and other.venue_hint:
+            target.venue_hint = other.venue_hint
+            filled.append("venue_hint")
+
         if not target.publication and other.publication:
             target.publication = other.publication
             filled.append("publication")
@@ -339,6 +347,15 @@ class Deduplicator:
         ):
             # 简报式 venue（如 "CVPR"）被完整名替换；差异过大才替换，避免来回抖动
             self._record_conflict(target, "publication", target.publication, other.publication)
+
+        for field_name in ("issn", "eissn"):
+            current_value = getattr(target, field_name)
+            other_value = getattr(other, field_name)
+            if not current_value and other_value:
+                setattr(target, field_name, other_value)
+                filled.append(field_name)
+            elif current_value and other_value and re.sub(r"\W", "", str(current_value)).upper() != re.sub(r"\W", "", str(other_value)).upper():
+                self._record_conflict(target, field_name, current_value, other_value)
 
         if not target.paper_url and other.paper_url:
             target.paper_url = other.paper_url
@@ -362,6 +379,8 @@ class Deduplicator:
             self._record_conflict(target, "year", target.year, other.year)
 
         # ---- 作者：空则补；都非空时取更完整的一份 ----
+        if target.authors and other.authors and target.authors != other.authors:
+            self._record_conflict(target, "authors", target.authors, other.authors)
         if not target.authors and other.authors:
             target.authors = list(other.authors)
             filled.append("authors")

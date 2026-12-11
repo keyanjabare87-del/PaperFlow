@@ -199,6 +199,7 @@ class ArxivClient:
                     ],
                     "doi": entry.findtext(f"{ARXIV_NS}doi"),
                     "journal_ref": entry.findtext(f"{ARXIV_NS}journal_ref"),
+                    "comment": entry.findtext(f"{ARXIV_NS}comment"),
                     "primary_category": (
                         entry.find(f"{ARXIV_NS}primary_category").get("term")
                         if entry.find(f"{ARXIV_NS}primary_category") is not None
@@ -256,6 +257,8 @@ class ArxivClient:
             source_ids={self.name: arxiv_id or ""},
             # journal_ref 表示「正式发表于」，作为期刊信息保留；类型仍记为预印本
             publication=collapse_whitespace(entry.get("journal_ref")) or None,
+            # comment 常写明"已录用至某会议"，是 CCF 判定的有效线索
+            venue_hint=collapse_whitespace(entry.get("comment")) or None,
             paper_url=paper_url,
             pdf_url=pdf_url,
             pdf_url_source=self.name,

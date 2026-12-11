@@ -22,7 +22,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
-from typing import Any, Iterable, Sequence
+from typing import Any, ClassVar, Iterable, Sequence
 
 # --------------------------------------------------------------------------- #
 # 常量：来源名与论文类型
@@ -32,12 +32,15 @@ SOURCE_SEMANTIC_SCHOLAR = "semantic_scholar"
 SOURCE_OPENALEX = "openalex"
 SOURCE_ARXIV = "arxiv"
 SOURCE_CROSSREF = "crossref"
+#: CS 会议官方数据（ICLR/NeurIPS/ICML 等）；替代已启用反爬的 dblp
+SOURCE_OPENREVIEW = "openreview"
 
 ALL_SOURCES: tuple[str, ...] = (
     SOURCE_SEMANTIC_SCHOLAR,
     SOURCE_OPENALEX,
     SOURCE_ARXIV,
     SOURCE_CROSSREF,
+    SOURCE_OPENREVIEW,
 )
 
 #: 来源权威度（用于合并时决定「主来源」，数值越大越权威）。
@@ -46,6 +49,8 @@ ALL_SOURCES: tuple[str, ...] = (
 SOURCE_AUTHORITY: dict[str, int] = {
     SOURCE_OPENALEX: 4,
     SOURCE_SEMANTIC_SCHOLAR: 3,
+    # OpenReview 是会议官方投稿系统，venue 与接收状态比聚合源可靠
+    SOURCE_OPENREVIEW: 3,
     SOURCE_CROSSREF: 2,
     SOURCE_ARXIV: 1,
 }
@@ -387,6 +392,10 @@ class PaperMetadata:
     #: 期刊或会议名称（原文，未归一化）。为 None 表示源未提供或为预印本。
     publication: str | None = None
 
+    #: 期刊印刷版与电子版 ISSN（源值原样保留，编辑接口会校验校验位）。
+    issn: str | None = None
+    eissn: str | None = None
+
     #: 论文落地页 URL（摘要页/出版商页），用于人工查看。
     paper_url: str | None = None
 
@@ -411,6 +420,11 @@ class PaperMetadata:
 
     #: 规范化论文类型，取值见 `ALL_PAPER_TYPES`（journal-article / conference-paper 等）。
     publication_type: str = PAPER_TYPE_UNKNOWN
+
+    #: 出版来源线索（**不是**正式发表信息）。例如 arXiv 的 comment 字段
+    #: "Accepted to CVPR 2025"。CCF 判定会把它当作候选 venue 之一，
+    #: 但它优先级低于 ``publication``（正式发表信息）。
+    venue_hint: str | None = None
 
     #: 关键词/主题词列表。各源口径不同：OpenAlex 为 keywords，
     #: S2 为 fieldsOfStudy（学科领域），arXiv 为分类号（cs.CL）。
@@ -457,8 +471,10 @@ class PaperMetadata:
         if self.source and self.source not in self.sources:
             self.sources.insert(0, self.source)
 
-    #: 参与「信息完整度」计算的字段（合并时用于挑选主记录）
-    RICHNESS_FIELDS: Sequence[str] = (
+    #: 参与「信息完整度」计算的字段（合并时用于挑选主记录）。
+    #: 必须标 ClassVar：否则 dataclass 会把它当成一个字段，``asdict()`` 会把
+    #: 这份常量塞进 API 响应里（实测 /search 返回了多余的 RICHNESS_FIELDS）。
+    RICHNESS_FIELDS: ClassVar[Sequence[str]] = (
         "title",
         "authors",
         "abstract",
@@ -466,6 +482,8 @@ class PaperMetadata:
         "doi",
         "arxiv_id",
         "publication",
+        "issn",
+        "eissn",
         "paper_url",
         "pdf_url",
         "license",

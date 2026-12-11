@@ -1,4 +1,8 @@
 # DEPLOYMENT_GUIDE.md — PaperFlow 本地部署指南（Phase 8）
+> **更新（2026-12-03）**：Dify / Docker 交互方案已废弃并清理；当前前端为
+> `frontend/`（React + TypeScript + Vite）。本文中 Dify 相关章节仅作历史记录，
+> 请以 `README.md` 与 `docs/FRONTEND_DEVELOPMENT.md` 为准。
+
 
 > 目标：在一台 Windows 机器上把 PaperFlow 后端真正跑起来（Ollama + FastAPI + SQLite + Chroma + 本地 PDF），
 > 并与 Dify 连接。本文命令均在本机实测过（除标注"可选"的服务化步骤）。

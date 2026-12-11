@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-04 18:39:49",
+  "stores": {
+    "threads": 8,
+    "iterations": 3,
+    "operations": 96,
+    "elapsed_s": 0.7,
+    "errors": [
+      "worker 7: OperationalError: attempt to write a readonly database"
+    ],
+    "error_count": 1,
+    "tables_present": [
+      "paper_analysis",
+      "paper_classification",
+      "paper_downloads",
+      "papers"
+    ],
+    "missing_tables": [],
+    "passed": false
+  },
+  "tasks": {
+    "submitted": 8,
+    "accepted": 8,
+    "rejected": [],
+    "statuses": {
+      "completed": 8
+    },
+    "progress_ok": true,
+    "elapsed_s": 1.1,
+    "queue_rejected": 4,
+    "passed": true
+  }
+}

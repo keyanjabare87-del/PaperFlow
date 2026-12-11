@@ -20,7 +20,22 @@ from app.api.config import ApiSettings
 from app.api.dependencies import get_settings, get_state, init_state, require_api_key
 from app.api.errors import ErrorCode, install_exception_handlers, map_ollama_error
 from app.api.logging_setup import configure_logging, get_logger
-from app.api.routers import analysis, models, papers, qa, search, tasks
+from app.api.routers import (
+    agent,
+    analysis,
+    ccf,
+    imports,
+    memory,
+    models,
+    papers,
+    qa,
+    reports,
+    research,
+    runtime,
+    sci,
+    search,
+    tasks,
+)
 
 logger = get_logger()
 
@@ -42,6 +57,16 @@ async def lifespan(_: FastAPI):
         len(state.registry.list_papers()),
         settings.task_db,
     )
+    # 研究 Agent：进程重启后 running 会话的执行线程已消失，统一降级为 paused，
+    # 等用户确认后再续跑（不自动执行副作用）。
+    try:
+        from app.api.routers import research as research_router
+
+        recovery = research_router.get_research_service().recover_interrupted(auto_resume=False)
+        if recovery["paused"]:
+            logger.info("研究 Agent：%s 个中断会话已标记为 paused，等待用户恢复", recovery["paused"])
+    except Exception as exc:  # noqa: BLE001 - 恢复失败不能阻止服务启动
+        logger.warning("研究 Agent 中断恢复失败：%s", exc)
     try:
         yield
     finally:
@@ -114,8 +139,16 @@ def create_app() -> FastAPI:
     app.include_router(papers.router)
     app.include_router(tasks.router)
     app.include_router(analysis.router)
+    app.include_router(reports.router)
     app.include_router(qa.router)
     app.include_router(models.router)
+    app.include_router(ccf.router)
+    app.include_router(sci.router)
+    app.include_router(imports.router)
+    app.include_router(agent.router)
+    app.include_router(research.router)
+    app.include_router(runtime.router)
+    app.include_router(memory.router)
 
     @app.get("/api/v1/health", tags=["system"])
     def health() -> dict:
@@ -135,10 +168,39 @@ def create_app() -> FastAPI:
         default_provider = default.get("provider") or "ollama"
         # 默认模型是云端时，Ollama 离线不影响服务可用性判断
         healthy = ollama_ok or default_provider != "ollama"
+
+        # 向量库探活：index_status 只是 SQLite 里的乐观标记，向量库打不开时
+        # 它仍然显示 "indexed"，问答/语义检索却全部失败。必须真读一次。
+        vector_state: dict[str, Any] = {"status": "unknown", "count": None, "path": ""}
+        try:
+            from app.core.paths import CHROMA_DIR
+            from app.rag.vector_store import get_vector_store
+
+            store = get_vector_store(ensure_metadata=False)
+            vector_state = {
+                "status": "ok",
+                "count": int(store._collection.count()),
+                "path": str(CHROMA_DIR),
+            }
+        except Exception as exc:  # noqa: BLE001 - 健康检查不能自己抛异常
+            vector_state = {
+                "status": "error",
+                "count": None,
+                "path": "",
+                "error": f"{type(exc).__name__}: {str(exc)[:200]}",
+            }
+            healthy = False
+
         data = {
             "status": "ok" if healthy else "degraded",
             "ollama": "up" if ollama_ok else "down",
             "ollama_hint": None if ollama_ok else "Ollama 未响应；本地模型相关功能将失败",
+            "vector_store": vector_state,
+            "vector_hint": (
+                None
+                if vector_state.get("status") == "ok"
+                else "向量库不可用：问答与语义检索会失败；检查路径/重建索引"
+            ),
             "models": {
                 "local_first": True,
                 "cloud_auto_switch": False,
@@ -158,7 +220,7 @@ def create_app() -> FastAPI:
         """Dashboard 聚合数据（论文/索引/任务/模型/用量），全部来自真实存储。"""
         return {"success": True, "data": get_state().dashboard(), "message": ""}
 
-    @app.get("/api/v1/usage/summary", tags=["system"])
+    @app.get("/api/v1/usage/summary", tags=["system"], dependencies=[Depends(require_api_key)])
     def usage_summary(
         task_id: str | None = None,
         limit: int = 20,
@@ -178,7 +240,7 @@ def create_app() -> FastAPI:
         }
         return {"success": True, "data": data, "message": ""}
 
-    @app.get("/api/v1/llm/preflight", tags=["system"])
+    @app.get("/api/v1/llm/preflight", tags=["system"], dependencies=[Depends(require_api_key)])
     def llm_preflight() -> dict:
         """预检一次真实的小请求（num_predict=1），验证默认模型可推理。
 
@@ -212,6 +274,34 @@ def create_app() -> FastAPI:
             StaticFiles(directory=str(static_dir), html=True),
             name="admin",
         )
+
+    # React 生产构建（frontend/dist）由 FastAPI 同源提供：
+    # 部署时只需一个进程，不需要额外的 Nginx；/api 前缀仍由上面的路由处理。
+    dist_dir = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    assets_dir = dist_dir / "assets"
+    if dist_dir.is_dir():
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+        from fastapi.responses import FileResponse
+        from fastapi import HTTPException
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def spa_fallback(full_path: str):  # noqa: ANN202
+            """SPA 路由兜底：静态文件存在就返回文件，否则回 index.html。
+
+            - `/api/*`、`/admin/*`、`/docs`、`/openapi.json` 已有路由，不会走到这里；
+              仍显式拒绝 `/api` 前缀，避免把拼错的接口返回成 HTML（那会让调试更痛苦）。
+            - 目录穿越（`..`）直接 404，不做任何文件系统猜测。
+            """
+            if full_path.startswith(("api/", "admin/")) or full_path in ("api", "admin"):
+                raise HTTPException(status_code=404, detail="Not Found")
+            if ".." in Path(full_path).parts:
+                raise HTTPException(status_code=404, detail="Not Found")
+            target = (dist_dir / full_path).resolve()
+            if full_path and target.is_file() and dist_dir.resolve() in target.parents:
+                return FileResponse(target)
+            return FileResponse(dist_dir / "index.html")
 
     return app
 

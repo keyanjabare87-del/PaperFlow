@@ -98,6 +98,20 @@ class AnalysisStore:
             connection.close()
 
     def initialize(self) -> None:
+        # 首次建表串行化：4 个 store 并发初始化同一个库时，DDL 与日志模式切换
+        # 会互相抢锁（压测实测 "attempt to write a readonly database"）。
+        from app.core.schema_guard import serialized_init
+
+        with serialized_init(self.db_path):
+            self._initialize_locked()
+
+    def _initialize_locked(self) -> None:
+        # 幂等 DDL 的进程级去重：表已存在时跳过，省掉无谓的写锁获取
+        # （build_services 每个 pipeline 任务都会构造本 store）。
+        from app.core.schema_guard import already_initialized, mark_initialized
+
+        if already_initialized(self.db_path, "paper_analysis"):
+            return
         with self._connect() as connection:
             connection.execute(
                 """
@@ -127,6 +141,7 @@ class AnalysisStore:
                 "CREATE INDEX IF NOT EXISTS idx_analysis_status "
                 "ON paper_analysis(analysis_status)"
             )
+        mark_initialized(self.db_path, "paper_analysis")
 
     # ---------------------------- 解析产物（JSON 文件） ---------------------------- #
 

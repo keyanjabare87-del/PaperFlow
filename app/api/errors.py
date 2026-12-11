@@ -1,6 +1,6 @@
 """统一错误模型与响应封装。
 
-所有响应都是同一个信封（Dify 工具解析只需要看 ``success``）::
+所有响应都是同一个信封（前端/调用方只需要看 ``success``）::
 
     成功: {"success": true,  "data": {...}, "message": "..."}
     失败: {"success": false, "error_code": "...", "message": "...", "details": {...}}
@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 
 
 class ErrorCode:
-    """稳定的错误码（Dify 侧按 code 分支，不要按 message 文本）。"""
+    """稳定的错误码（前端按 code 分支，不要按 message 文本）。"""
 
     INVALID_PARAM = "INVALID_PARAM"
     CONFIRM_REQUIRED = "CONFIRM_REQUIRED"
@@ -40,10 +40,13 @@ class ErrorCode:
     PDF_PARSE_FAILED = "PDF_PARSE_FAILED"
     ANALYSIS_FAILED = "ANALYSIS_FAILED"
     INDEX_FAILED = "INDEX_FAILED"
+    VECTOR_STORE_ERROR = "VECTOR_STORE_ERROR"
+    CCF_FILTER_REJECTED = "CCF_FILTER_REJECTED"
     TASK_NOT_CANCELLABLE = "TASK_NOT_CANCELLABLE"
     TASK_NOT_RESUMABLE = "TASK_NOT_RESUMABLE"
     TASK_QUEUE_FULL = "TASK_QUEUE_FULL"
     AUTH_FAILED = "AUTH_FAILED"
+    AGENT_FAILED = "AGENT_FAILED"
     INTERNAL_ERROR = "INTERNAL_ERROR"
 
 
@@ -71,10 +74,13 @@ STATUS_BY_CODE: dict[str, int] = {
     ErrorCode.PDF_PARSE_FAILED: 502,
     ErrorCode.ANALYSIS_FAILED: 502,
     ErrorCode.INDEX_FAILED: 502,
+    ErrorCode.VECTOR_STORE_ERROR: 502,
+    ErrorCode.CCF_FILTER_REJECTED: 422,
     ErrorCode.TASK_NOT_CANCELLABLE: 409,
     ErrorCode.TASK_NOT_RESUMABLE: 409,
     ErrorCode.TASK_QUEUE_FULL: 429,
     ErrorCode.AUTH_FAILED: 401,
+    ErrorCode.AGENT_FAILED: 500,
     ErrorCode.INTERNAL_ERROR: 500,
 }
 

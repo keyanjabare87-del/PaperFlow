@@ -5,9 +5,7 @@ from langchain_ollama import OllamaEmbeddings
 from langchain_core.documents import Document
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-CHROMA_DIR = PROJECT_ROOT / "data" / "chroma"
+from app.core.paths import CHROMA_DIR, PROJECT_ROOT
 
 COLLECTION_NAME = "paperflow_papers"
 
@@ -16,7 +14,7 @@ class _CachedEmbeddings:
     """查询嵌入缓存（Phase 5 O-C4）。
 
     嵌入是纯函数：同 (model, text) 恒等向量，缓存不存在过期问题。
-    实测单次 embed_query 15–20ms（GPU 预热后），重复问题（Dify 重试/多轮）
+    实测单次 embed_query 15–20ms（GPU 预热后），重复问题（前端重试/多轮）
     直接命中省去一次 HTTP 往返。容量 2048 条，超限清空（防膨胀）。
     """
 

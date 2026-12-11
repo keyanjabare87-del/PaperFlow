@@ -342,11 +342,22 @@ def merge_intent(data: dict[str, Any], fallback: Intent, current_year: int) -> I
     topic = _as_str(data.get("topic")) or fallback.topic
     topic_original = _as_str(data.get("topic_zh")) or fallback.topic_original
 
-    # 年份：模型给了就用模型的，但要做合法性校验
-    year_from = _as_int(data.get("year_from"))
-    year_to = _as_int(data.get("year_to"))
-    if year_from is None and year_to is None:
+    # 年份：**规则优先**。
+    # 规则解析（_extract_years）是确定性的；Qwen3:4B 在 temperature=0 下仍会给出
+    # 不同年份（实测同一 query 两次得到 2024 vs 2023，即"近三年"被解释成 3 年或 4 年），
+    # 而两个结果都能通过下面的合法性校验，导致**检索范围不可复现**。
+    # 因此规则能解析出年份时忽略模型值，并把差异记进 notes 供排查。
+    model_year_from = _as_int(data.get("year_from"))
+    model_year_to = _as_int(data.get("year_to"))
+    if fallback.year_from is not None or fallback.year_to is not None:
         year_from, year_to = fallback.year_from, fallback.year_to
+        if (model_year_from, model_year_to) != (year_from, year_to):
+            notes.append(
+                f"年份区间以规则解析为准（{year_from}~{year_to}），"
+                f"忽略模型给出的 {model_year_from}~{model_year_to}"
+            )
+    else:
+        year_from, year_to = model_year_from, model_year_to
 
     if year_from is not None and year_to is not None and year_from > year_to:
         notes.append(f"模型给出的年份倒置（{year_from}>{year_to}），已自动对调")

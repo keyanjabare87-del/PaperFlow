@@ -1,0 +1,32 @@
+{
+  "phase": "resume",
+  "counters": {
+    "classify_papers": 1,
+    "save_to_library": 1,
+    "generate_summary": 1
+  },
+  "next_before": [
+    "classify_papers"
+  ],
+  "next_after": [],
+  "elapsed_s": 9.9,
+  "classified": 1,
+  "library_entries": 1,
+  "analyzed": 1,
+  "downloaded": 1,
+  "candidates": 3,
+  "failed_papers": 0,
+  "stage_status": {
+    "parse_query": "ok",
+    "search_papers": "ok",
+    "download_papers": "ok",
+    "analyze_papers": "ok",
+    "classify_papers": "ok",
+    "save_to_library": "ok",
+    "generate_summary": "ok"
+  },
+  "headline": "候选 3｜下载 1｜分析 1｜入库 1",
+  "thread_id": "e2e-resume-004",
+  "db": "D:\\学习\\PapperFlow\\reports\\acceptance\\resume-e2e\\registry.sqlite",
+  "chroma": "D:\\学习\\PapperFlow\\reports\\acceptance\\resume-e2e\\chroma"
+}

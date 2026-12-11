@@ -29,7 +29,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterator, Literal
 
-#: 归一化错误码（API 层与 Dify 侧按此分支）
+#: 归一化错误码（API 层与前端按此分支）
 ErrorCode = Literal[
     "AUTH_FAILED",
     "RATE_LIMITED",

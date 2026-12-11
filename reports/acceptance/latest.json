@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "profile": "offline",
+  "started_at": "2026-12-06T15:36:03.640890+00:00",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cwd": "D:\\学习\\PapperFlow",
+    "network": "disabled by test contract; mocks/fixtures only",
+    "model": "not used"
+  },
+  "isolated_data": "tests/conftest.py redirects database, parsed files, logs and Chroma to pytest temporary storage",
+  "stages": [
+    {
+      "name": "检索",
+      "input": {
+        "tests": [
+          "tests/test_discovery.py"
+        ]
+      },
+      "expected": "固定 HTTP 响应下检索与归一化测试通过",
+      "actual": "53 passed, 1 warning in 4.62s",
+      "duration_seconds": 10.749,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_discovery.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "下载",
+      "input": {
+        "tests": [
+          "tests/test_download.py"
+        ]
+      },
+      "expected": "下载校验、无可用源、重复下载和损坏 PDF 测试通过",
+      "actual": "66 passed, 1 warning in 11.68s",
+      "duration_seconds": 15.374,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_download.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "解析与元数据",
+      "input": {
+        "tests": [
+          "tests/test_services.py",
+          "tests/test_analysis.py"
+        ]
+      },
+      "expected": "PDF 解析、年份边界和分析服务测试通过",
+      "actual": "54 passed, 1 warning in 6.15s",
+      "duration_seconds": 9.728,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_services.py",
+        "tests/test_analysis.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "分析与分类",
+      "input": {
+        "tests": [
+          "tests/test_analysis.py",
+          "tests/test_classification.py"
+        ]
+      },
+      "expected": "分析与分类契约测试通过",
+      "actual": "98 passed, 1 warning in 7.92s",
+      "duration_seconds": 11.101,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_analysis.py",
+        "tests/test_classification.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "入库与向量索引",
+      "input": {
+        "tests": [
+          "tests/test_library.py",
+          "tests/test_workflow.py"
+        ]
+      },
+      "expected": "入库、重复记录、索引失败与流水线测试通过",
+      "actual": "100 passed, 1 warning in 22.43s",
+      "duration_seconds": 25.998,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_library.py",
+        "tests/test_workflow.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "问答",
+      "input": {
+        "tests": [
+          "tests/test_assist.py",
+          "tests/test_library.py"
+        ]
+      },
+      "expected": "问答/RAG 与引用行为测试通过",
+      "actual": "108 passed, 1 warning in 21.01s",
+      "duration_seconds": 24.421,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_assist.py",
+        "tests/test_library.py",
+        "-q"
+      ]
+    },
+    {
+      "name": "长任务恢复",
+      "input": {
+        "tests": [
+          "tests/test_task_resume.py",
+          "tests/test_observability.py"
+        ]
+      },
+      "expected": "取消、恢复、过期任务恢复与事件测试通过",
+      "actual": "19 passed, 1 warning in 4.89s",
+      "duration_seconds": 8.185,
+      "passed": true,
+      "failure_reason": "",
+      "command": [
+        "D:\\anaconda3\\envs\\local-agent\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_task_resume.py",
+        "tests/test_observability.py",
+        "-q"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-06T15:37:49.303922+00:00",
+  "passed": 7,
+  "total": 7,
+  "pass_rate": 1.0,
+  "manual_checks": [
+    "真实检索源与开放 PDF 下载（依赖网络和服务端限流状态）",
+    "真实本地模型生成质量与硬件资源使用（需要已启动 Ollama 和配置模型）",
+    "生产环境写操作及真实用户确认流程（须在备份/沙箱实例人工执行）"
+  ]
+}

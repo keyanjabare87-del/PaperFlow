@@ -60,10 +60,33 @@ def _normalized(text: str) -> str:
 #: 结论中的数值（含小数与百分号）。用于拦截"引文里没有这个数"的编造。
 _NUMBER = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*%?")
 
+#: 结论里的**定位性数字**（章节号 / 页码 / 图表编号 / 公式编号）。
+#: 它们不是事实数值，不应参与数值校验——否则"第 3 节提出了…"会因为引文里
+#: 没有 "3" 而整条事实被拒（实测的误杀来源）。
+#: 同一套规则也作用于引文侧，因此不会引入新的不对称。
+_STRUCTURAL_NUMBER_RE = re.compile(
+    r"第\s*\d+(?:\.\d+)*\s*[节页章节部分条]"
+    r"|\bpp?\.?\s*\d+(?:\s*[-–—]\s*\d+)?\b"
+    r"|\b(?:section|sec\.?|figure|fig\.?|table|tab\.?|equation|eq\.?|algorithm|listing)\s*\d+(?:\.\d+)*\b",
+    re.IGNORECASE,
+)
 
-def _numbers(text: str) -> set[float]:
+
+#: 引文里**嵌在标识符中的数字**（如 ``ResNet-50``、``GPT-4``、``ImageNet-1k``）。
+#: 这类数字是模型/数据集名称的一部分，不能当作对"50 层""4 个头"这类独立数值结论的支持——
+#: 否则 claim "使用 50 层" 会被 quote "ResNet-50" 误放行（BUG-17 的误放行来源）。
+#:
+#: **两侧对称剔除**：claim 写 "ResNet-50 达到 76.2%" 时，claim 侧的 50 也会被剔除，
+#: 不会因为 quote 侧剔除而产生新的误杀。
+_EMBEDDED_NUMBER_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*-\d+(?:\.\d+)?\b")
+
+
+def _numbers(text: str, *, skip_embedded: bool = True) -> set[float]:
+    source = text or ""
+    if skip_embedded:
+        source = _EMBEDDED_NUMBER_RE.sub(" ", source)
     values: set[float] = set()
-    for match in _NUMBER.finditer(text or ""):
+    for match in _NUMBER.finditer(source):
         try:
             values.add(float(match.group(1)))
         except ValueError:  # pragma: no cover - 正则已保证可解析
@@ -77,13 +100,23 @@ def _unsupported_numbers(claim: str, citations: Sequence[Citation]) -> list[str]
     这是语言无关的硬校验：中文结论里的 "8 个注意力头" 与英文引文里的 "h = 8"
     可以直接比对数字。数值编造（把 28.4 写成 38.4）是 RAG 最危险的错误，
     而"引文存在"本身拦不住它。
+
+    两侧都先剔除两类不该参与比对的数字，保持对称（避免单侧剔除制造新的误杀）：
+
+    - **定位性数字**（``_STRUCTURAL_NUMBER_RE``）：章节号/页码/图表编号。
+      否则"第 3 节提出了…"会因为引文里没有 "3" 而整条被拒。
+    - **标识符内数字**（``_EMBEDDED_NUMBER_RE``）：``ResNet-50`` 里的 50。
+      否则"使用 50 层"会被 "ResNet-50" 误放行。
+
+    为什么不用"数字前后 10 字符必须有公共词"：那会破坏本模块的跨语言设计——
+    中文 "8 个注意力头" 与英文 "h = 8" 没有任何公共词，却正是要放行的合法组合。
     """
-    claimed = _numbers(claim)
+    claimed = _numbers(_STRUCTURAL_NUMBER_RE.sub(" ", claim or ""))
     if not claimed:
         return []
     quoted: set[float] = set()
     for citation in citations:
-        quoted |= _numbers(citation.quote)
+        quoted |= _numbers(_STRUCTURAL_NUMBER_RE.sub(" ", citation.quote or ""))
     missing = sorted(value for value in claimed if value not in quoted)
     return [f"{value:g}" for value in missing]
 
@@ -167,10 +200,13 @@ def _relocate(
     for candidate in candidates:
         if candidate.evidence_id in evidence_ids:
             continue
+        # 跨论文匹配一律不采信：docstring 已明确"跨论文'找到'同一句话通常是套话，
+        # 不能当作证据"，但实现此前仍返回 verified=True 的 Citation，调用处最终
+        # 标成 fact——用户会把论文 B 的内容误认为论文 A 的结论（BUG-23）。
+        if cited and candidate.paper_id not in preferred_papers:
+            continue
         if _normalized(candidate.content).find(normalized_quote) >= 0:
             note = f"引文实际来自 {candidate.evidence_id}"
-            if cited and candidate.paper_id != cited[0].paper_id:
-                note += "（跨论文匹配，已降级为待核对）"
             return _citation_from(
                 candidate, quote, exact=(quote in candidate.content), note=note
             )
@@ -339,14 +375,22 @@ def validate_claims(
         # 尤其是把 28.4 写成 38.4 这类"引文真、数字假"的情况。
         missing_numbers = _unsupported_numbers(text, citations)
         if missing_numbers:
-            rejected.append(
-                {
-                    "index": index,
-                    "label": LABEL_LABELS[LABEL_FACT],
-                    "text": text[:120],
-                    "reason": f"结论中的数值在引文里找不到：{', '.join(missing_numbers)}",
-                    "quotes": [item["quote"][:80] for item in quotes],
-                }
+            # **降级为推断，而不是整条拒答**。
+            # 数值校验是启发式的：章节号、标识符内数字、跨语言表述都可能造成误杀，
+            # 整条拒答会让合法事实消失在"证据不足"里（用户看到"未找到依据"，
+            # 实际证据充分）。降级后结论仍可见，但**不是事实**——
+            # ``answerable`` 只看 facts，所以不会让编造数值变成可信结论。
+            statements.append(
+                Statement(
+                    label=LABEL_INFERENCE,
+                    text=text,
+                    citations=citations,
+                    note=(
+                        "结论中的数值在引文里找不到（"
+                        + "、".join(missing_numbers)
+                        + "），已降级为推断"
+                    ),
+                )
             )
             continue
 

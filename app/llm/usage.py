@@ -154,6 +154,7 @@ class UsageTracker:
         cache_hits = sum(1 for r in rows if r.get("cache_hit"))
         by_model: dict[str, dict[str, Any]] = {}
         by_provider: dict[str, dict[str, Any]] = {}
+        by_config: dict[str, dict[str, Any]] = {}
         by_task_type: dict[str, int] = {}
         for row in rows:
             bucket = by_model.setdefault(
@@ -175,6 +176,17 @@ class UsageTracker:
                 provider_bucket["seconds"] + (row["duration_s"] or 0), 3
             )
 
+            config_id = row.get("config_id") or "-"
+            config_bucket = by_config.setdefault(
+                config_id, {"calls": 0, "input_tokens": 0, "output_tokens": 0, "seconds": 0.0}
+            )
+            config_bucket["calls"] += 1
+            config_bucket["input_tokens"] += row["input_tokens"] or 0
+            config_bucket["output_tokens"] += row["output_tokens"] or 0
+            config_bucket["seconds"] = round(
+                config_bucket["seconds"] + (row["duration_s"] or 0), 3
+            )
+
             task_type = row.get("task_type") or row.get("caller") or "-"
             by_task_type[task_type] = by_task_type.get(task_type, 0) + 1
         return {
@@ -186,6 +198,7 @@ class UsageTracker:
             "estimated_cost": None,
             "by_model": by_model,
             "by_provider": by_provider,
+            "by_config": by_config,
             "by_task_type": by_task_type,
         }
 

@@ -1,0 +1,51 @@
+{
+  "started_at": "2026-12-04 18:45:00",
+  "side_effect_dir": "C:\\Users\\obullo\\AppData\\Local\\Temp\\paperflow-stress-logs-fgv8i3hp",
+  "llm": {
+    "workers": 4,
+    "rounds": 1,
+    "requests": 4,
+    "concurrency_limit": 1,
+    "max_active": 1,
+    "peak_gpu_mb": 5170,
+    "gpu_total_mb": 6144,
+    "peak_ratio": 0.841,
+    "elapsed_s": 13.0,
+    "failures": [],
+    "durations": [
+      7.88,
+      9.62,
+      11.37,
+      12.96
+    ],
+    "passed": true
+  },
+  "stores": {
+    "threads": 8,
+    "iterations": 3,
+    "operations": 96,
+    "elapsed_s": 0.9,
+    "errors": [],
+    "error_count": 0,
+    "tables_present": [
+      "paper_analysis",
+      "paper_classification",
+      "paper_downloads",
+      "papers"
+    ],
+    "missing_tables": [],
+    "passed": true
+  },
+  "tasks": {
+    "submitted": 8,
+    "accepted": 8,
+    "rejected": [],
+    "statuses": {
+      "completed": 8
+    },
+    "progress_ok": true,
+    "elapsed_s": 0.8,
+    "queue_rejected": 4,
+    "passed": true
+  }
+}

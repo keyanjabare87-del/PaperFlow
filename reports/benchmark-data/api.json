@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-03T22:39:52",
+  "base": "http://127.0.0.1:8602",
+  "iterations": 25,
+  "http": {
+    "/api/v1/health": {
+      "n": 25,
+      "p50_ms": 89.54,
+      "p95_ms": 119.41,
+      "mean_ms": 94.86,
+      "min_ms": 59.38,
+      "max_ms": 210.86,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/dashboard": {
+      "n": 25,
+      "p50_ms": 26.51,
+      "p95_ms": 28.94,
+      "mean_ms": 25.86,
+      "min_ms": 11.9,
+      "max_ms": 30.68,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/papers?page_size=20": {
+      "n": 25,
+      "p50_ms": 43.89,
+      "p95_ms": 63.93,
+      "mean_ms": 46.54,
+      "min_ms": 32.79,
+      "max_ms": 68.99,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/papers/facets": {
+      "n": 25,
+      "p50_ms": 36.88,
+      "p95_ms": 47.97,
+      "mean_ms": 36.6,
+      "min_ms": 23.21,
+      "max_ms": 48.24,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/tasks?limit=50": {
+      "n": 25,
+      "p50_ms": 25.41,
+      "p95_ms": 31.13,
+      "mean_ms": 23.23,
+      "min_ms": 10.23,
+      "max_ms": 38.99,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/models": {
+      "n": 25,
+      "p50_ms": 42.57,
+      "p95_ms": 45.05,
+      "mean_ms": 41.37,
+      "min_ms": 25.99,
+      "max_ms": 46.51,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/models/effective": {
+      "n": 25,
+      "p50_ms": 57.63,
+      "p95_ms": 76.66,
+      "mean_ms": 57.53,
+      "min_ms": 40.51,
+      "max_ms": 78.02,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/models/embedding": {
+      "n": 25,
+      "p50_ms": 25.72,
+      "p95_ms": 29.69,
+      "mean_ms": 22.34,
+      "min_ms": 9.47,
+      "max_ms": 30.97,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/usage/summary": {
+      "n": 25,
+      "p50_ms": 59.43,
+      "p95_ms": 75.7,
+      "mean_ms": 61.22,
+      "min_ms": 43.52,
+      "max_ms": 88.97,
+      "status": [
+        200
+      ]
+    },
+    "/api/v1/papers/P-a629895e6647": {
+      "n": 25,
+      "p50_ms": 59.17,
+      "p95_ms": 71.73,
+      "mean_ms": 59.51,
+      "min_ms": 40.73,
+      "max_ms": 72.68,
+      "status": [
+        200
+      ]
+    }
+  },
+  "papers_list_ab": {
+    "papers_total": 3,
+    "page_size": 20,
+    "sql_pagination": {
+      "n": 200,
+      "p50_ms": 11.46,
+      "p95_ms": 15.71,
+      "mean_ms": 11.93,
+      "min_ms": 9.23,
+      "max_ms": 21.67
+    },
+    "full_scan_slice": {
+      "n": 200,
+      "p50_ms": 11.4,
+      "p95_ms": 15.21,
+      "mean_ms": 11.82,
+      "min_ms": 8.89,
+      "max_ms": 21.0
+    },
+    "speedup_mean": 0.99
+  }
+}

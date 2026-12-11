@@ -148,6 +148,37 @@ def _is_private_host(host: str) -> bool:
     )
 
 
+def _resolves_to_private(host: str) -> bool:
+    """把域名解析成 IP 后再判一次私网（防"指向内网的域名"绕过）。
+
+    :func:`_is_private_host` 只能判**字面量** IP 与 localhost/.local/.internal，
+    对普通域名一律返回 False——攻击者用一个解析到 127.0.0.1 的域名即可绕过。
+
+    解析失败时**放行**：离线或受限 DNS 环境下不能让所有下载直接失败，
+    真正的连接失败由下载流程自己报。
+    """
+    import socket
+
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return False
+    for info in infos:
+        try:
+            address = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            continue
+        if (
+            address.is_private
+            or address.is_loopback
+            or address.is_link_local
+            or address.is_reserved
+            or address.is_multicast
+        ):
+            return True
+    return False
+
+
 def check_url_allowed(url: str) -> tuple[str, str]:
     """校验 URL 是否允许下载，返回 ``(scheme, host)``；不允许则抛 ``DownloadError``。"""
     if not url or not url.strip():
@@ -172,6 +203,11 @@ def check_url_allowed(url: str) -> tuple[str, str]:
 
     if _is_private_host(host):
         raise DownloadError("unavailable", f"拒绝访问私网/环回地址：{host}")
+
+    if _resolves_to_private(host):
+        raise DownloadError(
+            "unavailable", f"拒绝访问解析到私网/环回地址的域名：{host}"
+        )
 
     return parsed.scheme, host
 

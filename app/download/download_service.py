@@ -677,6 +677,12 @@ class DownloadService:
     def _register(self, paper: PaperMetadata, final_path: Path, check: PdfCheck) -> dict:
         """调用现有 PaperRegistry 登记（复用其哈希、ID 与去重逻辑）。"""
         try:
+            from app.discovery.sci import extract_issn_candidates
+
+            issns = extract_issn_candidates({"issn": paper.issn, "publication": paper.publication or ""})
+            issn_value = paper.issn or (f"{issns[0][:4]}-{issns[0][4:]}" if issns and len(issns[0]) == 8 else (issns[0] if issns else ""))
+            eissn_value = paper.eissn or ""
+            source = "+".join(paper.sources or ([paper.source] if paper.source else [])) or "search_unknown"
             return self.registry.register_paper(
                 title=paper.title or final_path.stem,
                 file_path=str(final_path),
@@ -686,6 +692,20 @@ class DownloadService:
                 keywords=", ".join(paper.keywords[:20]),
                 category="",
                 total_pages=check.pages or 0,
+                publication=paper.publication or "",
+                issn=issn_value,
+                eissn=eissn_value,
+                doi=paper.doi or "",
+                arxiv_id=paper.arxiv_id or "",
+                metadata_sources={
+                    field: source for field, value in {
+                        "title": paper.title, "authors": paper.authors, "year": paper.year,
+                        "publication": paper.publication, "issn": issn_value,
+                        "eissn": eissn_value,
+                        "doi": paper.doi, "arxiv_id": paper.arxiv_id,
+                    }.items() if value
+                },
+                metadata_conflicts=paper.field_conflicts or {},
             )
         except Exception as exc:
             return {"success": False, "error": f"{type(exc).__name__}: {exc}"}

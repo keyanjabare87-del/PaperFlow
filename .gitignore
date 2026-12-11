@@ -47,3 +47,10 @@ desktop.ini
 # WorkBuddy 会话与记忆（项目数据，不对外）
 .workbuddy/
 .workbuddy-ai/
+
+# 前端
+frontend/node_modules/
+*.tsbuildinfo
+frontend/dist/
+frontend/.vite/
+frontend/*.local

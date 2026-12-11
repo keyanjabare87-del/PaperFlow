@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -59,7 +60,7 @@ class EvidenceRetriever:
         )
         self.last_error = ""
         # Phase 5（O-C5）：collect 结果 TTL 缓存（键含查询/范围/k/阈值）。
-        # 证据分块与嵌入均确定性，TTL 只防"文献库变更后短窗口内误用"；60s 足够覆盖 Dify 重问。
+        # 证据分块与嵌入均确定性，TTL 只防"文献库变更后短窗口内误用"；60s 足够覆盖前端重复提问。
         self._collect_cache: dict[str, tuple[float, float, list[Evidence]]] = {}
         self._collect_ttl = 60.0
 
@@ -112,7 +113,14 @@ class EvidenceRetriever:
         allowed = {str(item) for item in paper_ids} if paper_ids else None
 
         try:
-            hits = self.vector_index.search(query, k=max(k * 4, 12), score_threshold=min_score)
+            # 指定论文时把范围下推到向量库：先全库 top-k 再内存过滤，
+            # 会把目标论文的分块整段挤掉（实测中文问句命中为空）。
+            hits = self.vector_index.search(
+                query,
+                k=max(k * 4, 12),
+                score_threshold=min_score,
+                paper_ids=list(allowed) if allowed else None,
+            )
         except VectorIndexError as exc:
             self.last_error = str(exc)
             return []
@@ -248,9 +256,10 @@ def merge_evidence(groups: Iterable[Sequence[Evidence]], k: int | None = None) -
     merged.sort(key=lambda item: -float(item.score or 0.0))
     if k is not None:
         merged = merged[:k]
-    for position, item in enumerate(merged, start=1):
-        item.evidence_id = f"E{position}"
-    return merged
+    # 重新编号必须**复制**而不是就地改：``groups`` 里的 Evidence 可能来自
+    # ``EvidenceRetriever._collect_cache``（60s TTL）。就地改会污染缓存对象——
+    # 下次缓存命中拿到的对象带着上一次合并的编号，与本次 prompt 里的编号不一致。
+    return [replace(item, evidence_id=f"E{position}") for position, item in enumerate(merged, start=1)]
 
 
 def registry_db_path(registry: Any) -> Path:

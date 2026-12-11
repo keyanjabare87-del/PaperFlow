@@ -1,4 +1,8 @@
 # USER_GUIDE.md — PaperFlow 使用手册（面向最终用户）
+> **更新（2026-12-03）**：Dify / Docker 交互方案已废弃并清理；当前前端为
+> `frontend/`（React + TypeScript + Vite）。本文中 Dify 相关章节仅作历史记录，
+> 请以 `README.md` 与 `docs/FRONTEND_DEVELOPMENT.md` 为准。
+
 
 > 打开 Dify 应用（Chatflow「PaperFlow 科研助手」或 Agent 版），直接用自然语言操作。
 > 所有能力由本地 PaperFlow 提供：数据不出本机，模型本地推理。

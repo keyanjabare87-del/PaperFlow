@@ -86,6 +86,9 @@ class Evidence(BaseModel):
     quote: str = ""
     #: 该引文所在页码（1-based）；模型不确定时为 None
     page: int | None = None
+    #: 该引文是否通过原文比对；None 表示未校验。
+    #: **只能由 verify_evidence 写入**，模型输出会被 from_llm_payload 剥离。
+    verified: bool | None = None
 
     @field_validator("quote", mode="before")
     @classmethod
@@ -108,6 +111,10 @@ class AnalysisField(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
     #: 证据是否通过原文比对；None 表示未校验（由校验阶段填写，模型不应输出）
     verified: bool | None = None
+    #: 模型**原始标注**的页码（核验纠正之前），仅供审计与回溯。
+    #: None 表示尚未核验过；一旦核验就固定为首次核验时的模型标注值，
+    #: 后续 reverify 不会覆盖（否则纠正后的页码会被当成"模型标注"）。
+    model_cited_pages: list[int] | None = None
 
     @field_validator("summary", mode="before")
     @classmethod
@@ -161,6 +168,13 @@ class AnalysisField(BaseModel):
             return [{"quote": item} if isinstance(item, str) else item for item in value]
         return []
 
+    @field_validator("model_cited_pages", mode="before")
+    @classmethod
+    def _clean_model_cited_pages(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        return cls._clean_pages(value)
+
     @property
     def is_empty(self) -> bool:
         """是否完全没有内容（用于统计"提取到几项"）。"""
@@ -174,6 +188,36 @@ class AnalysisField(BaseModel):
         if self.items:
             parts.append("；".join(self.items))
         return "\n".join(parts) if parts else ""
+
+
+#: 核验结论只能由 ``verify_evidence`` 写入。这些键即使出现在模型输出里也必须剥离：
+#: ``AnalysisField.verified`` 是声明字段，模型若输出 ``verified: true``，
+#: 在"字段没有任何证据"（核验阶段 results 为空、不覆盖）时会直接落库，
+#: 让用户看到一个从未核验过的字段标着"已核验"。
+_VERIFICATION_OWNED_FIELD_KEYS = frozenset({"verified", "model_cited_pages"})
+_VERIFICATION_OWNED_EVIDENCE_KEYS = frozenset({"verified"})
+
+
+def _strip_verification_fields(value: Any) -> Any:
+    """剥离模型输出中属于"核验阶段"的键（字段级 + 证据级）。"""
+    if not isinstance(value, dict):
+        return value
+    cleaned = {
+        key: item for key, item in value.items() if key not in _VERIFICATION_OWNED_FIELD_KEYS
+    }
+    evidence = cleaned.get("evidence")
+    if isinstance(evidence, list):
+        cleaned["evidence"] = [
+            {
+                key: item
+                for key, item in entry.items()
+                if key not in _VERIFICATION_OWNED_EVIDENCE_KEYS
+            }
+            if isinstance(entry, dict)
+            else entry
+            for entry in evidence
+        ]
+    return cleaned
 
 
 class PaperAnalysis(BaseModel):
@@ -235,7 +279,11 @@ class PaperAnalysis(BaseModel):
         missing = [name for name in ANALYSIS_FIELDS if name not in payload]
         analysis = cls.model_validate(
             {
-                **{key: value for key, value in payload.items() if key in ANALYSIS_FIELDS},
+                **{
+                    key: _strip_verification_fields(value)
+                    for key, value in payload.items()
+                    if key in ANALYSIS_FIELDS
+                },
                 "paper_id": paper_id,
                 "title": title,
                 "model": model,

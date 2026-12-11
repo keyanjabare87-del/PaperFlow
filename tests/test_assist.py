@@ -917,7 +917,14 @@ class TestNumberGuard(unittest.TestCase):
             )
         ]
 
-    def test_fabricated_number_is_rejected(self) -> None:
+    def test_fabricated_number_is_downgraded_to_inference(self) -> None:
+        """编造数值**绝不能成为事实**。
+
+        契约变更（BUG-17 ③）：数值校验是启发式的（章节号、标识符内数字、跨语言表述
+        都可能误杀），整条拒答会让合法事实消失在"证据不足"里。因此改为**降级为推断**：
+        结论仍可见但 ``is_fact`` 为 False，``answerable`` 只看 facts，
+        所以编造数值不会变成可信结论。
+        """
         claim = {
             "label": "fact",
             "text": "模型在英德翻译上取得 38.4 BLEU",
@@ -930,10 +937,59 @@ class TestNumberGuard(unittest.TestCase):
             ],
         }
         statements, rejected = validate_claims([claim], self.evidence)
-        self.assertEqual(statements, [])
-        self.assertEqual(len(rejected), 1)
-        self.assertIn("数值", rejected[0]["reason"])
-        self.assertIn("38.4", rejected[0]["reason"])
+        self.assertEqual(len(statements), 1, rejected)
+        statement = statements[0]
+        self.assertEqual(statement.label, "inference")
+        self.assertFalse(statement.is_fact, "编造数值不得成为事实")
+        self.assertIn("数值", statement.note)
+        self.assertIn("38.4", statement.note)
+        self.assertEqual(rejected, [])
+
+    def test_embedded_identifier_number_does_not_support_claim(self) -> None:
+        """标识符内的数字（ResNet-50）不能支持独立数值结论（"50 层"）。"""
+        evidence = [make_evidence(content="We use ResNet-50 as the backbone.")]
+        claim = {
+            "label": "fact",
+            "text": "模型使用 50 层网络",
+            "evidence_ids": ["E1"],
+            "quotes": [{"evidence_id": "E1", "quote": "We use ResNet-50 as the backbone."}],
+        }
+        statements, _ = validate_claims(claim and [claim], evidence)
+        self.assertEqual(len(statements), 1)
+        self.assertFalse(statements[0].is_fact, "ResNet-50 的 50 不能支持「50 层」")
+
+    def test_embedded_number_is_symmetric(self) -> None:
+        """两侧对称：claim 自己写 ResNet-50 时不会被误杀。"""
+        evidence = [
+            make_evidence(content="ResNet-50 achieves 76.2% accuracy on ImageNet.")
+        ]
+        claim = {
+            "label": "fact",
+            "text": "ResNet-50 达到 76.2% 准确率",
+            "evidence_ids": ["E1"],
+            "quotes": [
+                {
+                    "evidence_id": "E1",
+                    "quote": "ResNet-50 achieves 76.2% accuracy on ImageNet.",
+                }
+            ],
+        }
+        statements, _ = validate_claims([claim], evidence)
+        self.assertEqual(len(statements), 1)
+        self.assertTrue(statements[0].is_fact, statements[0].note)
+
+    def test_cross_language_number_still_passes(self) -> None:
+        """跨语言数值比对仍放行：中文「8 个注意力头」vs 英文「h = 8」。"""
+        evidence = [make_evidence(content="we set h = 8 in all layers")]
+        claim = {
+            "label": "fact",
+            "text": "模型使用 8 个注意力头",
+            "evidence_ids": ["E1"],
+            "quotes": [{"evidence_id": "E1", "quote": "we set h = 8 in all layers"}],
+        }
+        statements, _ = validate_claims([claim], evidence)
+        self.assertEqual(len(statements), 1)
+        self.assertTrue(statements[0].is_fact, statements[0].note)
 
     def test_supported_number_passes(self) -> None:
         claim = {

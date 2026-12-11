@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-04T10:44:37+00:00",
+  "count": 1,
+  "papers": {
+    "P-de24ede0f541": {
+      "paper_id": "P-de24ede0f541",
+      "title": "JOURNAL OF LATEX CLASS FILES, VOL. XX, NO. XX, AUGUST 2019",
+      "year": 2020,
+      "pdf_path": "D:\\学习\\PapperFlow\\reports\\acceptance\\resume-e2e\\papers\\2020\\a-comprehensive-survey-on-graph-neural-networks_e9496b907ad4.pdf",
+      "pdf_exists": true,
+      "file_hash": "de24ede0f541343b8bce39289120c835a9a2cc6a29e24877430f87f205e84280",
+      "analysis_status": "ok",
+      "analysis_ok": true,
+      "evidence_valid": true,
+      "evidence_passed": 5,
+      "evidence_total": 5,
+      "category": "Machine Learning / Supervised Learning",
+      "confidence": 0.85,
+      "needs_review": false,
+      "tag_count": 8,
+      "filed_at": "2026-12-04T10:44:32+00:00",
+      "index": {
+        "success": true,
+        "skipped": false,
+        "chunks": 210,
+        "vectors_added": 210,
+        "reused": 0,
+        "pages": 22
+      }
+    }
+  }
+}

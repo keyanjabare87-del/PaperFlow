@@ -34,6 +34,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
@@ -116,6 +117,20 @@ class DownloadManager:
             connection.close()
 
     def initialize(self) -> None:
+        # 首次建表串行化（理由见 app/core/schema_guard.serialized_init）
+        from app.core.schema_guard import serialized_init
+
+        with serialized_init(self.db_path):
+            self._initialize_locked()
+
+    def _initialize_locked(self) -> None:
+        # 幂等 DDL 的进程级去重：表已存在时跳过，省掉无谓的写锁获取
+        # （build_services 每个 pipeline 任务都会构造本 manager）。
+        from app.core.schema_guard import already_initialized, mark_initialized
+
+        tables = ("paper_downloads", "paper_ccf_evidence")
+        if already_initialized(self.db_path, tables):
+            return
         with self._connect() as connection:
             # 不使用 WAL：在部分环境（含受管控的文件系统/容器）下，WAL 需要创建 -shm
             # 共享内存文件，失败时并发写入会报 "attempt to write a readonly database"。
@@ -155,6 +170,30 @@ class DownloadManager:
                 "CREATE INDEX IF NOT EXISTS idx_downloads_paper "
                 "ON paper_downloads(paper_id)"
             )
+            # CCF 认证证据：下载时留档，供事后复核"为什么判定为 CCF-A"
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS paper_ccf_evidence (
+                    paper_id           TEXT PRIMARY KEY,
+                    candidate_id       TEXT,
+                    status             TEXT NOT NULL,
+                    rank               TEXT,
+                    catalog_version    TEXT,
+                    catalog_sha256     TEXT,
+                    venue_raw          TEXT,
+                    venue_canonical    TEXT,
+                    venue_type         TEXT,
+                    venue_category     TEXT,
+                    match_mode         TEXT,
+                    match_note         TEXT,
+                    matched_entry      TEXT,
+                    checked_at         TEXT,
+                    created_at         TEXT NOT NULL,
+                    updated_at         TEXT NOT NULL
+                )
+                """
+            )
+        mark_initialized(self.db_path, tables)
 
     # ---------------------------- 写入 ---------------------------- #
 
@@ -342,6 +381,75 @@ class DownloadManager:
                 (file_hash, DOWNLOADED, DUPLICATE),
             ).fetchone()
         return dict(row) if row else None
+
+    def save_ccf_evidence(
+        self,
+        paper_id: str,
+        candidate_id: str,
+        verdict: dict[str, Any],
+    ) -> None:
+        """保存 CCF 判定证据（下载后留档，可复核）。"""
+        now = _now()
+        matched = verdict.get("matched_entry") or {}
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT INTO paper_ccf_evidence (
+                    paper_id, candidate_id, status, rank, catalog_version,
+                    catalog_sha256, venue_raw, venue_canonical, venue_type,
+                    venue_category, match_mode, match_note, matched_entry,
+                    checked_at, created_at, updated_at
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(paper_id) DO UPDATE SET
+                    candidate_id=excluded.candidate_id,
+                    status=excluded.status,
+                    rank=excluded.rank,
+                    catalog_version=excluded.catalog_version,
+                    catalog_sha256=excluded.catalog_sha256,
+                    venue_raw=excluded.venue_raw,
+                    venue_canonical=excluded.venue_canonical,
+                    venue_type=excluded.venue_type,
+                    venue_category=excluded.venue_category,
+                    match_mode=excluded.match_mode,
+                    match_note=excluded.match_note,
+                    matched_entry=excluded.matched_entry,
+                    checked_at=excluded.checked_at,
+                    updated_at=excluded.updated_at
+                """,
+                (
+                    paper_id,
+                    candidate_id,
+                    str(verdict.get("status") or "UNKNOWN"),
+                    verdict.get("rank"),
+                    verdict.get("catalog_version"),
+                    verdict.get("catalog_source_sha256"),
+                    verdict.get("venue_raw"),
+                    verdict.get("venue_canonical"),
+                    verdict.get("venue_type"),
+                    verdict.get("venue_category"),
+                    verdict.get("match_mode"),
+                    verdict.get("match_note"),
+                    json.dumps(matched, ensure_ascii=False) if matched else None,
+                    verdict.get("checked_at"),
+                    now,
+                    now,
+                ),
+            )
+
+    def get_ccf_evidence(self, paper_id: str) -> dict[str, Any] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM paper_ccf_evidence WHERE paper_id = ?", (paper_id,)
+            ).fetchone()
+        if row is None:
+            return None
+        item = dict(row)
+        if item.get("matched_entry"):
+            try:
+                item["matched_entry"] = json.loads(item["matched_entry"])
+            except (TypeError, ValueError):
+                item["matched_entry"] = None
+        return item
 
     def list_records(
         self,

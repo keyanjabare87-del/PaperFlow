@@ -26,8 +26,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CHROMA_DIR = PROJECT_ROOT / "data" / "chroma"
+from app.core.paths import CHROMA_DIR as DEFAULT_CHROMA_DIR
+from app.core.paths import PROJECT_ROOT
 COLLECTION_NAME = "paperflow_papers"
 
 #: 单次 get 的分页大小（Chroma 单次返回有上限，全量拉取必须分页）
@@ -145,10 +145,11 @@ class ChromaVectorIndex:
         return len(payload.get("ids") or [])
 
     def count_for_paper(self, paper_id: str, file_paths: Sequence[str] = ()) -> int:
-        """统计某篇论文的分块数（优先按 paper_id，老数据回退到路径/文件名）。
+        """统计某篇论文的分块数（新旧写入方式取并集，不重复计数）。
 
-        比 ``iter_rows()`` 全量扫描快得多：Chroma 的 ``where`` 过滤在库内完成，
-        只返回匹配的 id 列表。三层回退顺序与 :class:`PathIndex` 的归属规则一致。
+        新数据带 ``paper_id``，老数据只有 ``file_path``/``source``；
+        两者可能同时存在。用 Chroma ``$or`` 做并集（同一分块即使两个条件都命中
+        也只返回一次），比"先数 paper_id、为 0 再数路径"更准确。
         """
         def _count(where: dict[str, Any]) -> int:
             try:
@@ -156,15 +157,31 @@ class ChromaVectorIndex:
             except VectorIndexError:
                 return 0
 
+        clauses: list[dict[str, Any]] = []
+        if paper_id:
+            clauses.append({"paper_id": paper_id})
+        for path in file_paths:
+            if path:
+                clauses.append({"file_path": str(path)})
+
+        if len(clauses) == 1:
+            total = _count(clauses[0])
+        elif len(clauses) > 1:
+            total = _count({"$or": clauses})
+        else:
+            total = 0
+        if total:
+            return total
+
+        # 并集查不到（或当前 Chroma 不支持 $or）时，回退到 paper_id 单查
         total = _count({"paper_id": paper_id}) if paper_id else 0
         if total:
             return total
-        for path in file_paths:
-            if not path:
-                continue
-            total = _count({"file_path": str(path)})
+        for clause in clauses:
+            total = _count(clause)
             if total:
                 return total
+        # 最后回退到文件名（老数据可能只写了 source）
         for path in file_paths:
             if not path:
                 continue
@@ -207,13 +224,23 @@ class ChromaVectorIndex:
         query: str,
         k: int = 5,
         score_threshold: float = 0.0,
+        paper_ids: Sequence[str] | None = None,
     ) -> list[ChunkHit]:
-        """语义检索。返回按相关度降序的分块。"""
+        """语义检索。返回按相关度降序的分块。
+
+        ``paper_ids`` 非空时**在向量库层过滤**（``where={"paper_id": {"$in": ...}}``），
+        而不是取完全库 top-k 再在内存里筛。后者在指定论文问答时会把目标论文
+        整段丢掉：实测「这篇论文提出了什么方法？」翻译后全库 top-12 不含
+        目标论文，过滤后证据为空，误报"未找到依据"。
+        """
         if not (query or "").strip():
             return []
+        scope = [str(item) for item in paper_ids] if paper_ids else []
         try:
             pairs = self.store().similarity_search_with_relevance_scores(
-                query, k=max(1, int(k))
+                query,
+                k=max(1, int(k)),
+                filter={"paper_id": {"$in": scope}} if scope else None,
             )
         except Exception as exc:
             raise VectorIndexError(f"语义检索失败：{type(exc).__name__}: {exc}") from exc

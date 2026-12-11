@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-12-03T22:31:44",
+  "model": "ollama/qwen3:4b",
+  "cases": [
+    {
+      "id": 3,
+      "title": "下载并生成摘要/分类（多步编排）",
+      "prompt": "下载这些论文，并生成摘要、研究方向和方法分类。",
+      "success": true,
+      "answer": "",
+      "tools_called": [
+        "list_papers"
+      ],
+      "expected_tools": [
+        "download_selected_papers",
+        "summarize_paper",
+        "classify_paper",
+        "get_task_status"
+      ],
+      "expected_hit": [],
+      "expected_missed": [
+        "download_selected_papers",
+        "summarize_paper",
+        "classify_paper",
+        "get_task_status"
+      ],
+      "steps": [
+        {
+          "type": "tool_call",
+          "tool": "list_papers",
+          "args": {},
+          "content": ""
+        },
+        {
+          "type": "tool_result",
+          "tool": "list_papers",
+          "args": null,
+          "content": "论文ID: P-a629895e6647\n标题: A Survey of State of the Art Large Vision Language Models: Alignment, Benchmark, Evaluations and Challenges\n作者: Zongxia Li, Xiyang Wu, Hongyang Du, Liu, Fuxiao, Huy Tran Nghiem, Shi, Guangyao\n年份: 2025\n领域: —\n索引状态: indexed\n\n---\n论文ID: P-de24ede0f541\n标题: A Comprehensive Survey on Graph Neural Networks\n作者: Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Phili"
+        }
+      ],
+      "failed_steps": 0,
+      "elapsed_s": 245.46
+    },
+    {
+      "id": 6,
+      "title": "多论文方法/数据集/结果/创新点比较",
+      "prompt": "比较这三篇论文的方法、数据集、实验结果和创新点。",
+      "success": true,
+      "answer": "三篇论文的对比分析如下（按年份从早到晚）：\n\n1. **《Attention is All You Need》（2017）**  \n   - **方法**：纯注意力机制的Transformer架构（替代循环/卷积）  \n   - **数据集**：WMT 2014英语-德语/法语翻译任务  \n   - **实验结果**：BLEU 28.4（英语-德语任务）  \n   - **创新点**：首次实现端到端纯注意力模型，突破",
+      "tools_called": [
+        "list_papers",
+        "summarize_paper",
+        "summarize_paper",
+        "summarize_paper"
+      ],
+      "expected_tools": [
+        "get_paper_details",
+        "rag_paper_qa",
+        "list_papers"
+      ],
+      "expected_hit": [
+        "list_papers"
+      ],
+      "expected_missed": [
+        "get_paper_details",
+        "rag_paper_qa"
+      ],
+      "steps": [
+        {
+          "type": "tool_call",
+          "tool": "list_papers",
+          "args": {},
+          "content": ""
+        },
+        {
+          "type": "tool_result",
+          "tool": "list_papers",
+          "args": null,
+          "content": "论文ID: P-a629895e6647\n标题: A Survey of State of the Art Large Vision Language Models: Alignment, Benchmark, Evaluations and Challenges\n作者: Zongxia Li, Xiyang Wu, Hongyang Du, Liu, Fuxiao, Huy Tran Nghiem, Shi, Guangyao\n年份: 2025\n领域: —\n索引状态: indexed\n\n---\n论文ID: P-de24ede0f541\n标题: A Comprehensive Survey on Graph Neural Networks\n作者: Zonghan Wu, Shirui Pan, Fengwen Chen, Guodong Long, Chengqi Zhang, Phili"
+        },
+        {
+          "type": "tool_call",
+          "tool": "summarize_paper",
+          "args": {
+            "paper_id": "P-a629895e6647"
+          },
+          "content": ""
+        },
+        {
+          "type": "tool_result",
+          "tool": "summarize_paper",
+          "args": null,
+          "content": "结构化摘要：\n- research_problem: 大型视觉-语言模型（VLMs）在多模态推理、长上下文处理和跨模态任务中的局限性\n    · 多模态模型在视觉幻觉、模态对齐和跨模态推理方面存在缺陷\n    页码：[1]\n- research_motivation: 现有单模态模型在需要联合视觉、空间、时间及语言推理的任务中存在固有局限，且高质量文本数据有限\n    · 单模态模型无法满足联合视觉、空间、时间及语言推理任务需求\n    页码：[1]\n- methodology: 通过梳理VLMs的架构演进、评估基准扩展及后训练技术发展，分析2025-2026年前沿模型趋势\n    · 分析架构演进路径\n    页码：[1]\n- model_architecture: 多模态模型架构从双塔模型演进到原生多模态输入输出模型\n    · 双塔对比模型（Era 1）\n    页码：[4]\n- d"
+        },
+        {
+          "type": "tool_call",
+          "tool": "summarize_paper",
+          "args": {
+            "paper_id": "P-de24ede0f541"
+          },
+          "content": ""
+        },
+        {
+          "type": "tool_result",
+          "tool": "summarize_paper",
+          "args": null,
+          "content": "结构化摘要：\n- research_problem: 图数据表示复杂关系，现有机器学习算法难以处理非欧几里得数据\n    页码：[1]\n- research_motivation: 现有机器学习算法假设实例独立，但图数据中节点相互关联，导致传统方法难以应用\n    页码：[1]\n- methodology: 提出图神经网络分类体系，覆盖四种类型并分析其应用\n    页码：[1]\n- model_architecture: \n- dataset: \n- evaluation_metrics: \n- experimental_results: \n- contributions: 提出图神经网络新分类体系，提供全面综述，收集丰富资源\n    · New taxonomy: 将图神经网络分为四类\n    · Comprehensive review: 详细描述代表性模型并比较算法\n    · Ab"
+        },
+        {
+          "type": "tool_call",
+          "tool": "summarize_paper",
+          "args": {
+            "paper_id": "P-d87d482d5ae7"
+          },
+          "content": ""
+        },
+        {
+          "type": "tool_result",
+          "tool": "summarize_paper",
+          "args": null,
+          "content": "结构化摘要：\n- research_problem: 序列转换任务中传统模型依赖循环神经网络或卷积网络，计算效率低且难以并行化\n    页码：[1]\n- research_motivation: 现有循环神经网络模型计算顺序性强，难以并行化，训练时间长且内存受限\n    页码：[1]\n- methodology: 提出仅使用注意力机制的Transformer模型，替代传统循环和卷积结构\n    页码：[1]\n- model_architecture: Transformer由编码器和解码器堆叠组成，每个层包含多头自注意力机制和前馈网络\n    · 编码器：6层堆叠，每层包含多头自注意力和前馈网络\n    页码：[2]\n- dataset: WMT 2014英语-德语和英语-法语翻译任务数据集\n    · WMT 2014 English-to-German\n    页码：[1]\n- eva"
+        }
+      ],
+      "failed_steps": 0,
+      "elapsed_s": 412.61
+    },
+    {
+      "id": 8,
+      "title": "最近五年某领域 CCF-A：去重后批量下载并整理",
+      "prompt": "帮我找出最近五年计算机视觉方向的 CCF-A 论文，去重后批量下载并整理。",
+      "success": true,
+      "answer": "",
+      "tools_called": [],
+      "expected_tools": [
+        "search_papers_online",
+        "download_selected_papers",
+        "get_task_status"
+      ],
+      "expected_hit": [],
+      "expected_missed": [
+        "search_papers_online",
+        "download_selected_papers",
+        "get_task_status"
+      ],
+      "steps": [],
+      "failed_steps": 0,
+      "elapsed_s": 122.66
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "success": 3,
+    "with_tool_calls": 2,
+    "expected_hit_rate": 0.1
+  }
+}

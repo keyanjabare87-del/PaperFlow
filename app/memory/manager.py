@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 
 import sys
@@ -21,6 +22,11 @@ from app.memory.embedding import (
 
 
 from app.llm.legacy import build_legacy_chat_model
+
+logger = logging.getLogger(__name__)
+
+#: 送进记忆抽取提示词的现有记忆条数上限（按 updated_at 倒序取最近 N 条）。
+PROMPT_MEMORY_LIMIT = 5
 
 llm = build_legacy_chat_model(temperature=0, json_mode=True)
 
@@ -108,14 +114,23 @@ def extract_and_update_memories(user_message: str):
 
     existing_memories = get_all_memories()
 
+    # 只把最近 N 条送进提示词：全部塞进去会让 prompt 随记忆数线性膨胀
+    # （100 条 ≈ 5,000 token），挤占 8192 上下文并拖慢推理。
+    # 判断"是新增还是修正"只需要最近的记忆；更早的 ID 即使被模型引用，
+    # 下面的 current_memories 仍会读全量做存在性校验，不会误写。
+    recent = existing_memories[:PROMPT_MEMORY_LIMIT]
     existing_text = "\n".join(
         (
             f"ID={item['id']} | "
             f"类别={item['category']} | "
             f"内容={item['memory']}"
         )
-        for item in existing_memories
+        for item in recent
     )
+    if len(existing_memories) > PROMPT_MEMORY_LIMIT:
+        existing_text += (
+            f"\n（另有 {len(existing_memories) - PROMPT_MEMORY_LIMIT} 条较早记忆未列出）"
+        )
 
     prompt = f"""
 你是一个长期记忆管理器。
@@ -162,12 +177,16 @@ def extract_and_update_memories(user_message: str):
 {{"actions": []}}
 """
 
-    response = llm.invoke(prompt)
+    try:
+        response = llm.invoke(prompt)
+    except Exception as exc:  # noqa: BLE001 - 记忆抽取失败不应中断调用方
+        logger.warning("记忆抽取的模型调用失败，未修改数据库：%s: %s", type(exc).__name__, exc)
+        return
 
     try:
         result = json.loads(response.content)
     except (json.JSONDecodeError, TypeError):
-        print("[Memory] 记忆决策解析失败，未修改数据库。")
+        logger.warning("记忆决策解析失败，未修改数据库。")
         return
 
     # 重新读取，防止模型返回过期或不存在的 ID
@@ -190,17 +209,21 @@ def extract_and_update_memories(user_message: str):
             continue
 
         if action == "add":
-            vector = embed_text(memory)
+            try:
+                vector = embed_text(memory)
 
-            add_memory(
-                category=category,
-                memory=memory,
-                keywords=keywords,
-                source="user_message",
-                embedding=vector,
-            )
+                add_memory(
+                    category=category,
+                    memory=memory,
+                    keywords=keywords,
+                    source="user_message",
+                    embedding=vector,
+                )
+            except Exception as exc:  # noqa: BLE001 - 单条失败不中断其余动作
+                logger.warning("新增记忆失败（跳过）：%s: %s", type(exc).__name__, exc)
+                continue
 
-            print(f"[Memory] 新增：{memory}")
+            logger.info("新增记忆：%s", memory)
 
         elif action == "update":
 
@@ -208,20 +231,24 @@ def extract_and_update_memories(user_message: str):
 
             # 不允许模型更新不存在的记录
             if target_id not in current_memories:
-                print("[Memory] 更新目标不存在，跳过。")
+                logger.warning("更新目标不存在，跳过：%s", target_id)
                 continue
 
-            vector = embed_text(memory)
+            try:
+                vector = embed_text(memory)
 
-            update_memory(
-                memory_id=target_id,
-                category=category,
-                memory=memory,
-                keywords=keywords,
-                embedding=vector,
-            )
+                update_memory(
+                    memory_id=target_id,
+                    category=category,
+                    memory=memory,
+                    keywords=keywords,
+                    embedding=vector,
+                )
+            except Exception as exc:  # noqa: BLE001 - 单条失败不中断其余动作
+                logger.warning("更新记忆失败（跳过）：%s: %s", type(exc).__name__, exc)
+                continue
 
-            print(f"[Memory] 更新 ID={target_id}：{memory}")
+            logger.info("更新记忆 ID=%s：%s", target_id, memory)
 
 
 def initialize_memory():

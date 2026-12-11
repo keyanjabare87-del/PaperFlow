@@ -1,4 +1,4 @@
-# PaperFlow API 接口清单与 Dify 接入说明
+# PaperFlow API 接口清单与前端接入说明
 
 > 阶段 9 增量（模型管理 / Dashboard / reindex）见文末 §六；§五的历史边界已就地更新。
 
@@ -125,7 +125,7 @@ curl -X POST http://127.0.0.1:8600/api/v1/qa -H "Content-Type: application/json"
 
 ## 四、任务系统设计（摘要）
 
-- 状态机：`pending → running → completed | failed | cancelled`
+- 状态机：`pending → running → completed | failed | cancelled`；pending 还可在未启动前转 cancelled/failed，终态不可逆；恢复创建新任务并继承 checkpoint thread_id；
 - 持久化：独立 SQLite `data/api/api_tasks.sqlite`（**未改动** `paper_registry_v2.sqlite` 结构）
 - 执行：进程内 `ThreadPoolExecutor`，默认 2 个 worker（LLM 单实例串行推理）
 - 进度：工作流节点 `emit` 文本实时写入任务行（保留最近 200 行），`current_stage` 由事件前缀映射
@@ -133,113 +133,22 @@ curl -X POST http://127.0.0.1:8600/api/v1/qa -H "Content-Type: application/json"
 - 中断恢复：pipeline 任务的 LangGraph `thread_id = task_id`，启用 `SqliteSaver` checkpoint。
   服务重启后遗留任务标为 failed（`resumable=true`），`POST /tasks/{id}/resume`
   以同一 thread_id 继续 invoke，从上一个 checkpoint 接着跑
+- 任务运行中每 10 秒刷新心跳；启动恢复只处理超过 60 秒无心跳的任务，非 pipeline 仅标记失败并建议人工检查，不自动重试；任务详情返回失败阶段、retryable、recommended_action 和最近心跳。
 - 重启保护：启动时自动把遗留 pending/running 标记为 failed（不误报为运行中）
 
 ---
 
-## 五、Dify 接入说明（Phase 2 范围：仅后端，界面后续再做）
+## 五、前端接入（React）
 
-### 5.1 前置
+- 前端目录：`frontend/`（React 18 + TypeScript + Vite 6 + Ant Design 5）；
+- 开发环境：`npm run dev` → `http://localhost:5173`，`/api` 由 Vite 代理到 `http://127.0.0.1:8600`；
+- 生产环境：`npm run build` 产物由同源反向代理提供，`/api` 指向 FastAPI；
+- 鉴权：后端设置 `PAPERFLOW_API_KEY` 时，前端从 `sessionStorage` 读取访问 Key 并附加
+  `X-API-Key`；**不写入 VITE_* 变量、不进入构建产物、不记录到日志**；
+- 类型来源：`frontend/src/api/types.ts` 依据 `app/api/schemas*.py` 与真实响应定义；
+- SSE：`frontend/src/hooks/useTaskEvents.ts` 使用 fetch-stream（原生 EventSource 不能带鉴权头）。
 
-1. 启动 PaperFlow API（见 §一）与 Ollama；
-2. 建议设置 `PAPERFLOW_API_KEY`，Dify 工具/HTTP 节点统一带 `X-API-Key` 头；
-3. Dify 与 API 同机部署时，工具地址用 `http://127.0.0.1:8600`；
-   Dify 跑在 Docker 里时用 `http://host.docker.internal:8600`。
-
-### 5.2 工具接入（自定义工具 → OpenAPI 导入）
-
-把下面片段保存为 `paperflow_openapi.yaml`，在 Dify「工具 → 自定义 → 导入 OpenAPI」中使用：
-
-```yaml
-openapi: 3.0.3
-info: { title: PaperFlow API, version: 0.1.0 }
-servers: [{ url: "http://127.0.0.1:8600" }]
-paths:
-  /api/v1/search:
-    post:
-      operationId: paperflow_search
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [query]
-              properties:
-                query: { type: string }
-                limit: { type: integer, default: 8 }
-                year_start: { type: integer }
-                sources: { type: array, items: { type: string } }
-      responses: { "200": { description: OK } }
-  /api/v1/pipeline:
-    post:
-      operationId: paperflow_pipeline
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [query]
-              properties:
-                query: { type: string }
-                limit: { type: integer, default: 3 }
-                auto_download: { type: boolean, default: true }
-                auto_analyze: { type: boolean, default: true }
-                auto_classify: { type: boolean, default: true }
-      responses: { "202": { description: "返回 task_id" } }
-  /api/v1/tasks/{task_id}:
-    get:
-      operationId: paperflow_task_status
-      parameters: [{ in: path, name: task_id, required: true, schema: { type: string } }]
-      responses: { "200": { description: OK } }
-  /api/v1/qa:
-    post:
-      operationId: paperflow_qa
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [question]
-              properties:
-                question: { type: string }
-                paper_id: { type: string }
-                top_k: { type: integer, default: 6 }
-      responses: { "200": { description: OK } }
-```
-
-认证：Dify 工具配置里填 API Key（Header `X-API-Key`），服务端设置了
-`PAPERFLOW_API_KEY` 时必填。
-
-### 5.3 Chatflow 编排建议（不在本期实现，仅说明对接面）
-
-```
-开始 → 意图判断（Dify LLM 节点，仅分类：问答/检索/入库/管理）
-├─ 检索   → 工具 paperflow_search（同步，直接出候选列表）
-├─ 入库   → 工具 paperflow_pipeline（拿到 task_id）
-│            → 工具 paperflow_task_status 轮询（每 10s 一次，最多 10 次）
-│            → done 后提示"已入库 N 篇，可在文献库查看"
-├─ 问答   → 工具 paperflow_qa（answerable=false 时原样转述拒答原因）
-└─ 管理   → HTTP 节点 GET /papers、GET /papers/{id}
-```
-
-- **超时**：Dify HTTP 节点/工具超时建议 30–60s；`pipeline`/`analyze` 一律走
-  task_id 轮询，不要让 HTTP 节点等待完成；
-- **引用渲染**：`/qa` 返回的 `citations[].quote + page + title` 直接拼进回答，
-  Dify 侧不要改写引文（引文已通过原文比对，`verified=true`）；
-- **错误分支**：`success=false` 时按 `error_code` 提示用户
-  （如 `MODEL_LOAD_FAILED` → "本地模型未就绪，请检查 Ollama"）。
-
-### 5.4 已知边界（本期如实声明）
-
-- `pipeline` 支持**节点边界协作式取消**：当前阶段结束后停止，已完成阶段保留在
-  checkpoint，可 resume；不会伪装成 completed/failed；
-- `auto_analyze=true, auto_classify=false` 组合不受现有工作流支持（422）；
-- 流水线入库后**已自动建立向量索引**（`ensure_indexed`，非破坏、幂等）；
-  若索引失败，论文元数据仍保留，`index_status=failed`，可单独 `reindex`；
-- 历史论文若缺向量，用 `POST /api/v1/papers/{id}/reindex` 或
-  `python tools/check_index_consistency.py --reindex-missing --apply`。
-
----
+> 旧 Dify/Docker 接入方案已废弃并清理；历史审计见 `reports/DIFY_UI_AUDIT.md`。
 
 ## 六、阶段 9 新增接口
 
@@ -326,3 +235,90 @@ POST /api/v1/models
 ```
 
 不传时按"任务绑定 → 全局默认"解析；显式 ID 非法会立即 422/404，不会静默回退。
+
+---
+
+## 七、文献库管理接口（阶段 2 新增）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/v1/papers/facets` | 分类 / 年份 / 索引状态清单（含计数），供筛选器 |
+| PUT | `/api/v1/papers/{paper_id}` | 编辑元数据（含 publication/DOI/arXiv ID/ISSN） |
+| DELETE | `/api/v1/papers/{paper_id}?delete_file=false` | 移除论文：先删向量 → 再删数据库行 → 可选删 PDF |
+
+说明：
+
+- `GET /papers` 新增 `index_status` 查询参数（`pending/processing/indexed/failed`），
+  分页与计数都在 SQL 层完成（不再"全表取回再切片"）；
+- `PUT` 只提交需要修改的字段，未传字段保持原值；未知字段直接 422（`extra=forbid`），
+  避免拼错字段被静默忽略；标题变更会同步 `paper_analysis` / `paper_classification` /
+  `paper_downloads` 三张卫星表；
+- 详情响应的 `paper.metadata_provenance` 提供字段来源/人工锁定信息，`metadata_history`
+  提供修改前后值与来源；兼容扩展及备份回滚说明见 [`ACCEPTANCE.md`](ACCEPTANCE.md)；
+- `DELETE` 默认 **保留 PDF**（只删库记录与向量）。`delete_file=true` 才删文件，
+  前端必须二次确认；删除顺序保证向量删除失败时数据库记录仍完整、可重试；
+- 响应中的路径字段统一收敛为文件名（`file.name` / `download.pdf_name`），不返回服务器绝对路径。
+
+### 7.1 新增错误码
+
+| 错误码 | HTTP | 含义 |
+|---|---|---|
+| `VECTOR_STORE_ERROR` | 502 | 向量删除/写入失败（此时数据库记录未被修改） |
+
+### 7.2 前端托管
+
+`npm run build` 后 FastAPI 直接托管 `frontend/dist`：
+
+- `GET /`、`GET /library`、`GET /tasks` → `index.html`（SPA fallback）
+- `GET /assets/*` → 构建产物
+- `GET /api/*` 未匹配 → JSON 404（不会被 HTML 兜底掩盖）
+
+---
+
+## 八、CCF 等级与本地导入（阶段 10 新增）
+
+### 8.1 CCF 判定
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/v1/ccf/catalog` | 目录版本清单（版本、适用年份、条目数、源文件 SHA256、官方发布页） |
+| POST | `/api/v1/ccf/check` | 批量判定 venue：`{"items":[{"venue":"CVPR","year":2024}]}` |
+| GET | `/api/v1/ccf/paper/{paper_id}` | 单篇判定 + 下载时留档的认证证据 |
+
+判定**不调用大模型**：结果来自随项目发布的 CCF 官方目录数据（`resources/ccf/ccf_catalog_*.json`），
+返回字段包含：论文标题、出版年份、Venue 原串、Venue 标准名、CCF 等级、目录版本、
+数据来源（源文件 SHA256）、命中条目、匹配方式、判断时间、匹配说明。
+
+状态：`CCF-A` / `CCF-B` / `CCF-C` / `NOT_LISTED`（非收录）/ `UNKNOWN`（信息不足）/ `AMBIGUOUS`（歧义）。
+
+### 8.2 严格下载（Fail-Closed）
+
+`POST /api/v1/search` 增加 `ccf_only`（bool）与 `ccf_rank`（A/B/C，默认 A）：
+只返回经目录确认的对应等级候选，过滤统计见响应 `ccf` 字段。严格筛选从结构化书目来源的 `publication` 重新判定，要求目录缩写或全名精确匹配，并使用随项目发布且带来源 SHA256 的 CCF 目录；旧缓存 verdict、任意文本中的 venue 提及、arXiv 注释及 LLM 抽取结果均不能单独作为放行依据。响应的 `ccf.rejected` 会列出未通过项及原因。
+
+`POST /api/v1/download` 增加 `ccf_only`（bool，默认 false）：
+开启后，**提交时判定 + 每篇下载前复核**两次，只有通过上述严格证据规则的 `CCF-A` 才进入下载队列；
+其余候选被拒绝，拒绝原因写入任务参数（`ccf_rejected`）与任务结果。
+
+下载成功的论文会在 `paper_ccf_evidence` 表留下判定证据（判定、目录版本、源文件哈希、命中条目）。普通展示判定仍可用别名和模糊匹配辅助发现；它与严格下载资格是不同结论。论文详情 CCF 数据包含命中条目、缩写、全名、类别、类型、出版方、匹配方式和目录来源指纹，便于核查。
+
+### 8.3 本地文件夹导入
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/api/v1/import/scan` | 只读扫描：`{"folder":"D://Research//Papers","recursive":true}`，返回发现/有效/重复/损坏/需 OCR 计数与逐文件明细 |
+| POST | `/api/v1/import/start` | 提交导入任务（异步，任务类型 `import`）：解析 → 元数据 → 登记 → 向量索引 →（可选）摘要/分类 |
+
+导入只**复制副本**到 `data/papers/imported/`，不移动/重命名/删除用户目录中的原文件；
+库中已有（按文件 hash）默认跳过。
+
+### 8.4 Agent（自然语言）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/api/v1/agent/chat` | 自然语言执行一轮：`{"message":"...","session_id":"...","model_config_id":null}`，返回回答 + 工具调用轨迹（工具名/参数/结果摘要） |
+| GET | `/api/v1/agent/tools` | 列出 Agent 可用工具与说明 |
+
+会话以 `session_id` 为 thread_id，checkpoint 持久化在 `data/api/agent_checkpoints.sqlite`，
+同一会话可多轮续聊。工具全部在本机执行；模型默认本地 `qwen3:4b`，
+请求级 `model_config_id` 只影响本次调用，不改变全局默认。

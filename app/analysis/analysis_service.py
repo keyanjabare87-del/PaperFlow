@@ -238,17 +238,26 @@ def verify_evidence(
         return None, "引文未在 PDF 原文中找到（可能被改写、翻译或拼接了不相邻段落）"
 
     checks: list[EvidenceCheck] = []
+    #: 字段名 -> 核验后确认的页码（用于回写 field.pages）
+    located_pages: dict[str, set[int]] = {}
 
     for name, analysis_field in analysis.iter_fields():
         # 证据自身没标页码时，用字段级 pages 的首个页码作为"优先查找页"，
         # 这样仍能验证页码偏差（模型常把 page 写在字段上而不是每条 evidence 上）
         field_page = analysis_field.pages[0] if analysis_field.pages else None
 
+        # 首次核验时固化模型原始标注，供审计与回溯。
+        # None 是"尚未核验"的哨兵：reverify 不会覆盖，否则纠正后的页码
+        # 会被当成"模型标注"，审计字段就失去意义。
+        if analysis_field.model_cited_pages is None:
+            analysis_field.model_cited_pages = list(analysis_field.pages)
+
         for evidence in analysis_field.evidence:
             quote = (evidence.quote or "").strip()
             preferred = evidence.page or field_page
 
             if len(quote) < min_quote_chars:
+                evidence.verified = False
                 checks.append(
                     EvidenceCheck(
                         field_name=name,
@@ -261,6 +270,13 @@ def verify_evidence(
                 continue
 
             matched_page, note = locate(quote, preferred)
+            evidence.verified = matched_page is not None
+            if matched_page is not None:
+                # 页码以**实际命中**为准：模型标注只作为"优先查找页"，不是事实。
+                # 不回写会让 verified=True 与错误页码一起落库并传播到下游
+                # （详情页、深度阅读、多论文比较）。
+                evidence.page = matched_page
+                located_pages.setdefault(name, set()).add(matched_page)
             checks.append(
                 EvidenceCheck(
                     field_name=name,
@@ -280,6 +296,12 @@ def verify_evidence(
         results = by_field.get(name)
         if results:
             analysis_field.verified = all(results)
+        # 字段级页码改为"核验确认过的页码"。实测 Qwen3:4B 普遍把页码标成 p1，
+        # 而 verify_evidence 已经算出了真实页码——只回填 verified 而不回填 pages，
+        # 等于让"已核验"为错误页码背书。原始标注保留在 model_cited_pages。
+        confirmed = located_pages.get(name)
+        if confirmed:
+            analysis_field.pages = sorted(confirmed)
 
     if not checks:
         return checks, None
@@ -290,6 +312,34 @@ def verify_evidence(
 # --------------------------------------------------------------------------- #
 # 服务
 # --------------------------------------------------------------------------- #
+
+
+def _count_evidence_passed(analysis: PaperAnalysis) -> int:
+    """统计通过原文比对的证据条数。
+
+    优先用逐条标记（``Evidence.verified``）。旧记录（该字段引入之前落库）没有
+    逐条标记，退回字段级推断：``field.verified is True`` 表示该字段的证据全部通过。
+
+    为什么需要它：``_outcome_from_analysis`` 此前只填 ``evidence_total``，
+    缓存命中路径直接返回该结果，导致 ``evidence_passed`` 恒为 0——
+    前端与任务日志显示"证据 0/N 通过"，看起来像全部核验失败，实际可能全部通过。
+    """
+    passed = 0
+    flagged = False
+    for _, analysis_field in analysis.iter_fields():
+        for evidence in analysis_field.evidence:
+            if evidence.verified is None:
+                continue
+            flagged = True
+            if evidence.verified is True:
+                passed += 1
+    if flagged:
+        return passed
+    return sum(
+        len(analysis_field.evidence)
+        for _, analysis_field in analysis.iter_fields()
+        if analysis_field.verified is True
+    )
 
 
 class AnalysisService:
@@ -710,6 +760,7 @@ class AnalysisService:
             analysis_status=ANALYSIS_OK,
             filled_fields=analysis.filled_field_count(),
             evidence_total=checks_count,
+            evidence_passed=_count_evidence_passed(analysis),
             evidence_valid=analysis.evidence_valid,
             warnings=list(analysis.warnings),
             from_cache=from_cache,

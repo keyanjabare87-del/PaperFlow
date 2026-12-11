@@ -405,9 +405,23 @@ class TestIntentWithModel(unittest.TestCase):
         self.assertEqual(intent.sort_by, "relevance")
         self.assertTrue(intent.open_access_only)
         joined = " ".join(intent.notes)
-        self.assertIn("倒置", joined)
+        # 年份：规则已从「2023-2026 多模态学习」解析出区间，模型给的倒置年份被整体忽略
+        # （规则优先，保证检索范围可复现），因此不再产生「倒置」提示；
+        # 倒置检测在「规则解析不出年份」时仍然生效，见下一个测试。
+        self.assertIn("规则解析为准", joined)
         self.assertIn("not-a-source", joined)
         self.assertIn("impact", joined)
+
+    def test_model_inverted_year_is_swapped_when_rule_has_no_year(self) -> None:
+        """规则解析不出年份时，模型给的倒置年份仍应被检测并对调。"""
+        payload = {"topic": "multimodal learning", "year_from": 2026, "year_to": 2023}
+        intent = parse_intent(
+            "多模态学习最新进展",  # 无年份线索 → 规则解析不出年份，走模型值
+            client=_FakeLLM(payload),
+            current_year=2026,
+        )
+        self.assertEqual((intent.year_from, intent.year_to), (2023, 2026))
+        self.assertIn("倒置", " ".join(intent.notes))
 
     def test_model_omitting_year_keeps_rule_year(self) -> None:
         """模型把年份漏成 null 时，应保留规则解析出的年份，而不是清空。"""

@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-12-04 18:41:28",
+  "stores": {
+    "threads": 8,
+    "iterations": 3,
+    "operations": 96,
+    "elapsed_s": 0.7,
+    "errors": [],
+    "error_count": 0,
+    "tables_present": [
+      "paper_analysis",
+      "paper_classification",
+      "paper_downloads",
+      "papers"
+    ],
+    "missing_tables": [],
+    "passed": true
+  },
+  "tasks": {
+    "submitted": 8,
+    "accepted": 8,
+    "rejected": [],
+    "statuses": {
+      "completed": 8
+    },
+    "progress_ok": true,
+    "elapsed_s": 0.9,
+    "queue_rejected": 4,
+    "passed": true
+  }
+}

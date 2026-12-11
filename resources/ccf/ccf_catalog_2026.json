@@ -1,0 +1,6854 @@
+{
+ "catalog_version": "CCF-2026",
+ "title": "中国计算机学会推荐国际学术会议和期刊目录（2026 年）",
+ "publisher": "中国计算机学会（CCF）",
+ "source_page": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+ "source_file_sha256": "271b630b576bf8a4f802e767f5694caded93680e22b3a19bef7902591c45c1d3",
+ "source_file_name": "ccf-7th.pdf",
+ "applicable_from": 2026,
+ "applicable_to": null,
+ "retrieved_at": "2026-12-03T12:47:31+00:00",
+ "notes": [
+  "会议论文仅指 Full/Regular paper；Workshop/Short/Demo 等不在目录考虑范围。",
+  "等级来自目录条目与目录版本匹配，不针对单篇论文做主观评级。",
+  "同名缩写若在不同领域等级不同，以条目所在领域为准（category 字段）。",
+  "适用年份用于把论文发表年份与目录版本绑定；越界年份不得默认判为 A。"
+ ],
+ "entry_count": 681,
+ "parse_stats": {
+  "pages": 72,
+  "tables": 71,
+  "skipped_rows": 0,
+  "duplicate_entries": 0,
+  "entries_without_abbr": 47,
+  "tables_without_context": 0,
+  "rejected_categories": 10
+ },
+ "entries": [
+  {
+   "type": "journal",
+   "abbr": "TOCS",
+   "full_name": "ACM Transactions on Computer Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tocs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOS",
+   "full_name": "ACM Transactions on Storage",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tos/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCAD",
+   "full_name": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tcad/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TC",
+   "full_name": "IEEE Transactions on Computers",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tc/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TPDS",
+   "full_name": "IEEE Transactions on Parallel and Distributed Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tpds/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TACO",
+   "full_name": "ACM Transactions on Architecture and Code Optimization",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/taco/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TAAS",
+   "full_name": "ACM Transactions on Autonomous and Adaptive Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/taas/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TODAES",
+   "full_name": "ACM Transactions on Design Automation of Electronic Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/todaes/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TECS",
+   "full_name": "ACM Transactions on Embedded Computing Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tecs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TRETS",
+   "full_name": "ACM Transactions on Reconfigurable Technology and Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/trets/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TVLSI",
+   "full_name": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tvlsi/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JPDC",
+   "full_name": "Journal of Parallel and Distributed Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jpdc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSA",
+   "full_name": "Journal of Systems Architecture: Embedded Software Design",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jsa/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Parallel Computing",
+   "full_name": "Parallel Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.org/db/journals/pc/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "Performance Evaluation: An International Journal",
+   "full_name": "Performance Evaluation: An International Journal",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.org/db/journals/pe/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCC",
+   "full_name": "IEEE Transactions on Cloud Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/journals/tcc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JETC",
+   "full_name": "ACM Journal on Emerging Technologies in Computing Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jetc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Concurrency and Computation: Practice and Experience",
+   "full_name": "Concurrency and Computation: Practice and Experience",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/concurrency/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DC",
+   "full_name": "Distributed Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "FGCS",
+   "full_name": "Future Generation Computer Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fgcs"
+  },
+  {
+   "type": "journal",
+   "abbr": "Integration",
+   "full_name": "Integration, the VLSI Journal",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/integration"
+  },
+  {
+   "type": "journal",
+   "abbr": "JETTA",
+   "full_name": "Journal of Electronic Testing-Theory and Applications",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/journals/et/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JGC",
+   "full_name": "Journal of Grid computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/journals/grid/"
+  },
+  {
+   "type": "journal",
+   "abbr": "RTS",
+   "full_name": "Real-Time Systems",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/rts/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TJSC",
+   "full_name": "The Journal of Supercomputing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tjs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCASI",
+   "full_name": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tcasI/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "CCF- THPC",
+   "full_name": "CCF Transactions on High Performance Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "CCF",
+   "source_url": "https://dblp.org/db/journals/ccfthpc/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TSUSC",
+   "full_name": "IEEE Transactions on Sustainable Computing",
+   "aliases": [],
+   "category": "VLSI",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tsusc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PPoPP",
+   "full_name": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ppopp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FAST",
+   "full_name": "USENIX Conference on File and Storage Technologies",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fast/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DAC",
+   "full_name": "Design Automation Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/dac/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HPCA",
+   "full_name": "IEEE International Symposium on High Performance Computer Architecture",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hpca/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MICRO",
+   "full_name": "IEEE/ACM International Symposium on Microarchitecture",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE/ ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/micro/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SC",
+   "full_name": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASPLOS",
+   "full_name": "International Conference on Architectural Support for Programming Languages and Operating Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/asplos/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISCA",
+   "full_name": "International Symposium on Computer Architecture",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/isca/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACM SIGOPS ATC （原USENIX ATC）",
+   "full_name": "ACM SIGOPS Annual Technical Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/usenix/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "EuroSys",
+   "full_name": "European Conference on Computer Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/eurosys/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HPDC",
+   "full_name": "The International ACM Symposium on High-Performance Parallel and Distributed Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hpdc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SoCC",
+   "full_name": "ACM Symposium on Cloud Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cloud/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SPAA",
+   "full_name": "ACM Symposium on Parallelism in Algorithms and Architectures",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/spaa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PODC",
+   "full_name": "ACM Symposium on Principles of Distributed Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/podc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FPGA",
+   "full_name": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fpga/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CGO",
+   "full_name": "The International Symposium on Code Generation and Optimization",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cgo/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DATE",
+   "full_name": "Design, Automation & Test in Europe",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/date/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HOT CHIPS",
+   "full_name": "Hot Chips: A Symposium on High Performance Chips",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/conf/hotchips/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CLUSTER",
+   "full_name": "IEEE International Conference on Cluster Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/cluster/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICCD",
+   "full_name": "International Conference on Computer Design",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iccd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICCAD",
+   "full_name": "International Conference on Computer-Aided Design",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iccad/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDCS",
+   "full_name": "IEEE International Conference on Distributed Computing Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icdcs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CODES+ ISSS",
+   "full_name": "International Conference on Hardware/Software Co-design and System Synthesis",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "https://dblp.uni- trier.de/db/conf/codesisss/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "HiPEAC",
+   "full_name": "International Conference on High Performance and Embedded Architectures and Compilers",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hipeac/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIG- METRICS",
+   "full_name": "International Conference on Measurement and Modeling of Computer Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sigmetrics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PACT",
+   "full_name": "International Conference on Parallel Architectures and Compilation Techniques",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/IEEEpact/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICPP",
+   "full_name": "International Conference on Parallel Processing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icpp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICS",
+   "full_name": "International Conference on Supercomputing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "VEE",
+   "full_name": "International Conference on Virtual Execution Environments",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vee/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IPDPS",
+   "full_name": "IEEE International Parallel & Distributed Processing Symposium",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ipps/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Performance",
+   "full_name": "International Symposium on Computer Performance, Modeling, Measurements and Evaluation",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/performance/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ITC",
+   "full_name": "International Test Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/itc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "LISA",
+   "full_name": "Large Installation System Administration Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/lisa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MSST",
+   "full_name": "Mass Storage Systems and Technologies",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mss/"
+  },
+  {
+   "type": "conference",
+   "abbr": "RTAS",
+   "full_name": "IEEE Real-Time and Embedded Technology and Applications Symposium",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/rtas/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Euro-Par",
+   "full_name": "European Conference on Parallel and Distributed Computing Springer",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/europar/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISCAS",
+   "full_name": "IEEE International Symposium on Circuits and Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iscas/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CF",
+   "full_name": "ACM International Conference on Computing Frontiers",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cf"
+  },
+  {
+   "type": "conference",
+   "abbr": "SYSTOR",
+   "full_name": "ACM International Systems and Storage Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/systor/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "NOCS",
+   "full_name": "ACM/IEEE International Symposium on Networks-on-Chip",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/nocs"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASAP",
+   "full_name": "IEEE International Conference on Application-Specific Systems, Architectures, and Processors",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/asap"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASP-DAC",
+   "full_name": "Asia and South Pacific Design Automation Conference",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/aspdac"
+  },
+  {
+   "type": "conference",
+   "abbr": "ETS",
+   "full_name": "IEEE European Test Symposium",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ets/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FPL",
+   "full_name": "International Conference on Field-Programmable Logic and Applications",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fpl/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FCCM",
+   "full_name": "IEEE Symposium on Field-Programmable Custom Computing Machines",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fccm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "GLSVLSI",
+   "full_name": "Great Lakes Symposium on VLSI",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/glvlsi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ATS",
+   "full_name": "IEEE Asian Test Symposium",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ats/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HPCC",
+   "full_name": "IEEE International Conference on High Performance Computing and Communications",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hpcc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HiPC",
+   "full_name": "IEEE International Conference on High Performance Computing, Data and Analytics",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hipc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "MASCOTS",
+   "full_name": "International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mascots/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISPA",
+   "full_name": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ispa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CCGRID",
+   "full_name": "IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ccgrid/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NPC",
+   "full_name": "IFIP International Conference on Network and Parallel Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/npc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICA3PP",
+   "full_name": "International Conference on Algorithms and Architectures for Parallel Processing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ica3pp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CASES",
+   "full_name": "International Conference on Compilers, Architectures, and Synthesis for Embedded Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cases/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "FPT",
+   "full_name": "International Conference on Field-Programmable Technology",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fpt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICPADS",
+   "full_name": "International Conference on Parallel and Distributed Systems",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icpads/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISLPED",
+   "full_name": "International Symposium on Low Power Electronics and Design",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/islped/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISPD",
+   "full_name": "International Symposium on Physical Design",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ispd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HOTI",
+   "full_name": "IEEE Symposium on High-Performance Interconnects",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hoti/"
+  },
+  {
+   "type": "conference",
+   "abbr": "VTS",
+   "full_name": "IEEE VLSI Test Symposium",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vts/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ITC-Asia",
+   "full_name": "International Test Conference in Asia",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/itc-asia/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SEC",
+   "full_name": "ACM/IEEE Symposium on Edge Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/ieeesec/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "NAS",
+   "full_name": "International Conference on Networking, Architecture and Storages",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/nas/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "HotStorage",
+   "full_name": "HotStorage",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "USENIX Association",
+   "source_url": "https://dblp.uni-trier.de/db/conf/hotstorage/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "APPT",
+   "full_name": "International Symposium on Advanced Parallel Processing Technology",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/appt/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "JCC",
+   "full_name": "International Conference on JointCloud Computing",
+   "aliases": [],
+   "category": "计算机体系结构/并行与分布计算/存储系统",
+   "rank": "C",
+   "publisher": "CCF&IEEE",
+   "source_url": ""
+  },
+  {
+   "type": "journal",
+   "abbr": "JSAC",
+   "full_name": "IEEE Journal on Selected Areas in Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jsac/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TMC",
+   "full_name": "IEEE Transactions on Mobile Computing",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tmc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TON",
+   "full_name": "IEEE Transactions on Networking （原IEEE/ACM Transactions on Networking）",
+   "aliases": [
+    "IEEE/ACM Transactions on Networking"
+   ],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ton/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOIT",
+   "full_name": "ACM Transactions on Internet Technology",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/toit/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOMM",
+   "full_name": "ACM Transactions on Multimedia Computing, Communications and Applications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tomccap/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOSN",
+   "full_name": "ACM Transactions on Sensor Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tosn/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CN",
+   "full_name": "Computer Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cn/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCOM",
+   "full_name": "IEEE Transactions on Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tcom/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TWC",
+   "full_name": "IEEE Transactions on Wireless Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/twc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Ad Hoc Networks",
+   "full_name": "Ad Hoc Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/adhoc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CC",
+   "full_name": "Computer Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/comcom/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TNSM",
+   "full_name": "IEEE Transactions on Network and Service Management",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tnsm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET Communications",
+   "full_name": "IET Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iet-com/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JNCA",
+   "full_name": "Journal of Network and Computer Applications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jnca/"
+  },
+  {
+   "type": "journal",
+   "abbr": "MONET",
+   "full_name": "Mobile Networks and Applications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/monet/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Networks",
+   "full_name": "Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/networks/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PPNA",
+   "full_name": "Peer-to-Peer Networking and Applications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ppna/"
+  },
+  {
+   "type": "journal",
+   "abbr": "WCMC",
+   "full_name": "Wireless Communications and Mobile Computing",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/wicomm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Wireless Networks",
+   "full_name": "Wireless Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/winet/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IOT",
+   "full_name": "IEEE Internet of Things Journal",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/iotj/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIOT",
+   "full_name": "ACM Transactions on Internet of Things",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/journals/tiot/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGCOMM",
+   "full_name": "ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sigcomm/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "MobiCom",
+   "full_name": "ACM International Conference on Mobile Computing and Networking",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mobicom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "INFOCOM",
+   "full_name": "IEEE International Conference on Computer Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/infocom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NSDI",
+   "full_name": "Symposium on Network System Design and Implementation",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "A",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/nsdi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SenSys",
+   "full_name": "ACM Conference on Embedded Networked Sensor Systems",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sensys/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CoNEXT",
+   "full_name": "ACM International Conference on Emerging Networking Experiments and Technologies",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/conext/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SECON",
+   "full_name": "IEEE International Conference on Sensing, Communication, and Networking",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/secon/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IPSN",
+   "full_name": "International Conference on Information Processing in Sensor Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ipsn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MobiSys",
+   "full_name": "ACM International Conference on Mobile Systems, Applications, and Services",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mobisys/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICNP",
+   "full_name": "IEEE International Conference on Network Protocols",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icnp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MobiHoc",
+   "full_name": "International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mobihoc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NOSSDAV",
+   "full_name": "International Workshop on Network and Operating System Support for Digital Audio and Video",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/nossdav/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IWQoS",
+   "full_name": "IEEE/ACM International Workshop on Quality of Service",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iwqos/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IMC",
+   "full_name": "ACM Internet Measurement Conference",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "B",
+   "publisher": "ACM/ USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/imc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ANCS",
+   "full_name": "ACM/IEEE Symposium on Architectures for Networking and Communication Systems",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ancs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APNOMS",
+   "full_name": "Asia-Pacific Network Operations and Management Symposium",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IFIP/ IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/apnoms/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FORTE",
+   "full_name": "International Conference on Formal Techniques for Distributed Objects, Components, and Systems",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/forte/"
+  },
+  {
+   "type": "conference",
+   "abbr": "LCN",
+   "full_name": "IEEE Conference on Local Computer Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/lcn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "GLOBECOM",
+   "full_name": "IEEE Global Communications Conference",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/globecom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICC",
+   "full_name": "IEEE International Conference on Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICCCN",
+   "full_name": "IEEE International Conference on Computer Communications and Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icccn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MASS",
+   "full_name": "IEEE International Conference on Mobile Adhoc and Sensor Systems",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mass/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "P2P",
+   "full_name": "IEEE International Conference on Peer-to-Peer Computing",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/p2p/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IPCCC",
+   "full_name": "IEEE International Performance Computing and Communications Conference",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ipccc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WoWMoM",
+   "full_name": "IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wowmom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISCC",
+   "full_name": "IEEE Symposium on Computers and Communications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iscc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WCNC",
+   "full_name": "IEEE Wireless Communications and Networking Conference",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wcnc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Networking",
+   "full_name": "IFIP International Conferences on Networking",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IFIP",
+   "source_url": "http://dblp.uni-trier.de/db/conf/networking/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "IM",
+   "full_name": "IFIP/IEEE International Symposium on Integrated Network Management",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IFIP/ IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/im/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "MSN",
+   "full_name": "International Conference on Mobility, Sensing and Networking",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/msn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MSWiM",
+   "full_name": "International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mswim/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WASA",
+   "full_name": "The International Conference on Wireless Artificial Intelligent Computing Systems and Applications",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wasa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HotNets",
+   "full_name": "ACM The Workshop on Hot Topics in Networks",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hotnets/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APNet",
+   "full_name": "Asia-Pacific Workshop on Networking",
+   "aliases": [],
+   "category": "计算机网络",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/conf/apnet/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TDSC",
+   "full_name": "IEEE Transactions on Dependable and Secure Computing",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tdsc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIFS",
+   "full_name": "IEEE Transactions on Information Forensics and Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tifs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Journal of Cryptology",
+   "full_name": "Journal of Cryptology",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/joc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOPS",
+   "full_name": "ACM Transactions on Privacy and Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/tissec/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "Computers & Security",
+   "full_name": "Computers & Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/compsec/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Designs, Codes and Cryptography",
+   "full_name": "Designs, Codes and Cryptography",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dcc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JCS",
+   "full_name": "Journal of Computer Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "IOS Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jcs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Cybersecurity",
+   "full_name": "Cybersecurity",
+   "aliases": [
+    "中国科学院信息工程研 究所/科学出版社"
+   ],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer （原中国科学院信息工程研 究所/科学出版社）",
+   "source_url": "https://dblp.uni- trier.de/db/journals/cybersec/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "CLSR",
+   "full_name": "Computer Law & Security Review",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.org/db/journals/clsr/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "EURASIP Journal on Information Security",
+   "full_name": "EURASIP Journal on Information Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ejisec/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET Information Security",
+   "full_name": "IET Information Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iet-ifs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IMCS",
+   "full_name": "Information and Computer Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Emerald",
+   "source_url": "http://dblp.uni-trier.de/db/journals/imcs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJICS",
+   "full_name": "International Journal of Information and Computer Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Inderscience",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijics/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJISP",
+   "full_name": "International Journal of Information Security and Privacy",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "IGI Global",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijisp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JISA",
+   "full_name": "Journal of Information Security and Applications",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.uni-trier.de/db/journals/istr/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SCN",
+   "full_name": "Security and Communication Networks",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/scn/"
+  },
+  {
+   "type": "journal",
+   "abbr": "HCC",
+   "full_name": "High-Confidence Computing",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "https://www.journals.elsevier.com/high-confidence- computing"
+  },
+  {
+   "type": "conference",
+   "abbr": "CCS",
+   "full_name": "ACM Conference on Computer and Communications Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ccs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EUROCRYPT",
+   "full_name": "International Conference on the Theory and Applications of Cryptographic Techniques",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/eurocrypt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "S&P",
+   "full_name": "IEEE Symposium on Security and Privacy",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CRYPTO",
+   "full_name": "International Cryptology Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/crypto/"
+  },
+  {
+   "type": "conference",
+   "abbr": "USENIX Security",
+   "full_name": "USENIX Security Symposium",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "USENIX Association",
+   "source_url": "http://dblp.uni-trier.de/db/conf/uss/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NDSS",
+   "full_name": "Network and Distributed System Security Symposium",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "A",
+   "publisher": "ISOC",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ndss/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACSAC",
+   "full_name": "Annual Computer Security Applications Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/acsac/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASIACRYPT",
+   "full_name": "Annual International Conference on the Theory and Application of Cryptology and Information Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/asiacrypt/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ESORICS",
+   "full_name": "European Symposium on Research in Computer Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/esorics/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "FSE",
+   "full_name": "Fast Software Encryption",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/fse/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CSFW",
+   "full_name": "IEEE Computer Security Foundations Workshop",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/csfw/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SRDS",
+   "full_name": "IEEE International Symposium on Reliable Distributed Systems",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/srds/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CHES",
+   "full_name": "International Conference on Cryptographic Hardware and Embedded Systems",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/ches/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "DSN",
+   "full_name": "International Conference on Dependable Systems and Networks",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "IEEE/ IFIP",
+   "source_url": "https://dblp.uni-trier.de/db/conf/dsn/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "RAID",
+   "full_name": "International Symposium on Recent Advances in Intrusion Detection",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/raid/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PKC",
+   "full_name": "International Workshop on Practice and Theory in Public Key Cryptography",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/pkc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "TCC",
+   "full_name": "Theory of Cryptography Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/tcc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "WiSec",
+   "full_name": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wisec/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SACMAT",
+   "full_name": "ACM Symposium on Access Control Models and Technologies",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sacmat/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DRM",
+   "full_name": "ACM Workshop on Digital Rights Management",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/drm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IH&MMSec",
+   "full_name": "ACM Workshop on Information Hiding and Multimedia Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ih/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACNS",
+   "full_name": "International Conference on Applied Cryptography and Network Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/acns/"
+  },
+  {
+   "type": "conference",
+   "abbr": "AsiaCCS",
+   "full_name": "ACM Asia Conference on Computer and Communications Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ccs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACISP",
+   "full_name": "Australasia Conference on Information Security and Privacy",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/acisp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CT-RSA",
+   "full_name": "The Cryptographer's Track at RSA Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ctrsa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DIMVA",
+   "full_name": "Conference on Detection of Intrusions and Malware & Vulnerability Assessment",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/dimva/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DFRWS",
+   "full_name": "Digital Forensic Research Workshop",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/conf/dfrws/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FC",
+   "full_name": "Financial Cryptography and Data Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "TrustCom",
+   "full_name": "IEEE International Conference on Trust, Security and Privacy in Computing and Communications",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/trustcom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SEC",
+   "full_name": "IFIP International Information Security Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sec/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IFIP WG 11.9",
+   "full_name": "IFIP Working Group 11.9 International Conference on Digital Forensics",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/ifip11-9/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISC",
+   "full_name": "Information Security Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/isw/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDF2C",
+   "full_name": "International Conference on Digital Forensics & Cyber Crime",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icdf2c/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICICS",
+   "full_name": "International Conference on Information and Communications Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SecureComm",
+   "full_name": "International Conference on Security and Privacy in Communication Networks",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/securecomm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NSPW",
+   "full_name": "New Security Paradigms Workshop",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/nspw/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PAM",
+   "full_name": "Passive and Active Measurement Conference",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pam/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PETS",
+   "full_name": "Privacy Enhancing Technologies Symposium",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pet/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SAC",
+   "full_name": "Selected Areas in Cryptography",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sacrypt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SOUPS",
+   "full_name": "Symposium On Usable Privacy and Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/soups/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HotSec",
+   "full_name": "USENIX Workshop on Hot Topics in Security",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "USENIX",
+   "source_url": "http://www.usenix.org/events/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EuroS&P",
+   "full_name": "IEEE European Symposium on Security and Privacy",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/conf/eurosp/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "Inscrypt",
+   "full_name": "International Conference on Information Security and Cryptology",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/cisc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CODASPY",
+   "full_name": "Conference on Data and Application Security and Privacy",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/codaspy/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "BlockSys",
+   "full_name": "International Conference on Blockchain, Artificial Intelligence, and Trustworthy Systems",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/blocksys/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CSCloud",
+   "full_name": "International Conference on Cyber Security and Cloud Computing",
+   "aliases": [],
+   "category": "网络与信息安全",
+   "rank": "C",
+   "publisher": "IEEE CSCloud Steering Committee",
+   "source_url": "https://dblp.uni-trier.de/db/conf/cscloud/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOPLAS",
+   "full_name": "ACM Transactions on Programming Languages and Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/toplas/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOSEM",
+   "full_name": "ACM Transactions on Software Engineering and Methodology",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tosem/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TSE",
+   "full_name": "IEEE Transactions on Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tse/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TSC",
+   "full_name": "IEEE Transactions on Services Computing",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tsc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "ASE",
+   "full_name": "Automated Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ase/"
+  },
+  {
+   "type": "journal",
+   "abbr": "ESE",
+   "full_name": "Empirical Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ese/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IETS",
+   "full_name": "IET Software",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IET",
+   "source_url": "https://dblp.uni-trier.de/db/journals/iet-sen/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IST",
+   "full_name": "Information and Software Technology",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/infsof/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JFP",
+   "full_name": "Journal of Functional Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Cambridge University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jfp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Journal of Software: Evolution and Process",
+   "full_name": "Journal of Software: Evolution and Process",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/smr/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSS",
+   "full_name": "Journal of Systems and Software",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jss/"
+  },
+  {
+   "type": "journal",
+   "abbr": "RE",
+   "full_name": "Requirements Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/re/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SCP",
+   "full_name": "Science of Computer Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/scp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SoSyM",
+   "full_name": "Software and Systems Modeling",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/sosym/"
+  },
+  {
+   "type": "journal",
+   "abbr": "STVR",
+   "full_name": "Software Testing, Verification and Reliability",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/stvr/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "SPE",
+   "full_name": "Software: Practice and Experience",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/spe/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CL",
+   "full_name": "Computer Languages, Systems and Structures",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cl/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJSEKE",
+   "full_name": "International Journal of Software Engineering and Knowledge Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijseke/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "STTT",
+   "full_name": "International Journal of Software Tools for Technology Transfer",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/sttt/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JLAMP",
+   "full_name": "Journal of Logical and Algebraic Methods in Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.uni-trier.de/db/journals/jlap/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JWE",
+   "full_name": "Journal of Web Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Rinton Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jwe/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SOCA",
+   "full_name": "Service Oriented Computing and Applications",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/soca/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SQJ",
+   "full_name": "Software Quality Journal",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/sqj/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TPLP",
+   "full_name": "Theory and Practice of Logic Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Cambridge University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tplp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PACM PL",
+   "full_name": "Proceedings of the ACM on Programming Languages",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/pacmpl/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PLDI",
+   "full_name": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pldi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "POPL",
+   "full_name": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/popl/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FSE",
+   "full_name": "ACM International Conference on the Foundations of Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sigsoft/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SOSP",
+   "full_name": "ACM Symposium on Operating Systems Principles",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sosp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "OOPSLA",
+   "full_name": "Conference on Object-Oriented Programming Systems, Languages, and Applications",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/oopsla/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASE",
+   "full_name": "International Conference on Automated Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/kbse/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSE",
+   "full_name": "International Conference on Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icse/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISSTA",
+   "full_name": "International Symposium on Software Testing and Analysis",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/issta/"
+  },
+  {
+   "type": "conference",
+   "abbr": "OSDI",
+   "full_name": "USENIX Symposium on Operating Systems Design and Implementation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/osdi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FM",
+   "full_name": "International Symposium on Formal Methods",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "A",
+   "publisher": "FME",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECOOP",
+   "full_name": "European Conference on Object-Oriented Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "AITO",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ecoop/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ETAPS",
+   "full_name": "European Joint Conferences on Theory and Practice of Software",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/etaps/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICPC",
+   "full_name": "IEEE International Conference on Program Comprehension",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iwpc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "RE",
+   "full_name": "IEEE International Requirements Engineering Conference",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/re/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CAiSE",
+   "full_name": "International Conference on Advanced Information Systems Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/caise/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICFP",
+   "full_name": "ACM SIGPLAN International Conference on Function Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icfp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "LCTES",
+   "full_name": "ACM SIGPLAN/SIGBED International Conference on Languages, Compilers and Tools for Embedded Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/lctrts/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MoDELS",
+   "full_name": "ACM/IEEE International Conference on Model Driven EngineeringLanguages and Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/models/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CP",
+   "full_name": "International Conference on Principles and Practice of Constraint Programming",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSOC",
+   "full_name": "International Conference on Service Oriented Computing",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icsoc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SANER",
+   "full_name": "IEEE International Conference on Software Analysis, Evolution, and Reengineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wcre/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSME",
+   "full_name": "International Conference on Software Maintenance and Evolution",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icsm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "VMCAI",
+   "full_name": "International Conference on Verification, Model Checking and Abstract Interpretation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vmcai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICWS",
+   "full_name": "IEEE International Conference on Web Services",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icws/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Middleware",
+   "full_name": "International Middleware Conference",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "ACM/IFIP/ USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/middleware/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SAS",
+   "full_name": "International Static Analysis Symposium",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sas/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ESEM",
+   "full_name": "International Symposium on Empirical Software Engineering and Measurement",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/esem/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISSRE",
+   "full_name": "IEEE International Symposium on Software Reliability Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/issre/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HotOS",
+   "full_name": "USENIX Workshop on Hot Topics in Operating Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "USENIX",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hotos/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CC",
+   "full_name": "International Conference on Compiler Construction",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/cc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PEPM",
+   "full_name": "ACM SIGPLAN Workshop on Partial Evaluation and Program Manipulation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pepm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PASTE",
+   "full_name": "ACMSIGPLAN-SIGSOFT Workshop on Program Analysis for Software Tools and Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/paste/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APLAS",
+   "full_name": "Asian Symposium on Programming Languages and Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/aplas/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APSEC",
+   "full_name": "Asia-Pacific Software Engineering Conference",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/apsec/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EASE",
+   "full_name": "International Conference on Evaluation and Assessment in Software Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ease/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICECCS",
+   "full_name": "International Conference on Engineering of Complex Computer Systems",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iceccs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICST",
+   "full_name": "IEEE International Conference on Software Testing, Verification and Validation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icst/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISPASS",
+   "full_name": "IEEE International Symposium on Performance Analysis of Systems and Software",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ispass/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SCAM",
+   "full_name": "IEEE International Working Conference on Source Code Analysis and Manipulation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/scam/"
+  },
+  {
+   "type": "conference",
+   "abbr": "COMPSAC",
+   "full_name": "International Computer Software and Applications Conference",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/compsac/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICFEM",
+   "full_name": "International Conference on Formal Engineering Methods",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icfem/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SSE",
+   "full_name": "IEEE International Conference on Software Services Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/IEEEscc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSSP",
+   "full_name": "International Conference on Software and System Process",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/ispw/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SEKE",
+   "full_name": "International Conference on Software Engineering and Knowledge Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "KSI",
+   "source_url": "http://dblp.uni-trier.de/db/conf/seke/"
+  },
+  {
+   "type": "conference",
+   "abbr": "QRS",
+   "full_name": "International Conference on Software Quality, Reliability and Security",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/qrs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSR",
+   "full_name": "International Conference on Software Reuse",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icsr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICWE",
+   "full_name": "International Conference on Web Engineering",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icwe/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SPIN",
+   "full_name": "International Symposium on Model Checking of Software",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/spin/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ATVA",
+   "full_name": "International Symposium on Automated Technology for Verification and Analysis",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/atva/"
+  },
+  {
+   "type": "conference",
+   "abbr": "LOPSTR",
+   "full_name": "International Symposium on Logic-based Program Synthesis and Transformation",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/lopstr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "TASE",
+   "full_name": "Theoretical Aspects of Software Engineering Conference",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/tase/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MSR",
+   "full_name": "Mining Software Repositories",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/msr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "REFSQ",
+   "full_name": "Requirements Engineering: Foundation for Software Quality",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/refsq/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WICSA",
+   "full_name": "Working IEEE/IFIP Conference on Software Architecture",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wicsa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Internetware",
+   "full_name": "Asia-Pacific Symposium on Internetware",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/conf/internetware/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "RV",
+   "full_name": "International Conference on Runtime Verification",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/rv/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "MEMOCODE",
+   "full_name": "International Conference on Formal Methods and Models for Co-Design",
+   "aliases": [],
+   "category": "软件工程/系统软件/程序设计语言",
+   "rank": "C",
+   "publisher": "IEEE/ ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/memocode/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TODS",
+   "full_name": "ACM Transactions on Database Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tods/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOIS",
+   "full_name": "ACM Transactions on Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tois/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TKDE",
+   "full_name": "IEEE Transactions on Knowledge and Data Engineering",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tkde/"
+  },
+  {
+   "type": "journal",
+   "abbr": "VLDBJ",
+   "full_name": "The VLDB Journal",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/vldb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TKDD",
+   "full_name": "ACM Transactions on Knowledge Discovery from Data",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tkdd/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TWEB",
+   "full_name": "ACM Transactions on the Web",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tweb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "AEI",
+   "full_name": "Advanced Engineering Informatics",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/aei/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DKE",
+   "full_name": "Data & Knowledge Engineering",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dke/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DMKD",
+   "full_name": "Data Mining and Knowledge Discovery",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/datamine/"
+  },
+  {
+   "type": "journal",
+   "abbr": "EJIS",
+   "full_name": "European Journal of Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ejis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "GeoInformatica",
+   "full_name": "GeoInformatica",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/geoinformatica/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IPM",
+   "full_name": "Information Processing and Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ipm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Information Sciences",
+   "full_name": "Information Sciences",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/isci/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IS",
+   "full_name": "Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/is/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JASIST",
+   "full_name": "Journal of the Association for Information Science and Technology",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jasis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JWS",
+   "full_name": "Journal of Web Semantics",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ws/"
+  },
+  {
+   "type": "journal",
+   "abbr": "KAIS",
+   "full_name": "Knowledge and Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/kais/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DSE",
+   "full_name": "Data Science and Engineering",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "CCF/ Springer Nature",
+   "source_url": "https://dblp.org/db/journals/dase/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "DPD",
+   "full_name": "Distributed and Parallel Databases",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dpd/"
+  },
+  {
+   "type": "journal",
+   "abbr": "I&M",
+   "full_name": "Information & Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iam/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IPL",
+   "full_name": "Information Processing Letters",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ipl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "（原IR）",
+   "full_name": "Discover Computing （原Information Retrieval Journal）",
+   "aliases": [
+    "Information Retrieval Journal"
+   ],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ir/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJCIS",
+   "full_name": "International Journal of Cooperative Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijcis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJGIS",
+   "full_name": "International Journal of Geographical Information Science",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/gis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJIS",
+   "full_name": "International Journal of Intelligent Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJKM",
+   "full_name": "International Journal of Knowledge Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IGI",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijkm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJSWIS",
+   "full_name": "International Journal on Semantic Web and Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IGI",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijswis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JCIS",
+   "full_name": "Journal of Computer Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IACIS",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jcis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JDM",
+   "full_name": "Journal of Database Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IGI-Global",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jdm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JGITM",
+   "full_name": "Journal of Global Information Technology Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Ivy League Publishing",
+   "source_url": "https://dblp.org/db/journals/jgim/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JIIS",
+   "full_name": "Journal of Intelligent Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jiis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSIS",
+   "full_name": "The Journal of Strategic Information Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jsis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIST",
+   "full_name": "ACM Transactions on Intelligent Systems and Technology",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/journals/tist/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TORS",
+   "full_name": "ACM Transactions on Recommender Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/journals/tors/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGMOD",
+   "full_name": "ACM SIGMOD Conference",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sigmod/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGKDD",
+   "full_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/kdd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDE",
+   "full_name": "IEEE International Conference on Data Engineering",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icde/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGIR",
+   "full_name": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sigir/"
+  },
+  {
+   "type": "conference",
+   "abbr": "VLDB",
+   "full_name": "International Conference on Very Large Data Bases",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "A",
+   "publisher": "Morgan Kaufmann/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vldb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CIKM",
+   "full_name": "ACM International Conference on Information and Knowledge Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cikm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WSDM",
+   "full_name": "ACM International Conference on Web Search and Data Mining",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wsdm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PODS",
+   "full_name": "ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pods/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DASFAA",
+   "full_name": "International Conference on Database Systems for Advanced Applications",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/dasfaa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECML-PKDD",
+   "full_name": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ecml/ http://dblp.uni-trier.de/db/conf/pkdd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISWC",
+   "full_name": "IEEE International Semantic Web Conference",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/semweb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDM",
+   "full_name": "IEEE International Conference on Data Mining",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icdm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDT",
+   "full_name": "International Conference on Database Theory",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icdt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EDBT",
+   "full_name": "International Conference on Extending Database Technology",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/edbt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CIDR",
+   "full_name": "Conference on Innovative Data Systems Research",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Online Proceeding",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cidr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SDM",
+   "full_name": "SIAM International Conference on Data Mining",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "SIAM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sdm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "RecSys",
+   "full_name": "ACM Conference on Recommender Systems",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/conf/recsys/index. html"
+  },
+  {
+   "type": "conference",
+   "abbr": "WISE",
+   "full_name": "Web Information Systems Engineering Conference",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/wise/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APWeb",
+   "full_name": "Asia Pacific Web Conference",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/apweb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DEXA",
+   "full_name": "International Conference on Database and Expert System Applications",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/dexa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECIR",
+   "full_name": "European Conference on Information Retrieval",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ecir/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ESWC",
+   "full_name": "Extended Semantic Web Conference",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/esws/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WebDB",
+   "full_name": "International Workshop on Web and Databases",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/webdb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ER",
+   "full_name": "International Conference on Conceptual Modeling",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/er/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MDM",
+   "full_name": "International Conference on Mobile Data Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mdm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SSDBM",
+   "full_name": "International Conference on Scientific and Statistical Database Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ssdbm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "WAIM",
+   "full_name": "International Conference on Web Age Information Management",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/waim/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SSTD",
+   "full_name": "International Symposium on Spatial and Temporal Databases",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/ssd/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PAKDD",
+   "full_name": "Pacific-Asia Conference on Knowledge Discovery and Data Mining",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pakdd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ADMA",
+   "full_name": "International Conference on Advanced Data Mining and Applications",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/adma/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "WISA",
+   "full_name": "Web Information Systems and Applications",
+   "aliases": [],
+   "category": "数据库/数据挖掘/内容检索",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/IEEEwisa/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIT",
+   "full_name": "IEEE Transactions on Information Theory",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tit/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IANDC",
+   "full_name": "Information and Computation",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iandc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SICOMP",
+   "full_name": "SIAM Journal on Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "SIAM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/siamcomp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TALG",
+   "full_name": "ACM Transactions on Algorithms",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/talg/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOCL",
+   "full_name": "ACM Transactions on Computational Logic",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tocl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOMS",
+   "full_name": "ACM Transactions on Mathematical Software",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/toms/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Algorithmica",
+   "full_name": "Algorithmica",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/algorithmica/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CC",
+   "full_name": "Computational Complexity",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "FAC",
+   "full_name": "Formal Aspects of Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fac/"
+  },
+  {
+   "type": "journal",
+   "abbr": "FMSD",
+   "full_name": "Formal Methods in System Design",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fmsd/"
+  },
+  {
+   "type": "journal",
+   "abbr": "INFORMS",
+   "full_name": "INFORMS Journal on Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "INFORMS",
+   "source_url": "http://dblp.uni-trier.de/db/journals/informs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JCSS",
+   "full_name": "Journal of Computer and System Sciences",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jcss/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JGO",
+   "full_name": "Journal of Global Optimization",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jgo/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSC",
+   "full_name": "Journal of Symbolic Computation",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jsc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "MSCS",
+   "full_name": "Mathematical Structures in Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Cambridge University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mscs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCS",
+   "full_name": "Theoretical Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tcs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "ACTA",
+   "full_name": "Acta Informatica",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/acta/"
+  },
+  {
+   "type": "journal",
+   "abbr": "APAL",
+   "full_name": "Annals of Pure and Applied Logic",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/apal/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DAM",
+   "full_name": "Discrete Applied Mathematics",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dam/"
+  },
+  {
+   "type": "journal",
+   "abbr": "FUIN",
+   "full_name": "Fundamenta Informaticae",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "IOS Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fuin/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IPL",
+   "full_name": "Information Processing Letters",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ipl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JCOMPLEXI TY",
+   "full_name": "Journal of Complexity",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "LOGCOM",
+   "full_name": "Journal of Logic and Computation",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Oxford University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/logcom/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSL",
+   "full_name": "The Journal of Symbolic Logic",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Association for Symbolic Logic",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jsyml/"
+  },
+  {
+   "type": "journal",
+   "abbr": "LMCS",
+   "full_name": "Logical Methods in Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "LMCS",
+   "source_url": "http://dblp.uni-trier.de/db/journals/lmcs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SIDMA",
+   "full_name": "SIAM Journal on Discrete Mathematics",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "SIAM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/siamdm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Theory of Computing Systems",
+   "full_name": "Theory of Computing Systems",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mst/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TQC",
+   "full_name": "ACM Transactions in Quantum Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/tqc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "STOC",
+   "full_name": "ACM Symposium on the Theory of Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/stoc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SODA",
+   "full_name": "ACM-SIAM Symposium on Discrete Algorithms",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "SIAM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/soda/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CAV",
+   "full_name": "International Conference on Computer Aided Verification",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cav/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FOCS",
+   "full_name": "IEEE Annual Symposium on Foundations of Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/focs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "LICS",
+   "full_name": "ACM/IEEE Symposium on Logic in Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/lics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SoCG",
+   "full_name": "International Symposium on Computational Geometry",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/compgeom/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ESA",
+   "full_name": "European Symposium on Algorithms",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/esa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CCC",
+   "full_name": "Conference on Computational Complexity",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/coco/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICALP",
+   "full_name": "International Colloquium on Automata, Languages and Programming",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icalp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CADE",
+   "full_name": "Conference on Automated Deduction",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cade/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CONCUR",
+   "full_name": "International Conference on Concurrency Theory",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/concur/"
+  },
+  {
+   "type": "conference",
+   "abbr": "HSCC",
+   "full_name": "International Conference on Hybrid Systems: Computation and Control",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/hybrid/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SAT",
+   "full_name": "International Conference on Theory and Applications of Satisfiability Testing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sat/"
+  },
+  {
+   "type": "conference",
+   "abbr": "COCOON",
+   "full_name": "International Computing and Combinatorics Conference",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/cocoon/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "FMCAD",
+   "full_name": "Formal Methods in Computer-Aided Design",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fmcad/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CSL",
+   "full_name": "Computer Science Logic",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/csl/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FSTTCS",
+   "full_name": "Foundations of Software Technology and Theoretical Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Indian Association for Research in Computing Science",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fsttcs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "DSAA",
+   "full_name": "IEEE International Conference on Data Science and Advanced Analytics",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/dsaa/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICTAC",
+   "full_name": "International Colloquium on Theoretical Aspects of Computing",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ictac/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IPCO",
+   "full_name": "International Conference on Integer Programming and Combinatorial Optimization",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ipco/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FSCD （原RTA）",
+   "full_name": "International Conference on Formal Structures for Computation and Deduction",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Dagstuhl Leibniz LIPIcs",
+   "source_url": "http://dblp.uni-trier.de/db/conf/rta/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISAAC",
+   "full_name": "International Symposium on Algorithms and Computation",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/isaac/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MFCS",
+   "full_name": "International Conference on Mathematical Foundations of Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mfcs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "STACS",
+   "full_name": "Symposium on Theoretical Aspects of Computer Science",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/stacs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SETTA",
+   "full_name": "International Symposium on Software Engineering: Theories, Tools, and Applications",
+   "aliases": [],
+   "category": "计算机科学理论",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/setta/index. html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOG",
+   "full_name": "ACM Transactions on Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tog/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIP",
+   "full_name": "IEEE Transactions on Image Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tip/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TVCG",
+   "full_name": "IEEE Transactions on Visualization and Computer Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tvcg/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TMM",
+   "full_name": "IEEE Transactions on Multimedia",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tmm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOMM",
+   "full_name": "ACM Transactions on Multimedia Computing, Communications and Applications",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni- trier.de/db/journals/tomccap/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CAGD",
+   "full_name": "Computer Aided Geometric Design",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni- trier.de/db/journals/cagd/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CGF",
+   "full_name": "Computer Graphics Forum",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni- trier.de/db/journals/cgf/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CAD",
+   "full_name": "Computer-Aided Design",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni- trier.de/db/journals/cad/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCSVT",
+   "full_name": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni- trier.de/db/journals/tcsv/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JASA",
+   "full_name": "The Journal of the Acoustical Society of America",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "AIP",
+   "source_url": "http://scitation.aip.org/content/asa/jo urnal/jasa"
+  },
+  {
+   "type": "journal",
+   "abbr": "SIIMS",
+   "full_name": "SIAM Journal on Imaging Sciences",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "SIAM",
+   "source_url": "http://dblp.uni- trier.de/db/journals/siamis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SPECOM",
+   "full_name": "Speech Communication",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni- trier.de/db/journals/speech/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CVMJ",
+   "full_name": "Computational Visual Media",
+   "aliases": [
+    "Tsinghua University/Springer"
+   ],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "清华大学出版社/IEEE （原Tsinghua University/Springer）",
+   "source_url": "https://dblp.org/db/journals/cvm/inde x.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "CGTA",
+   "full_name": "Computational Geometry: Theory and Applications",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/comgeo/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CAVW",
+   "full_name": "Computer animation & virtual worlds",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "https://dblp.org/db/journals/jvca/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "C&G",
+   "full_name": "Computers & Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cg/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DCG",
+   "full_name": "Discrete & Computational Geometry",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dcg/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SPL",
+   "full_name": "IEEE Signal Processing Letters",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/spl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET-IPR",
+   "full_name": "IET Image Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iet-ipr/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JVCIR",
+   "full_name": "Journal of Visual Communication and Image Representation",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jvcir/"
+  },
+  {
+   "type": "journal",
+   "abbr": "MS",
+   "full_name": "Multimedia Systems",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mms/"
+  },
+  {
+   "type": "journal",
+   "abbr": "MTA",
+   "full_name": "Multimedia Tools and Applications",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mta/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SIGPRO",
+   "full_name": "Signal Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/sigpro/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IMAGE",
+   "full_name": "Signal Processing: Image Communication",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/spic/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TVC",
+   "full_name": "The Visual Computer",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/vc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "VI",
+   "full_name": "Visual Informatics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "浙江大学出 版社",
+   "source_url": "https://dblp.uni-trier.de/db/journals/vi/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "VRIH",
+   "full_name": "Virtual Reality & Intelligent Hardware",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "中国科技出 版社/北京航 空航天大学",
+   "source_url": "https://dblp.uni-trier.de/db/journals/vrih/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "GMOD",
+   "full_name": "Graphical Models",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cvgip/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACM MM",
+   "full_name": "ACM International Conference on Multimedia",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGGRAPH",
+   "full_name": "ACM Special Interest Group on Computer Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni- trier.de/db/conf/siggraph/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "VR",
+   "full_name": "IEEE Conference on Virtual Reality and 3D User Interfaces （原IEEE Virtual Reality）",
+   "aliases": [
+    "IEEE Virtual Reality"
+   ],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IEEE VIS",
+   "full_name": "IEEE Visualization Conference",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni- trier.de/db/conf/visualization/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICMR",
+   "full_name": "ACM SIGMM International Conference on Multimedia Retrieval",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mir/"
+  },
+  {
+   "type": "conference",
+   "abbr": "I3D",
+   "full_name": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/si3d/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SCA",
+   "full_name": "ACM SIGGRAPH/Eurographics Symposium on Computer Animation",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sca/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "DCC",
+   "full_name": "Data Compression Conference",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/dcc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "Eurographics",
+   "full_name": "Annual Conference of the European Association for Computer Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Wiley/ Blackwell",
+   "source_url": "http://dblp.uni-trier.de/db/conf/eurographics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EuroVis",
+   "full_name": "Eurographics Conference on Visualization",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/vissym/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SGP",
+   "full_name": "Eurographics Symposium on Geometry Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Wiley/ Blackwell",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sgp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EGSR",
+   "full_name": "Eurographics Symposium on Rendering",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Wiley/ Blackwell",
+   "source_url": "http://dblp.uni-trier.de/db/conf/rt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICASSP",
+   "full_name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icassp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICME",
+   "full_name": "IEEE International Conference on Multimedia & Expo",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icmcs/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISMAR",
+   "full_name": "International Symposium on Mixed and Augmented Reality",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "IEEE/ ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ismar/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PG",
+   "full_name": "Pacific Conference onComputer Graphics and Applications",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "Wiley/ Blackwell",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pg/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SPM",
+   "full_name": "Symposium on Solid and Physical Modeling",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "SMA/ Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/conf/sma/"
+  },
+  {
+   "type": "conference",
+   "abbr": "INTER- SPEECH",
+   "full_name": "Conference of the International Speech Communication Association",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "B",
+   "publisher": "ISCA",
+   "source_url": "http://dblp.uni-trier.de/db/conf/interspeech/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "VRST",
+   "full_name": "ACM Symposium on Virtual Reality Software and Technology",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp2.uni-trier.de/db/conf/vrst/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CASAXR （原CASA）",
+   "full_name": "International Conference on Computer Animation, Social Agents, and Extended Reality （原International Conference on Computer Animation and Social Agents）",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ca/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CGI",
+   "full_name": "Computer Graphics International",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cgi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "GMP",
+   "full_name": "Geometric Modeling and Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/conf/gmp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PacificVis",
+   "full_name": "IEEE Pacific Visualization Symposium",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/apvis/"
+  },
+  {
+   "type": "conference",
+   "abbr": "3DV",
+   "full_name": "International Conference on 3D Vision",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/3dim/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CAD/Graphics",
+   "full_name": "International Conference on Computer-Aided Design and Computer Graphics Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni- trier.de/db/conf/cadgraphics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICIP",
+   "full_name": "IEEE International Conference on Image Processing",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icip/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MMM",
+   "full_name": "International Conference on Multimedia Modeling",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni- trier.de/db/conf/mmm/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "MMAsia",
+   "full_name": "ACM Multimedia Asia",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni- trier.de/db/conf/mmasia/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SMI",
+   "full_name": "Shape Modeling International",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/smi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CVM",
+   "full_name": "Computational Visual Media",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Tsinghua University",
+   "source_url": "https://dblp.org/db/conf/cvm/index.htm l"
+  },
+  {
+   "type": "conference",
+   "abbr": "PRCV",
+   "full_name": "Chinese Conference on Pattern Recognition and Computer Vision",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/prcv/index.ht ml"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICIG",
+   "full_name": "International Conference on Image and Graphics",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/icig/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "NCMMSC",
+   "full_name": "National Conference on Man-Machine Speech Communication",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "CCF/中国中 文信息学会",
+   "source_url": "https://dblp.uni-trier.de/search?q=NCMMSC"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASRU",
+   "full_name": "Automatic Speech Recognition and Understanding Workshop",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE SLTC",
+   "source_url": "https://dblp.uni-trier.de/db/conf/asru/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SLT",
+   "full_name": "Spoken Language Technology",
+   "aliases": [],
+   "category": "计算机图形学与多媒体",
+   "rank": "C",
+   "publisher": "IEEE SLTC",
+   "source_url": "https://dblp.uni-trier.de/db/conf/slt/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "AI",
+   "full_name": "Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ai/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TPAMI",
+   "full_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/pami/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJCV",
+   "full_name": "International Journal of Computer Vision",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijcv/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JMLR",
+   "full_name": "Journal of Machine Learning Research",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jmlr/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TAP",
+   "full_name": "ACM Transactions on Applied Perception",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tap/"
+  },
+  {
+   "type": "journal",
+   "abbr": "AAMAS",
+   "full_name": "Autonomous Agents and Multi-Agent Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/aamas/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Computational Linguistics",
+   "full_name": "Computational Linguistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/coling/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CVIU",
+   "full_name": "Computer Vision and Image Understanding",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cviu/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DKE",
+   "full_name": "Data & Knowledge Engineering",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dke/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "Evolutionary Computation",
+   "full_name": "Evolutionary Computation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ec/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TAC",
+   "full_name": "IEEE Transactions on Affective Computing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/taffco/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TASLP",
+   "full_name": "IEEE Transactions on Audio, Speech and Language Processing （原IEEE/ACM Transactions on Audio, Speech and Language Processing）",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/taslp/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IEEE Transactions on Cybernetics",
+   "full_name": "IEEE Transactions on Cybernetics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tcyb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TEC",
+   "full_name": "IEEE Transactions on Evolutionary Computation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tec/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TFS",
+   "full_name": "IEEE Transactions on Fuzzy Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tfs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TNNLS",
+   "full_name": "IEEE Transactions on Neural Networks and learning systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tnn/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJAR",
+   "full_name": "International Journal of Approximate Reasoning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijar/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JAIR",
+   "full_name": "Journal of Artificial Intelligence Research",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "AAAI",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jair/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "Journal of Automated Reasoning",
+   "full_name": "Journal of Automated Reasoning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jar/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JSLHR",
+   "full_name": "Journal of Speech, Language, and Hearing Research",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "American Speech- Language Hearing Association",
+   "source_url": "http://jslhr.pubs.asha.org/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Machine Learning",
+   "full_name": "Machine Learning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ml/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Neural Computation",
+   "full_name": "Neural Computation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/neco/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Neural Networks",
+   "full_name": "Neural Networks",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/nn/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PR",
+   "full_name": "Pattern Recognition",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/conf/par/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TACL",
+   "full_name": "Transactions of the Association for Computational Linguistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "The Association for Computational Linguistics",
+   "source_url": "https://dblp.org/db/journals/tacl/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TALLIP",
+   "full_name": "ACM Transactions on Asian and Low-Resource Language Information Processing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/talip/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Applied Intelligence",
+   "full_name": "Applied Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/apin/"
+  },
+  {
+   "type": "journal",
+   "abbr": "AIM",
+   "full_name": "Artificial Intelligence in Medicine",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/artmed/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Artificial Life",
+   "full_name": "Artificial Life",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/alife/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Computational Intelligence",
+   "full_name": "Computational Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ci/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Computer Speech & Language",
+   "full_name": "Computer Speech & Language",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/csl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Connection Science",
+   "full_name": "Connection Science",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/connection/"
+  },
+  {
+   "type": "journal",
+   "abbr": "DSS",
+   "full_name": "Decision Support Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/dss/"
+  },
+  {
+   "type": "journal",
+   "abbr": "EAAI",
+   "full_name": "Engineering Applications of Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/eaai/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Expert Systems",
+   "full_name": "Expert Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Blackwell/ Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/es/"
+  },
+  {
+   "type": "journal",
+   "abbr": "ESWA",
+   "full_name": "Expert Systems with Applications",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/eswa/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Fuzzy Sets and Systems",
+   "full_name": "Fuzzy Sets and Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fss/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TG",
+   "full_name": "IEEE Transactions on Games",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tciaig/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET-CVI",
+   "full_name": "IET Computer Vision",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "https://dblp.org/db/journals/iet-cvi/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET Signal Processing",
+   "full_name": "IET Signal Processing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "https://dblp.org/db/journals/iet-spr/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "IVC",
+   "full_name": "Image and Vision Computing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ivc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IDA",
+   "full_name": "Intelligent Data Analysis",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IOS Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ida/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJCIA",
+   "full_name": "International Journal of Computational Intelligence and Applications",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijcia/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJIS",
+   "full_name": "International Journal of Intelligent Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Wiley",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijis/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJNS",
+   "full_name": "International Journal of Neural Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijns/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJPRAI",
+   "full_name": "International Journal of Pattern Recognition and Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijprai/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJUFKS",
+   "full_name": "International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "World Scientific",
+   "source_url": "https://dblp.uni-trier.de/db/journals/ijufks/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJDAR",
+   "full_name": "International Journal on Document Analysis and Recognition",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijdar/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JETAI",
+   "full_name": "Journal of Experimental and Theoretical Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jetai/"
+  },
+  {
+   "type": "journal",
+   "abbr": "KBS",
+   "full_name": "Knowledge-Based Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/kbs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Machine Translation",
+   "full_name": "Machine Translation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mt/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Machine Vision and Applications",
+   "full_name": "Machine Vision and Applications",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mva/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Natural Computing",
+   "full_name": "Natural Computing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/nc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "NLE",
+   "full_name": "Natural Language Engineering",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Cambridge University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/nle/"
+  },
+  {
+   "type": "journal",
+   "abbr": "NCA",
+   "full_name": "Neural Computing and Applications",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/nca/"
+  },
+  {
+   "type": "journal",
+   "abbr": "NPL",
+   "full_name": "Neural Processing Letters",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/npl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Neurocomputing",
+   "full_name": "Neurocomputing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijon/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PAA",
+   "full_name": "Pattern Analysis and Applications",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/paa/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PRL",
+   "full_name": "Pattern Recognition Letters",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/prl/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Soft Computing",
+   "full_name": "Soft Computing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/soco/"
+  },
+  {
+   "type": "journal",
+   "abbr": "WI",
+   "full_name": "Web Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IOS Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/wias/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TIIS",
+   "full_name": "ACM Transactions on Interactive Intelligent Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/tiis/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TELO",
+   "full_name": "ACM Transactions on Evolutionary Learning and Optimization",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/journals/telo/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JATS",
+   "full_name": "ACM Journal on Autonomous Transportation Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": ""
+  },
+  {
+   "type": "conference",
+   "abbr": "AAAI",
+   "full_name": "AAAI Conference on Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "AAAI",
+   "source_url": "http://dblp.uni-trier.de/db/conf/aaai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NeurIPS",
+   "full_name": "Conference on Neural Information Processing Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "MIT Press",
+   "source_url": "http://dblp.uni-trier.de/db/conf/nips/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACL",
+   "full_name": "Annual Meeting of the Association for Computational Linguistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "ACL",
+   "source_url": "http://dblp.uni-trier.de/db/conf/acl/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CVPR",
+   "full_name": "IEEE/CVF Computer Vision and Pattern Recognition Conference",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cvpr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICCV",
+   "full_name": "International Conference on Computer Vision",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iccv/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICML",
+   "full_name": "International Conference on Machine Learning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icml/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICLR",
+   "full_name": "International Conference on Learning Representations",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "A",
+   "publisher": "OpenReview",
+   "source_url": "https://dblp.uni-trier.de/db/conf/iclr/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "COLT",
+   "full_name": "Annual Conference on Computational Learning Theory",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/colt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EMNLP",
+   "full_name": "Conference on Empirical Methods in Natural Language Processing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "ACL",
+   "source_url": "http://dblp.uni-trier.de/db/conf/emnlp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECAI",
+   "full_name": "European Conference on Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IOS Press",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ecai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECCV",
+   "full_name": "European Conference on Computer Vision",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/eccv/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICRA",
+   "full_name": "IEEE International Conference on Robotics and Automation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icra/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICAPS",
+   "full_name": "International Conference on Automated Planning and Scheduling",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "AAAI",
+   "source_url": "https://dblp.uni- trier.de/db/conf/icaps/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICCBR",
+   "full_name": "International Conference on Case-Based Reasoning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iccbr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "COLING",
+   "full_name": "International Conference on Computational Linguistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "International Committee on Computational Linguistics",
+   "source_url": "http://dblp.uni-trier.de/db/conf/coling/"
+  },
+  {
+   "type": "conference",
+   "abbr": "KR",
+   "full_name": "International Conference on Principles of Knowledge Representation and Reasoning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Morgan Kaufmann",
+   "source_url": "http://dblp.uni-trier.de/db/conf/kr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "UAI",
+   "full_name": "Conference on Uncertainty in Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "AUAI",
+   "source_url": "http://dblp.uni-trier.de/db/conf/uai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "AAMAS",
+   "full_name": "International Joint Conference on Autonomous Agents and Multi-agent Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni- trier.de/db/conf/ifaamas/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "PPSN",
+   "full_name": "Parallel Problem Solving from Nature",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ppsn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NAACL",
+   "full_name": "North American Chapter of the Association for Computational Linguistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Association for Computational Linguistics",
+   "source_url": "http://dblp.uni-trier.de/db/conf/naacl/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IJCAI",
+   "full_name": "International Joint Conference on Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "B",
+   "publisher": "Morgan Kaufmann",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ijcai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "AISTATS",
+   "full_name": "International Conference on Artificial Intelligence and Statistics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "JMLR",
+   "source_url": "http://dblp.uni-trier.de/db/conf/aistats/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACCV",
+   "full_name": "Asian Conference on Computer Vision",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/accv/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ACML",
+   "full_name": "Asian Conference on Machine Learning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "JMLR",
+   "source_url": "http://dblp.uni-trier.de/db/conf/acml/"
+  },
+  {
+   "type": "conference",
+   "abbr": "BMVC",
+   "full_name": "British Machine Vision Conference",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "British Machine Vision Association",
+   "source_url": "http://dblp.uni-trier.de/db/conf/bmvc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "NLPCC",
+   "full_name": "CCF International Conference on Natural Language Processing and Chinese Computing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/nlpcc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CoNLL",
+   "full_name": "Conference on Computational Natural Language Learning",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Association for Computational Linguistics",
+   "source_url": "http://dblp.uni-trier.de/db/conf/conll"
+  },
+  {
+   "type": "conference",
+   "abbr": "GECCO",
+   "full_name": "Genetic and Evolutionary Computation Conference",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/gecco/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICTAI",
+   "full_name": "IEEE International Conference on Tools with Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ictai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IROS",
+   "full_name": "IEEE\\RSJ International Conference on Intelligent Robots and Systems",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iros/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ALT",
+   "full_name": "International Conference on Algorithmic Learning Theory",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/alt/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICANN",
+   "full_name": "International Conference on Artificial Neural Networks",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icann/"
+  },
+  {
+   "type": "conference",
+   "abbr": "FG",
+   "full_name": "IEEE International Conference on Automatic Face and Gesture Recognition",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/fgr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICDAR",
+   "full_name": "International Conference on Document Analysis and Recognition",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icdar/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ILP",
+   "full_name": "International Conference on Inductive Logic Programming",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ilp/"
+  },
+  {
+   "type": "conference",
+   "abbr": "KSEM",
+   "full_name": "International conference on Knowledge Science, Engineering and Management",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ksem/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICONIP",
+   "full_name": "International Conference on Neural Information Processing",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iconip/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICPR",
+   "full_name": "International Conference on Pattern Recognition",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icpr/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IJCB",
+   "full_name": "International Joint Conference on Biometrics",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IJCNN",
+   "full_name": "International Joint Conference on Neural Networks",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ijcnn/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PRICAI",
+   "full_name": "Pacific Rim International Conference on Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/pricai/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IEEE CEC",
+   "full_name": "Congress on Evolutionary Computation",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/cec/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "DAI",
+   "full_name": "International Conference on Distributed Artificial Intelligence",
+   "aliases": [],
+   "category": "人工智能",
+   "rank": "C",
+   "publisher": "ACM/ Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/dai2/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOCHI",
+   "full_name": "ACM Transactions on Computer-Human Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tochi/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJHCS",
+   "full_name": "International Journal of Human-Computer Studies",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijmms/"
+  },
+  {
+   "type": "journal",
+   "abbr": "CSCW",
+   "full_name": "Computer Supported Cooperative Work",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cscw/"
+  },
+  {
+   "type": "journal",
+   "abbr": "HCI",
+   "full_name": "Human-Computer Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/hhci/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IEEE Transactions on Human-Machine Systems",
+   "full_name": "IEEE Transactions on Human-Machine Systems",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/thms/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IWC",
+   "full_name": "Interacting with Computers",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Oxford University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/iwc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IJHCI",
+   "full_name": "International Journal of Human-Computer Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ijhci/"
+  },
+  {
+   "type": "journal",
+   "abbr": "UMUAI",
+   "full_name": "User Modeling and User-Adapted Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/umuai/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TSMC",
+   "full_name": "IEEE Transactions on Systems, Man,and Cybernetics: Systems",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tsmc/tsmc12.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "CCF TPCI",
+   "full_name": "CCF Transactions on Pervasive Computing and Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "CCF/ Springer",
+   "source_url": "https://dblp.uni-trier.de/db/journals/ccftpci/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "BIT",
+   "full_name": "Behaviour & Information Technology",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/behaviourIT/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PUC",
+   "full_name": "Personal and Ubiquitous Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/puc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PMC",
+   "full_name": "Pervasive and Mobile Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/percom/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PACMHCI",
+   "full_name": "Proceedings of the ACM on Human-Computer Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/pacmhci/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "THRI",
+   "full_name": "ACM Transactions on Human-Robot Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/journals/thri/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "CSCW",
+   "full_name": "ACM Conference On Computer-Supported Cooperative Work And Social Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cscw"
+  },
+  {
+   "type": "conference",
+   "abbr": "CHI",
+   "full_name": "ACM Conference on Human Factors in Computing Systems",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/chi"
+  },
+  {
+   "type": "conference",
+   "abbr": "UbiComp",
+   "full_name": "ACM international joint conference on Pervasive and Ubiquitous Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni-trier.de/db/conf/huc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "UIST",
+   "full_name": "ACM Symposium on User Interface Software and Technology",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/uist/"
+  },
+  {
+   "type": "conference",
+   "abbr": "GROUP",
+   "full_name": "ACM International Conference on Supporting Group Work",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/group/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IUI",
+   "full_name": "ACM International Conference on Intelligent User Interfaces",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/iui/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISS",
+   "full_name": "ACM International Conference on Interactive Surfaces and Spaces",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/tabletop/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ECSCW",
+   "full_name": "European Conference on Computer Supported Cooperative Work",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ecscw/"
+  },
+  {
+   "type": "conference",
+   "abbr": "PERCOM",
+   "full_name": "IEEE International Conference on Pervasive Computing and Communications",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/percom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MobileHCI",
+   "full_name": "ACM International Conference on Mobile Human- Computer Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mhci/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICWSM",
+   "full_name": "The International AAAI Conference on Web and Social Media",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "B",
+   "publisher": "AAAI",
+   "source_url": "https://dblp.org/db/conf/icwsm/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "DIS",
+   "full_name": "ACM SIGCHI Conference on Designing Interactive Systems",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/ACMdis"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICMI",
+   "full_name": "ACM International Conference on Multimodal Interaction",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/icmi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ASSETS",
+   "full_name": "International ACM SIGACCESS Conference on Computers and Accessibility",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/assets"
+  },
+  {
+   "type": "conference",
+   "abbr": "GI",
+   "full_name": "Graphics Interface",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/graphicsinterface/"
+  },
+  {
+   "type": "conference",
+   "abbr": "UIC",
+   "full_name": "IEEE International Conference on Ubiquitous Intelligence and Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/uic/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IEEE World Haptics Conference",
+   "full_name": "IEEE World Haptics Conference",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/haptics/"
+  },
+  {
+   "type": "conference",
+   "abbr": "INTERACT",
+   "full_name": "International Conference on Human- Computer Interaction of International Federation for Information Processing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "IFIP",
+   "source_url": "http://dblp.uni-trier.de/db/conf/interact/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IDC",
+   "full_name": "ACM Interaction Design and Children",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/acmidc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CollaborateCom",
+   "full_name": "International Conference on Collaborative Computing: Networking, Applications and Worksharing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/colcom/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CSCWD",
+   "full_name": "International Conference on Computer Supported Cooperative Work in Design",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cscwd/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CoopIS",
+   "full_name": "International Conference on Cooperative Information Systems",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/coopis/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MobiQuitous",
+   "full_name": "International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/mobiquitous/"
+  },
+  {
+   "type": "conference",
+   "abbr": "AVI",
+   "full_name": "International Working Conference on Advanced Visual Interfaces",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/avi/"
+  },
+  {
+   "type": "conference",
+   "abbr": "GPC",
+   "full_name": "Conference on Green, Pervasive and Cloud Computing",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/gpc/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICXR",
+   "full_name": "CCF International Conference on Extended Reality",
+   "aliases": [],
+   "category": "人机交互与普适计算",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/icxr/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "JACM",
+   "full_name": "Journal of the ACM",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jacm/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Proc. IEEE",
+   "full_name": "Proceedings of the IEEE",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/pieee/"
+  },
+  {
+   "type": "journal",
+   "abbr": "SCIS",
+   "full_name": "Science China Information Sciences",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "Science in China Press/Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/chinaf/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Bioinformatics",
+   "full_name": "Bioinformatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "Oxford University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/bioinformatics/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Briefings in Bioinformatics",
+   "full_name": "Briefings in Bioinformatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Oxford University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/bib/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Cognition",
+   "full_name": "Cognition",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Elsevier",
+   "source_url": "http://www.journals.elsevier.com/cognition/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TASAE",
+   "full_name": "IEEE Transactions on Automation Science and Engineering",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tase/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TGARS",
+   "full_name": "IEEE Transactions on Geoscience and Remote Sensing",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tgrs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TITS",
+   "full_name": "IEEE Transactions on Intelligent Transportation Systems",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tits/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TMI",
+   "full_name": "IEEE Transactions on Medical Imaging",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tmi/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TR",
+   "full_name": "IEEE Transactions on Robotics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/trob/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCBB",
+   "full_name": "IEEE/ACM Transactions on Computational Biology and Bioinformatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE/ACM",
+   "source_url": "http://dblp.uni-trier.de/db/journals/tcbb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JCST",
+   "full_name": "Journal of Computer Science and Technology",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "SCIENCE PRESS/Springer",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jcst/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JAMIA",
+   "full_name": "Journal of the American Medical Informatics Association",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "BMJ Journals",
+   "source_url": "http://dblp.uni-trier.de/db/journals/jamia/"
+  },
+  {
+   "type": "journal",
+   "abbr": "PLOS Computational Biology",
+   "full_name": "PLOS Computational Biology",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Public Library of Science",
+   "source_url": "http://dblp.uni-trier.de/db/journals/ploscb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "The Computer Journal",
+   "full_name": "The Computer Journal",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Oxford University Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cj/"
+  },
+  {
+   "type": "journal",
+   "abbr": "WWW",
+   "full_name": "World Wide Web",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/journals/www/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "FCS",
+   "full_name": "Frontiers of Computer Science",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Higher Education Press",
+   "source_url": "http://dblp.uni-trier.de/db/journals/fcsc/"
+  },
+  {
+   "type": "journal",
+   "abbr": "BCRA",
+   "full_name": "Blockchain: Research and Applications",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "浙江大学出版社 /Elsevier",
+   "source_url": "https://dblp.uni-trier.de/search?q=BCRA"
+  },
+  {
+   "type": "journal",
+   "abbr": "BMC Bioinformatics",
+   "full_name": "BMC Bioinformatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "BioMed Central",
+   "source_url": "http://dblp.uni-trier.de/db/journals/bmcbi/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Cybernetics and Systems",
+   "full_name": "Cybernetics and Systems",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Taylor & Francis",
+   "source_url": "http://dblp.uni-trier.de/db/journals/cas/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IEEE Geoscience and Remote Sensing Letters",
+   "full_name": "IEEE Geoscience and Remote Sensing Letters",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/lgrs/"
+  },
+  {
+   "type": "journal",
+   "abbr": "JBHI",
+   "full_name": "IEEE Journal of Biomedical and Health Informatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/journals/titb/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TBD",
+   "full_name": "IEEE Transactions on Big Data",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/journals/tbd/"
+  },
+  {
+   "type": "journal",
+   "abbr": "IET Intelligent Transport Systems",
+   "full_name": "IET Intelligent Transport Systems",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IET",
+   "source_url": "http://digital- library.theiet.org/content/journals/iet-its"
+  },
+  {
+   "type": "journal",
+   "abbr": "JBI",
+   "full_name": "Journal of Biomedical Informatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "https://dblp.uni-trier.de/db/journals/jbi/"
+  },
+  {
+   "type": "journal",
+   "abbr": "Medical Image Analysis",
+   "full_name": "Medical Image Analysis",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Elsevier",
+   "source_url": "http://dblp.uni-trier.de/db/journals/mia/"
+  },
+  {
+   "type": "journal",
+   "abbr": "TII",
+   "full_name": "IEEE Transactions on Industrial Informatics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tii/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCPS",
+   "full_name": "ACM Transactions on Cyber-Physical Systems",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/tcps/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "TOCE",
+   "full_name": "ACM Transactions on Computing Education",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/jeric/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "EITEE （原FITEE）",
+   "full_name": "ENGINEERING Information Technology & Electronic Engineering （原Frontiers of Information Technology & Electronic Engineering）",
+   "aliases": [
+    "Frontiers of Information Technology & Electronic Engineering",
+    "Springer"
+   ],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "浙江大学出版社 （原Springer）",
+   "source_url": "https://www.academax.com/EITEE/home"
+  },
+  {
+   "type": "journal",
+   "abbr": "TCSS",
+   "full_name": "IEEE Transactions on Computational Social Systems",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tcss/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "IEEE Transactions on Reliability",
+   "full_name": "IEEE Transactions on Reliability",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.org/db/journals/tr/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "HEALTH",
+   "full_name": "ACM Transactions on Computing for Healthcare",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni- trier.de/db/journals/health/index.html"
+  },
+  {
+   "type": "journal",
+   "abbr": "ACM DLT",
+   "full_name": "ACM Distributed Ledger Technologies: Research and Practice",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.uni- trier.de/db/journals/distribledger/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "WWW",
+   "full_name": "The Web Conference （原International World Wide Web Conference）",
+   "aliases": [
+    "International World Wide Web Conference"
+   ],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/www/"
+  },
+  {
+   "type": "conference",
+   "abbr": "RTSS",
+   "full_name": "IEEE Real-Time Systems Symposium",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "A",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/rtss/"
+  },
+  {
+   "type": "conference",
+   "abbr": "CogSci",
+   "full_name": "Annual Meeting of the Cognitive Science Society",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Psychology Press",
+   "source_url": "https://dblp.uni-trier.de/db/conf/cogsci/"
+  },
+  {
+   "type": "conference",
+   "abbr": "BIBM",
+   "full_name": "IEEE International Conference on Bioinformatics and Biomedicine",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/bibm/"
+  },
+  {
+   "type": "conference",
+   "abbr": "EMSOFT",
+   "full_name": "International Conference on Embedded Software",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "IEEE/ACM /IFIP",
+   "source_url": "http://dblp.uni-trier.de/db/conf/emsoft/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISMB",
+   "full_name": "International conference on Intelligent Systems for Molecular Biology",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Oxford Journals",
+   "source_url": "https://dblp.org/db/conf/ismb/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "RECOMB",
+   "full_name": "Annual International Conference on Research in Computational Molecular Biology",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "http://dblp.uni-trier.de/db/conf/recomb/"
+  },
+  {
+   "type": "conference",
+   "abbr": "MICCAI",
+   "full_name": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/miccai/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "WINE",
+   "full_name": "Conference on Web and Internet Economics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "B",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/wine/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "AMIA",
+   "full_name": "American Medical Informatics Association Annual Symposium",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "AMIA",
+   "source_url": "http://dblp.uni-trier.de/db/conf/amia/"
+  },
+  {
+   "type": "conference",
+   "abbr": "APBC",
+   "full_name": "Asia Pacific Bioinformatics Conference",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "BioMed Central",
+   "source_url": "http://dblp.uni-trier.de/db/conf/apbc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IEEE BigData",
+   "full_name": "IEEE International Conference on Big Data",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/bigdataconf/"
+  },
+  {
+   "type": "conference",
+   "abbr": "IEEE CLOUD",
+   "full_name": "IEEE International Conference on Cloud Computing",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "http://dblp.uni-trier.de/db/conf/IEEEcloud/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SMC",
+   "full_name": "IEEE International Conference on Systems, Man, and Cybernetics",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "IEEE",
+   "source_url": "https://dblp.uni-trier.de/db/conf/smc/"
+  },
+  {
+   "type": "conference",
+   "abbr": "COSIT",
+   "full_name": "International Conference on Spatial Information Theory",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "http://dblp.uni-trier.de/db/conf/cosit/"
+  },
+  {
+   "type": "conference",
+   "abbr": "ISBRA",
+   "full_name": "International Symposium on Bioinformatics Research and Applications",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/isbra/"
+  },
+  {
+   "type": "conference",
+   "abbr": "SAGT",
+   "full_name": "International Symposium on Algorithmic Game Theory",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.org/db/conf/sagt/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "SIGSPATIAL",
+   "full_name": "ACM Special Interest Group on Spatial Information",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "ACM",
+   "source_url": "https://dblp.org/db/journals/sigspatial/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICIC",
+   "full_name": "International Conference on Intelligent Computing",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Springer-Nature",
+   "source_url": "https://dblp.org/db/conf/icic/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "ICSS",
+   "full_name": "International Conference on Service Science",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "CCF/Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/service/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "AFT",
+   "full_name": "Advances in Financial Technologies",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/aft/index.html"
+  },
+  {
+   "type": "conference",
+   "abbr": "IJTCS-FAW",
+   "full_name": "International Joint Conference on Theoretical Computer Science - Frontier of Algorithmic Wisdom",
+   "aliases": [],
+   "category": "交叉/综合/新兴",
+   "rank": "C",
+   "publisher": "Springer",
+   "source_url": "https://dblp.uni-trier.de/db/conf/faw/index.html"
+  }
+ ]
+}

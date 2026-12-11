@@ -13,9 +13,7 @@ from langchain_chroma import Chroma
 from data.database.paper_registry import PaperRegistry
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-CHROMA_DIR = PROJECT_ROOT / "data" / "chroma"
+from app.core.paths import CHROMA_DIR, PROJECT_ROOT
 COLLECTION_NAME = "paperflow_papers"
 
 #: 出版年份的显式线索。按可信度从高到低尝试，**不做"正文里第一个年份"这种猜测**：
@@ -185,12 +183,26 @@ class PaperIngestionService:
         )
 
         authors = pdf_metadata.get("author", "") or ""
+        first_page = pages[0]["text"] if pages else ""
+        if re.search(r"(?:19|20)\d{2}", str(pdf_metadata.get("creationDate") or "")):
+            year_source = "pdf_creation_date"
+        elif _YEAR_ARXIV.search(first_page) or _YEAR_ARXIV_OLD.search(first_page):
+            year_source = "pdf_arxiv_id"
+        elif any(pattern.search(first_page) for pattern in _YEAR_VENUE):
+            year_source = "pdf_first_page"
+        else:
+            year_source = "unknown"
 
         return {
             "title": title[:500],
             "authors": authors,
             "year": year,
             "abstract": abstract[:10000],
+            "metadata_sources": {
+                "title": "pdf_metadata" if pdf_metadata.get("title") else "pdf_first_page",
+                "authors": "pdf_metadata" if authors else "unknown",
+                "year": year_source,
+            },
         }
 
     @staticmethod
@@ -249,39 +261,31 @@ class PaperIngestionService:
         self,
         chunks: list[dict],
     ) -> int:
-        """写入 Chroma，并使用稳定 ID 避免重复写入。"""
+        """写入 Chroma，并使用稳定 ID 避免重复写入。
+
+        委托 :meth:`ChromaVectorIndex.add_chunks` 而不是直接 ``add_texts``：
+        后者**绕过了 ``guard_write``**——切换 embedding 模型后入库会把不同向量空间的块
+        混进同一集合，检索结果错乱且**无任何报错**；而 ``reindex`` 路径走
+        ``add_chunks`` 有守卫，导致两条入库路径行为不一致（BUG-13）。
+
+        chunk ID 公式两处完全一致（``paper_id + page + chunk_index + text`` 的 sha256），
+        因此委托不会改变既有 ID 语义，也不会产生重复向量；旧链路的另一套公式
+        （``app.rag.vector_store.make_chunk_id``，用 ``source`` 作种子）只存在于
+        已无外部引用的死代码里（BUG-14）。
+
+        Returns:
+            实际新增条数（已存在的重复 ID 不计）。embedding 模型/维度与集合记录
+            不一致时抛 ``VectorIndexError``，由 ``ingest_pdf`` 捕获并清理半完成状态。
+        """
 
         if not chunks:
             return 0
 
-        texts = []
-        metadatas = []
-        ids = []
+        from app.library.vector_index import ChromaVectorIndex
 
-        for chunk in chunks:
-            metadata = chunk["metadata"]
-            text = chunk["text"]
-
-            chunk_id = hashlib.sha256(
-                (
-                    metadata["paper_id"]
-                    + str(metadata["page"])
-                    + str(metadata["chunk_index"])
-                    + text
-                ).encode("utf-8")
-            ).hexdigest()
-
-            ids.append(chunk_id)
-            texts.append(text)
-            metadatas.append(metadata)
-
-        self.vector_store.add_texts(
-            texts=texts,
-            metadatas=metadatas,
-            ids=ids,
-        )
-
-        return len(texts)
+        # 注入同一个 Chroma 实例：保持集合与连接一致，只借用 add_chunks 的守卫与去重
+        index = ChromaVectorIndex(store=self.vector_store)
+        return index.add_chunks(chunks)
 
     def ingest_pdf(
         self,
@@ -347,6 +351,7 @@ class PaperIngestionService:
                 keywords=keywords,
                 category=category,
                 total_pages=len(pages),
+                metadata_sources=metadata["metadata_sources"],
             )
 
             if not registration["success"]:

@@ -89,11 +89,16 @@ def build_evidence_context(
 
     for item in evidence_list:
 
+        # page 可能为 None（老向量 metadata 缺 page 字段）。直接格式化会输出
+        # "页码：None"，模型可能据此编造页码——显式写"未知"更安全。
+        page = item.get("page")
+        page_text = str(page) if page is not None else "未知"
+
         blocks.append(
             f"""
 [{item['evidence_id']}]
 论文：{item['source']}
-页码：{item['page']}
+页码：{page_text}
 原文：
 {item['content']}
 """

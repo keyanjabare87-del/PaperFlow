@@ -1,0 +1,23 @@
+{
+  "phase": "crash",
+  "counters": {
+    "parse_query": 1,
+    "search_papers": 1,
+    "download_papers": 1,
+    "analyze_papers": 1,
+    "classify_papers": 1
+  },
+  "pid": 16364,
+  "elapsed_s": 45.7,
+  "thread_id": "e2e-resume-004",
+  "candidates": 3,
+  "downloaded": 1,
+  "analyzed": 1,
+  "failed_papers": 0,
+  "stage_status": {
+    "parse_query": "ok",
+    "search_papers": "ok",
+    "download_papers": "ok",
+    "analyze_papers": "ok"
+  }
+}

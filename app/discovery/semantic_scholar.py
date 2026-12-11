@@ -230,6 +230,7 @@ class SemanticScholarClient:
                 self.name: str(item.get("paperId") or ""),
             },
             publication=publication,
+            issn=first_str((item.get("journal") or {}).get("issn"), *as_str_list((item.get("journal") or {}).get("issnList"))),
             paper_url=first_str(item.get("url")),
             pdf_url=pdf_url,
             pdf_url_source=self.name if pdf_url else None,

@@ -144,8 +144,47 @@ def spec_for(provider: str) -> ProviderSpec:
     return spec
 
 
+_CAPABILITY_CACHE: dict[str, dict[str, Any]] = {}
+
+
+def provider_capabilities(provider: str) -> dict[str, Any]:
+    """供应商能力声明（流式 / 结构化输出 / Tool Calling / usage）。
+
+    单一事实来源是各 Provider 类的 ``capabilities`` 属性——这里用"探针实例"
+    读出来，**不复制一份声明**（复制迟早会和实现漂移）。构造不发起网络请求，
+    也不需要真实 Key。
+    """
+    key = str(provider)
+    cached = _CAPABILITY_CACHE.get(key)
+    if cached is not None:
+        return dict(cached)
+    spec = spec_for(key)
+    try:
+        # 自定义供应商没有默认 Base URL，探针给一个占位地址（不会发请求）
+        probe = build_provider(
+            provider=key,
+            model="__capability_probe__",
+            base_url=spec.default_base_url or "http://127.0.0.1:1/v1",
+            api_key="",
+        )
+        payload = probe.capabilities.to_dict()
+    except Exception as exc:  # noqa: BLE001 - 能力未知时明确降级，不猜测
+        payload = {
+            "chat": True,
+            "streaming": False,
+            "structured_output": "prompt_json" if spec.supports_json_mode else "none",
+            "tool_calling": False,
+            "token_usage": True,
+            "vision": False,
+            "max_context": None,
+            "notes": [f"能力声明不可用：{type(exc).__name__}"],
+        }
+    _CAPABILITY_CACHE[key] = payload
+    return dict(payload)
+
+
 def list_providers() -> list[dict[str, Any]]:
-    """给 API/前端用的供应商目录（不含任何凭证）。"""
+    """给 API/前端用的供应商目录（不含任何凭证，但含能力差异）。"""
     return [
         {
             "provider": spec.name,
@@ -157,6 +196,7 @@ def list_providers() -> list[dict[str, Any]]:
             "local": spec.local,
             "default_api_version": spec.default_api_version,
             "docs_url": spec.docs_url,
+            "capabilities": provider_capabilities(spec.name),
         }
         for spec in PROVIDER_SPECS.values()
     ]
@@ -249,5 +289,6 @@ __all__ = [
     "TASK_TYPE_LABELS",
     "build_provider",
     "list_providers",
+    "provider_capabilities",
     "spec_for",
 ]

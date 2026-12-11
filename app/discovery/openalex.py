@@ -244,6 +244,7 @@ class OpenAlexClient:
             sources=[self.name],
             source_ids={self.name: str(work.get("id") or "")},
             publication=first_str(source.get("display_name")),
+            issn=first_str(source.get("issn_l"), *as_str_list(source.get("issn"))),
             paper_url=paper_url,
             pdf_url=pdf_url,
             pdf_url_source=self.name if pdf_url else None,

@@ -81,6 +81,20 @@ class ClassificationStore:
             connection.close()
 
     def initialize(self) -> None:
+        # 首次建表串行化（理由见 app/core/schema_guard.serialized_init）
+        from app.core.schema_guard import serialized_init
+
+        with serialized_init(self.db_path):
+            self._initialize_locked()
+
+    def _initialize_locked(self) -> None:
+        # 幂等 DDL 的进程级去重：表已存在时跳过，省掉无谓的写锁获取
+        # （build_services 每个 pipeline 任务都会构造本 store）。
+        from app.core.schema_guard import already_initialized, mark_initialized
+
+        tables = ("paper_classification", "paper_tags")
+        if already_initialized(self.db_path, tables):
+            return
         with self._connect() as connection:
             connection.execute(
                 """
@@ -143,6 +157,7 @@ class ClassificationStore:
             connection.execute(
                 "CREATE INDEX IF NOT EXISTS idx_tags_type ON paper_tags(tag_type)"
             )
+        mark_initialized(self.db_path, tables)
 
     # ---------------------------- 写入 ---------------------------- #
 

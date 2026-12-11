@@ -1,0 +1,33 @@
+{
+  "catalog_version": "SCI-2025",
+  "title": "2025 年 SCI 期刊分区目录（JCR + 中科院）",
+  "publisher": "Clarivate JCR / 中科院文献情报中心分区表（由用户提供原始 CSV）",
+  "retrieved_at": "2026-12-05T03:39:53+00:00",
+  "applicable_from": 2025,
+  "applicable_to": 2025,
+  "systems": {
+    "jcr": {
+      "year": 2025,
+      "source_file": "jcr_2025.csv",
+      "source_file_sha256": "e9a0402f505264a796615bcec697f843af08dbce023ce67164c0f6f4709207c4",
+      "source_page": "https://www.webofscience.com/wos/jcr",
+      "entry_count": 22643,
+      "original_name": "JCR2025-UTF8.csv"
+    },
+    "cas": {
+      "year": 2025,
+      "source_file": "cas_2025.csv",
+      "source_file_sha256": "481224dca2cacc1cce49afb44c968d734c834e498e5ff054f15efb5a548789fc",
+      "source_page": "https://www.fenqubiao.com/",
+      "entry_count": 21772,
+      "original_name": "FQBJCR2025-UTF8.csv"
+    }
+  },
+  "notes": [
+    "JCR 分区来自 IF Quartile 字段（Q1~Q4），N/A 不参与判定；一篇期刊可按多个 WoS 类别给出不同分区。",
+    "中科院分区来自 FQB 分区表：大类分区为 1~4 区，Top 表示 Top 期刊；小类分区同理。",
+    "两套体系口径不同（JCR 按类别，中科院有大类/小类），不可混为一谈；结果分别给出。",
+    "等级来自目录条目匹配，不对单篇论文做主观评级；无法确认时返回 UNKNOWN/NOT_LISTED。",
+    "原始 CSV 随项目入库，元数据记录 SHA256，可逐字节复核来源。"
+  ]
+}

@@ -24,6 +24,7 @@ from contextlib import contextmanager
 
 import requests
 
+from app.llm import concurrency
 from app.llm.base import LLMError
 
 
@@ -35,34 +36,30 @@ REPEAT_LIMIT_MARK = "token repeat limit"
 #: 打断重复循环所用的重复惩罚。默认值 1.1 实测无法打断该循环。
 REPEAT_RETRY_PENALTY = 1.3
 
+#: 估算 prompt token 用的字符/token 比（实测 qwen3:4b 中英混合约 3.4）。
+CHARS_PER_TOKEN = 3.4
+#: 未显式设置 ``num_ctx`` 时用于守卫的上下文预算（实测 Ollama 服务端默认 ≈8192）。
+DEFAULT_CONTEXT_TOKENS = 8192
+#: 守卫余量：估算值超过预算的这个比例就拒绝，避免"刚好超一点"被静默截断。
+CONTEXT_GUARD_RATIO = 0.95
+
 
 # --------------------------------------------------------------------------- #
 # 本地并发闸门（6GB 显存保护）
 # --------------------------------------------------------------------------- #
-# 实测 RTX 3060 Laptop 6GB 下 qwen3:4b@16k 占用约 5.4GB，GPU 峰值 5727/6144MB，
-# **没有并发推理余量**。两个后台任务同时推理会直接 OOM 或把显存挤到 CPU offload。
-# 因此进程内默认只允许 1 个生成请求，其余排队（而不是失败）。
-# 注意：这是进程级限制；如果将来用多 worker 启动，需要改为跨进程信号量。
-_LOCAL_SLOTS = max(1, int(os.environ.get("PAPERFLOW_LOCAL_LLM_CONCURRENCY", "1") or 1))
-_QUEUE_TIMEOUT = float(os.environ.get("PAPERFLOW_LOCAL_LLM_QUEUE_TIMEOUT", "600") or 600)
-_LOCAL_SEMAPHORE = threading.BoundedSemaphore(_LOCAL_SLOTS)
+# 实现已提取到 app.llm.concurrency，让 ChatOllama（Agent / Memory / 旧 RAG 链路）
+# 能与 OllamaClient 共享**同一把**信号量——否则两条链路各自推理会并发 OOM。
+# 这里保留模块级名字作为薄适配：tests/test_llm_client.py 用 patch.object 覆盖它们。
+_LOCAL_SLOTS = concurrency.LOCAL_SLOTS
+_QUEUE_TIMEOUT = concurrency.QUEUE_TIMEOUT
+_LOCAL_SEMAPHORE = concurrency.SEMAPHORE
 
 
 @contextmanager
 def _local_slot():
     """获取本地生成槽位；超时抛可读错误（不静默失败）。"""
-    acquired = _LOCAL_SEMAPHORE.acquire(timeout=_QUEUE_TIMEOUT)
-    if not acquired:
-        raise OllamaError(
-            f"本地模型队列等待超过 {_QUEUE_TIMEOUT:.0f}s（并发上限 {_LOCAL_SLOTS}）；"
-            "请减少并发任务，或调大 PAPERFLOW_LOCAL_LLM_QUEUE_TIMEOUT",
-            retryable=False,
-            code="RATE_LIMITED",
-        )
-    try:
+    with concurrency.local_slot(semaphore=_LOCAL_SEMAPHORE, timeout=_QUEUE_TIMEOUT):
         yield
-    finally:
-        _LOCAL_SEMAPHORE.release()
 
 
 class OllamaError(LLMError):
@@ -114,10 +111,14 @@ class OllamaClient:
       qwen3:4b(Q4) ≈2.7GB + nomic ≈0.3GB + 8k KV ≈0.8GB，双模型常驻 <4GB，
       6GB 显存可容纳，因此驻留远优于默认 5 分钟后卸载。
       设 ``PAPERFLOW_OLLAMA_KEEP_ALIVE=``（空串）可禁用该参数、回退服务端默认。
-    - **num_ctx**：默认**不设置**。实测 24k 字符分析提示词 = 6,792 prompt tokens
-      且未发生截断（Ollama 返回 prompt_eval_count=6792 > 4096），说明模型默认
-      上下文足够；显式调大只会白白增加 KV 显存。如需覆盖可设
-      ``PAPERFLOW_OLLAMA_NUM_CTX``。
+    - **num_ctx**：默认**不设置**（交给服务端默认）。实测服务端默认 ≈8192：
+      32k 字符输入时 prompt_eval=8743，而 64k 字符时 prompt_eval=8194（**更低**），
+      证明超限输入被**静默截断**——模型基于被砍掉一半的提示词作答，输出偏离 schema
+      或直接幻觉，而调用方看到的是"模型答错了"。
+      因此本类在请求前做**输入长度守卫**：估算超预算就抛 ``BAD_REQUEST``，
+      宁可明确报错也不要静默截断。如需更大窗口可设 ``PAPERFLOW_OLLAMA_NUM_CTX``
+      （同时改变请求参数与守卫预算），或只调守卫预算用
+      ``PAPERFLOW_OLLAMA_CONTEXT_TOKENS``。
     - **连接复用**：每客户端一个 ``requests.Session``，本地回环省去每次 TCP 握手。
     """
 
@@ -146,6 +147,13 @@ class OllamaClient:
             self.keep_alive: str | None = keep_alive or None
             num_ctx = os.environ.get("PAPERFLOW_OLLAMA_NUM_CTX", "").strip()
             self.num_ctx: int | None = int(num_ctx) if num_ctx.isdigit() else None
+            # 输入长度守卫的预算：显式 num_ctx 优先，其次独立覆盖，最后按服务端默认估算
+            budget = os.environ.get("PAPERFLOW_OLLAMA_CONTEXT_TOKENS", "").strip()
+            self.context_budget: int = (
+                int(budget)
+                if budget.isdigit() and int(budget) > 0
+                else (self.num_ctx or DEFAULT_CONTEXT_TOKENS)
+            )
             # 连接复用：Session 的连接池线程安全性对本项目的低并发足够
             self._session = requests.Session()
 
@@ -181,6 +189,28 @@ class OllamaClient:
             repeat_penalty=repeat_penalty,
         ).text
 
+    def _guard_prompt_length(self, prompt: str) -> None:
+        """拒绝可能超出上下文窗口的输入（避免 Ollama 静默截断）。
+
+        Ollama 在输入超 ``num_ctx`` 时**不返回任何标志**：``OllamaResponse`` 只有
+        输出侧截断标志（``done_reason=length``）。实测 64k 字符输入时
+        ``prompt_eval=8194``，低于 32k 字符时的 8743——证明输入被截断，
+        而模型基于残缺提示词作答，输出偏离 schema 或幻觉，调用方无从察觉。
+
+        因此在**请求前**按字符数估算并拒绝：宁可明确报错，也不要静默降级。
+        """
+        estimated = len(prompt or "") / CHARS_PER_TOKEN
+        limit = self.context_budget * CONTEXT_GUARD_RATIO
+        if estimated > limit:
+            raise OllamaError(
+                f"输入超上下文上限：估算 {estimated:.0f} token > {limit:.0f}"
+                f"（预算 {self.context_budget} token）。"
+                "请缩短输入，或调大 PAPERFLOW_OLLAMA_NUM_CTX / "
+                "PAPERFLOW_OLLAMA_CONTEXT_TOKENS",
+                retryable=False,
+                code="BAD_REQUEST",
+            )
+
     def generate_detail(
         self,
         prompt: str,
@@ -203,6 +233,8 @@ class OllamaClient:
         """
         url = f"{self.base_url}/api/generate"
         wall_started = time.perf_counter()
+
+        self._guard_prompt_length(prompt)
 
         def build_payload(penalty: float | None) -> dict[str, Any]:
             options: dict[str, Any] = {"temperature": temperature}
@@ -238,8 +270,16 @@ class OllamaClient:
                 and repeat_penalty is None
                 and REPEAT_LIMIT_MARK in (exc.message or "")
             ):
+                # 首次尝试因服务端"重复循环"中止：先记失败用量，再重试。
+                # 此前重试写在 except 块内且没有自己的异常处理——重试再失败时
+                # 末尾的 _record_usage_error 不会执行，失败调用漏记 usage.jsonl。
+                self._record_usage_error(wall_started)
                 retry_started = time.perf_counter()
-                response = self._post(url, build_payload(REPEAT_RETRY_PENALTY), timeout)
+                try:
+                    response = self._post(url, build_payload(REPEAT_RETRY_PENALTY), timeout)
+                except OllamaError:
+                    self._record_usage_error(retry_started)
+                    raise
                 self._record_usage(response, retry_started, cache_hit=False, note="repeat-retry")
                 return response
             self._record_usage_error(wall_started)
@@ -494,10 +534,31 @@ class OllamaClient:
         except ValueError as exc:
             raise OllamaError(f"Ollama 响应不是合法 JSON：{response.text[:200]}") from exc
 
-    def is_available(self, timeout: float = 3.0) -> bool:
-        """探测服务是否在线（用于批量任务前的前置检查，不消耗模型算力）。"""
+    def is_available(self, timeout: float = 3.0, model: str | None = None) -> bool:
+        """探测服务是否在线（用于批量任务前的前置检查，不消耗模型算力）。
+
+        Args:
+            timeout: 探测超时（秒）。
+            model: 需要确认已拉取的模型名；None 表示只检查服务在线。
+                传入时会核对 ``/api/tags`` 返回的模型列表——
+                只查 HTTP 200 的话，Ollama 在线但模型未拉取时 health 仍报 "ok"，
+                而所有推理都会失败（用户困惑，且 /llm/preflight 需手动调用）。
+        """
         try:
             response = self._session.get(f"{self.base_url}/api/tags", timeout=timeout)
-            return response.status_code == 200
         except requests.exceptions.RequestException:
             return False
+        if response.status_code != 200:
+            return False
+        if not model:
+            return True
+        try:
+            payload = response.json() or {}
+        except ValueError:
+            return False
+        names = {
+            str(item.get("name") or "")
+            for item in (payload.get("models") or [])
+            if isinstance(item, dict)
+        }
+        return model in names or f"{model}:latest" in names

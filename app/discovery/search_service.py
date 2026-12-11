@@ -34,6 +34,7 @@ from .schemas import (
     SOURCE_ARXIV,
     SOURCE_CROSSREF,
     SOURCE_OPENALEX,
+    SOURCE_OPENREVIEW,
     SOURCE_SEMANTIC_SCHOLAR,
     FilterDrop,
     PaperMetadata,
@@ -101,6 +102,7 @@ class SearchService:
         from .arxiv_client import ArxivClient
         from .crossref import CrossrefClient
         from .openalex import OpenAlexClient
+        from .openreview_client import OpenReviewClient
         from .semantic_scholar import SemanticScholarClient
 
         factories = {
@@ -108,9 +110,22 @@ class SearchService:
             SOURCE_OPENALEX: OpenAlexClient,
             SOURCE_ARXIV: ArxivClient,
             SOURCE_CROSSREF: CrossrefClient,
+            SOURCE_OPENREVIEW: OpenReviewClient,
         }
 
         for name, factory in factories.items():
+            if (
+                name == SOURCE_SEMANTIC_SCHOLAR
+                and not self.config.s2_api_key
+                and not self.config.allow_s2_anonymous
+            ):
+                # 匿名池从本机实测立刻 429（无 Retry-After，退避无效）：
+                # 不再每次检索都白等 3 次退避，直接跳过并给出可操作提示。
+                self.notes.append(
+                    "Semantic Scholar 未配置 S2_API_KEY：匿名访问实测 HTTP 429，已跳过。"
+                    "配置 S2_API_KEY（或显式设置 PAPERFLOW_ALLOW_S2_ANONYMOUS=1）后可启用。"
+                )
+                continue
             try:
                 clients[name] = factory(self.config)
             except Exception as exc:  # pragma: no cover - 装配失败极少见
@@ -125,6 +140,7 @@ class SearchService:
         query: SearchQuery,
         save: bool = True,
         progress: ProgressCallback | None = None,
+        deadline: float | None = None,
     ) -> SearchResult:
         """执行一次完整检索。
 
@@ -132,6 +148,10 @@ class SearchService:
             query: 检索条件（构造时已做参数校验）。
             save: 是否把候选写入 ``data/candidates/``（默认 True）。
             progress: 进度回调（收到一行可读文本），用于 CLI 实时输出。
+            deadline: ``time.monotonic()`` 截止时刻。超过后**不再保存候选**。
+                用于 API 的同步超时场景：``_run_with_timeout`` 超时后 worker 线程
+                无法强制终止，会继续跑完；此时若仍写 ``data/candidates/*.json``，
+                用户重试就会产生重复候选文件（而非 POT-01）。
         """
         started = time.monotonic()
         cache_key = self._cache_key(query)
@@ -184,15 +204,22 @@ class SearchService:
             created_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         )
 
-        if save:
+        expired = deadline is not None and time.monotonic() > deadline
+        if expired:
+            notes.append("检索已超过调用方截止时间，跳过保存候选（避免重复候选文件）")
+
+        if save and not expired:
             path = self.store.save(result)
             self._emit(progress, f"[6/6] 候选已保存：{path}")
+        elif expired:
+            self._emit(progress, "[6/6] 已超过截止时间，跳过保存")
         else:
             self._emit(progress, "[6/6] 已跳过保存（--no-save）")
 
         elapsed = time.monotonic() - started
         self._emit(progress, f"完成，用时 {elapsed:.1f}s")
-        self._cache_put(cache_key, result)
+        if not expired:
+            self._cache_put(cache_key, result)
         return result
 
     # ---------------------------- 步骤实现 ---------------------------- #

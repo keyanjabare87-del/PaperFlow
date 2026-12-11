@@ -1,6 +1,6 @@
 """结构化事件日志与结果摘要（Phase 6）。
 
-可观测性链条：**Dify → FastAPI → Service → LangGraph → Ollama** 通过同一对
+可观测性链条：**前端 → FastAPI → Service → LangGraph → Ollama** 通过同一对
 ``request_id``（HTTP 中间件生成）/``task_id``（任务线程设置）串联：
 
 - FastAPI：中间件记 ``http.request``（含 request_id、路径、状态、耗时）；
@@ -111,7 +111,7 @@ def summarize_result(kind: str, result: dict[str, Any] | None) -> dict[str, Any]
             "failure_count": counts.get("failed"),
             "needs_review": len(result.get("needs_review") or []),
         }
-        return {k: v for k, v in summary.items() if v is not None}  # Dify 展示降噪
+        return {k: v for k, v in summary.items() if v is not None}  # 前端展示降噪
     if kind == "download":
         results = result.get("results") or []
         return {

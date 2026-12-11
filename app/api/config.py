@@ -74,7 +74,6 @@ class ApiSettings:
             "auth": "api_key" if self.api_key else "none",
             "task_workers": self.task_workers,
             "task_queue_max": self.task_queue_max,
-            "task_db": str(self.task_db),
             "search_timeout": self.search_timeout,
             "qa_timeout": self.qa_timeout,
             "log_level": self.log_level,

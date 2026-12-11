@@ -100,10 +100,13 @@ class ModelConfigService:
 
     def list_configs(self, *, kind: str | None = None, enabled_only: bool = False) -> dict[str, Any]:
         items = [item.public_dict() for item in self.store.list(kind=kind, enabled_only=enabled_only)]
+        stats = dict(self.store.stats())
+        # db_path 是服务器绝对路径，不该出现在 HTTP 响应里（安全边界）
+        stats.pop("db_path", None)
         return {
             "items": items,
             "total": len(items),
-            "stats": self.store.stats(),
+            "stats": stats,
             "providers": self._provider_catalog(),
         }
 
@@ -125,20 +128,11 @@ class ModelConfigService:
 
     @staticmethod
     def _provider_catalog() -> list[dict[str, Any]]:
-        return [
-            {
-                "provider": spec.name,
-                "label": spec.label,
-                "api_style": spec.api_style,
-                "default_base_url": spec.default_base_url,
-                "requires_key": spec.requires_key,
-                "supports_json_mode": spec.supports_json_mode,
-                "local": spec.local,
-                "default_api_version": spec.default_api_version,
-                "docs_url": spec.docs_url,
-            }
-            for spec in PROVIDER_SPECS.values()
-        ]
+        # 单一事实来源：供应商目录与能力声明都在 app.llm.providers，
+        # 这里不再复制一份字段（否则新增能力时两处必然漂移）。
+        from app.llm.providers import list_providers
+
+        return list_providers()
 
     # ---------------------------- 写入 ---------------------------- #
 

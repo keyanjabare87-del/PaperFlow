@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "kind": "candidate_search_result",
+  "storage_note": "候选论文记录：未下载 PDF、未写入本地文献库（papers 表）与向量库（Chroma）。如需入库，必须显式执行下载与解析流程。",
+  "run_id": "20261204-184337-graph-neural-network",
+  "summary": {
+    "run_id": "20261204-184337-graph-neural-network",
+    "created_at": "2026-12-04T10:43:46+00:00",
+    "query": {
+      "topic": "graph neural network",
+      "year_from": null,
+      "year_to": null,
+      "authors": [],
+      "venue": null,
+      "paper_type": null,
+      "limit": 3,
+      "sources": [
+        "semantic_scholar",
+        "openalex",
+        "arxiv",
+        "crossref"
+      ],
+      "open_access_only": false,
+      "min_citation_count": null,
+      "sort_by": "relevance"
+    },
+    "raw_count": 60,
+    "deduped_count": 56,
+    "returned_count": 3,
+    "dropped_count": 0,
+    "merge_count": 4,
+    "source_stats": [
+      {
+        "source": "semantic_scholar",
+        "fetched": 15,
+        "normalized": 15,
+        "requests_made": 3,
+        "elapsed_seconds": 8.16
+      },
+      {
+        "source": "openalex",
+        "fetched": 15,
+        "normalized": 15,
+        "requests_made": 1,
+        "elapsed_seconds": 2.42
+      },
+      {
+        "source": "arxiv",
+        "fetched": 15,
+        "normalized": 15,
+        "requests_made": 1,
+        "elapsed_seconds": 1.62
+      },
+      {
+        "source": "crossref",
+        "fetched": 15,
+        "normalized": 15,
+        "requests_made": 1,
+        "elapsed_seconds": 2.38
+      }
+    ],
+    "errors": [],
+    "notes": [],
+    "saved_pdf_count": 0
+  },
+  "merges": [
+    {
+      "kept_id": "C-22b252b6469d",
+      "kept_title": "Pitfalls of Graph Neural Network Evaluation",
+      "merged_ids": [
+        "C-22b252b6469d"
+      ],
+      "rule": "doi",
+      "fields_filled": [
+        "keywords",
+        "publication_type"
+      ]
+    },
+    {
+      "kept_id": "C-1fff07c0cfb6",
+      "kept_title": "Graph Neural Network for Traffic Forecasting: A Survey",
+      "merged_ids": [
+        "C-1fff07c0cfb6"
+      ],
+      "rule": "doi",
+      "fields_filled": [
+        "citation_count",
+        "keywords",
+        "license"
+      ]
+    },
+    {
+      "kept_id": "C-e5972fef2ae9",
+      "kept_title": "Heterogeneous Graph Neural Network",
+      "merged_ids": [
+        "C-e5972fef2ae9"
+      ],
+      "rule": "doi",
+      "fields_filled": [
+        "keywords"
+      ]
+    },
+    {
+      "kept_id": "C-78d016def1b8",
+      "kept_title": "The Graph Neural Network Model",
+      "merged_ids": [
+        "C-78d016def1b8"
+      ],
+      "rule": "doi",
+      "fields_filled": [
+        "keywords"
+      ]
+    }
+  ],
+  "drops": [],
+  "papers": [
+    {
+      "paper_id": "C-e9496b907ad4",
+      "title": "A Comprehensive Survey on Graph Neural Networks",
+      "authors": [
+        "Zonghan Wu",
+        "Shirui Pan",
+        "Fengwen Chen",
+        "Guodong Long",
+        "Chengqi Zhang",
+        "Philip S. Yu"
+      ],
+      "abstract": "Deep learning has revolutionized many machine learning tasks in recent years, ranging from image classification and video processing to speech recognition and natural language understanding. The data in these tasks are typically represented in the Euclidean space. However, there is an increasing number of applications, where data are generated from non-Euclidean domains and are represented as graphs with complex relationships and interdependency between objects. The complexity of graph data has imposed significant challenges on the existing machine learning algorithms. Recently, many studies on extending deep learning approaches for graph data have emerged. In this article, we provide a comprehensive overview of graph neural networks (GNNs) in data mining and machine learning fields. We propose a new taxonomy to divide the state-of-the-art GNNs into four categories, namely, recurrent GNNs, convolutional GNNs, graph autoencoders, and spatial-temporal GNNs. We further discuss the applications of GNNs across various domains and summarize the open-source codes, benchmark data sets, and model evaluation of GNNs. Finally, we propose potential research directions in this rapidly growing field.",
+      "year": 2020,
+      "doi": "10.1109/tnnls.2020.2978386",
+      "arxiv_id": null,
+      "source": "openalex",
+      "sources": [
+        "openalex"
+      ],
+      "source_ids": {
+        "openalex": "https://openalex.org/W2907492528"
+      },
+      "publication": "IEEE Transactions on Neural Networks and Learning Systems",
+      "paper_url": "https://doi.org/10.1109/tnnls.2020.2978386",
+      "pdf_url": "https://arxiv.org/pdf/1901.00596",
+      "pdf_url_source": "openalex",
+      "license": null,
+      "is_open_access": true,
+      "citation_count": 16241,
+      "publication_type": "review",
+      "venue_hint": null,
+      "keywords": [
+        "graph neural networks",
+        "graph data",
+        "non-Euclidean data",
+        "recurrent graph neural networks",
+        "graph convolutional networks",
+        "graph autoencoder",
+        "spatio-temporal graph neural networks",
+        "benchmark dataset"
+      ],
+      "in_library": true,
+      "rank_score": 0.92,
+      "rank_signals": {
+        "relevance": 1.0,
+        "citations": 1.0,
+        "recency": 0.6,
+        "accessibility": 1.0
+      },
+      "field_conflicts": {},
+      "fetched_at": "2026-12-04T10:43:40+00:00"
+    },
+    {
+      "paper_id": "C-1fff07c0cfb6",
+      "title": "Graph Neural Network for Traffic Forecasting: A Survey",
+      "authors": [
+        "Wei-Wei Jiang",
+        "Jiayun Luo"
+      ],
+      "abstract": "Traffic forecasting is important for the success of intelligent transportation systems. Deep learning models, including convolution neural networks and recurrent neural networks, have been extensively applied in traffic forecasting problems to model spatial and temporal dependencies. In recent years, to model the graph structures in transportation systems as well as contextual information, graph neural networks have been introduced and have achieved state-of-the-art performance in a series of traffic forecasting problems. In this survey, we review the rapidly growing body of research using different graph neural networks, e.g. graph convolutional and graph attention networks, in various traffic forecasting problems, e.g. road traffic flow and speed forecasting, passenger flow forecasting in urban rail transit systems, and demand forecasting in ride-hailing platforms. We also present a comprehensive list of open data and source resources for each problem and identify future research directions. To the best of our knowledge, this paper is the first comprehensive survey that explores the application of graph neural networks for traffic forecasting problems. We have also created a public GitHub repository where the latest papers, open data, and source resources will be updated.",
+      "year": 2021,
+      "doi": "10.1016/j.eswa.2022.117921",
+      "arxiv_id": "2101.11174",
+      "source": "semantic_scholar",
+      "sources": [
+        "semantic_scholar",
+        "openalex"
+      ],
+      "source_ids": {
+        "semantic_scholar": "bad3534cc797606d1fe3cb09713407783e77cac4",
+        "openalex": "https://openalex.org/W3123909522"
+      },
+      "publication": "Expert systems with applications",
+      "paper_url": "https://www.semanticscholar.org/paper/bad3534cc797606d1fe3cb09713407783e77cac4",
+      "pdf_url": "https://arxiv.org/pdf/2101.11174",
+      "pdf_url_source": "semantic_scholar",
+      "license": "cc-by",
+      "is_open_access": true,
+      "citation_count": 1784,
+      "publication_type": "journal-article",
+      "venue_hint": null,
+      "keywords": [
+        "Computer Science",
+        "traffic prediction",
+        "graph neural networks",
+        "graph convolutional networks",
+        "graph attention networks",
+        "traffic speed prediction",
+        "passenger demand forecasting",
+        "urban rail transit",
+        "intelligent transportation systems",
+        "open data"
+      ],
+      "in_library": false,
+      "rank_score": 0.8764,
+      "rank_signals": {
+        "relevance": 1.0,
+        "citations": 0.7722,
+        "recency": 0.6667,
+        "accessibility": 1.0
+      },
+      "field_conflicts": {
+        "year": {
+          "kept": 2021,
+          "dropped": [
+            2022
+          ],
+          "from": "semantic_scholar"
+        },
+        "publication_type": {
+          "kept": "journal-article",
+          "dropped": [
+            "review"
+          ],
+          "from": "semantic_scholar"
+        }
+      },
+      "fetched_at": "2026-12-04T10:43:45+00:00"
+    },
+    {
+      "paper_id": "C-a8a7f8fd8700",
+      "title": "Graph Neural Network-Based Anomaly Detection in Multivariate Time Series",
+      "authors": [
+        "Ai-Lin Deng",
+        "Bryan Hooi"
+      ],
+      "abstract": "Given high-dimensional time series data (e.g., sensor data), how can we detect anomalous events, such as system faults and attacks? More challengingly, how can we do this in a way that captures complex inter-sensor relationships, and detects and explains anomalies which deviate from these relationships? Recently, deep learning approaches have enabled improvements in anomaly detection in high-dimensional datasets; however, existing methods do not explicitly learn the structure of existing relationships between variables, or use them to predict the expected behavior of time series. Our approach combines a structure learning approach with graph neural networks, additionally using attention weights to provide explainability for the detected anomalies. Experiments on two real-world sensor datasets with ground truth anomalies show that our method detects anomalies more accurately than baseline approaches, accurately captures correlations between sensors, and allows users to deduce the root cause of a detected anomaly.",
+      "year": 2021,
+      "doi": "10.1609/aaai.v35i5.16523",
+      "arxiv_id": "2106.06947",
+      "source": "semantic_scholar",
+      "sources": [
+        "semantic_scholar"
+      ],
+      "source_ids": {
+        "semantic_scholar": "21d2742e38f7167354dafcf7f565d3894b31d008"
+      },
+      "publication": "AAAI Conference on Artificial Intelligence",
+      "paper_url": "https://www.semanticscholar.org/paper/21d2742e38f7167354dafcf7f565d3894b31d008",
+      "pdf_url": "https://doi.org/10.1609/aaai.v35i5.16523",
+      "pdf_url_source": "semantic_scholar",
+      "license": null,
+      "is_open_access": true,
+      "citation_count": 1739,
+      "publication_type": "journal-article",
+      "venue_hint": null,
+      "keywords": [
+        "Computer Science"
+      ],
+      "in_library": false,
+      "rank_score": 0.8757,
+      "rank_signals": {
+        "relevance": 1.0,
+        "citations": 0.7696,
+        "recency": 0.6667,
+        "accessibility": 1.0
+      },
+      "field_conflicts": {},
+      "fetched_at": "2026-12-04T10:43:45+00:00"
+    }
+  ]
+}

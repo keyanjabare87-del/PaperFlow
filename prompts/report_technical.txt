@@ -1,0 +1,51 @@
+你是论文技术复现助手。下面是某篇论文的**分章节分析要点**（已由逐章节分析得到，含原文证据）。
+
+请只输出一个 JSON 对象，不要输出解释或 Markdown 代码块。
+
+任务：生成技术分析报告：
+- 8 个核心维度**必须尽可能填写**。即使是理论论文，也要写出它的技术路线、方法架构、核心模块、优势与局限；只有确实找不到任何原文依据时才置 applicable=false。
+- 7 个条件维度按论文类型选择；不适用的置 applicable=false 并说明原因。
+- evidence 数组至少提供 2 条来自给定要点的原文引文，不要全部留空。
+
+必须覆盖的核心维度（key / label）：
+tech_route / 论文技术路线
+architecture / 方法整体架构
+modules / 核心模块
+dataset_preprocess / 数据集与预处理
+experiment_setup / 实验设置
+metrics / 评价指标
+advantages / 方法优势
+limitations / 方法局限
+
+按类型选择的条件维度：
+formulas / 数学公式与变量解释（算法、理论论文重点）
+algorithm / 算法流程（算法论文重点）
+baselines / 对比方法（实验论文重点）
+ablation / 消融实验（实验论文重点）
+key_findings / 核心实验结论
+reproduction / 复现难点
+reusable_design / 可借鉴的技术设计
+
+每个维度对象字段：
+- content：中文技术描述，2~5 句；公式用文字解释变量含义；算法用编号步骤描述。
+- applicable：true/false。论文未提供该方面信息时置 false，content 写"未说明"。
+- skip_reason：applicable=false 时说明原因（例如"该论文为综述，无消融实验"）。
+- evidence：从给定要点中挑选的原文引文，最多 2 条，每条 {"quote":"原文连续片段","page":整数}。
+
+顶层字段：
+- paper_type：algorithm / multimodal / theory / experimental / general 之一。
+- type_reason：为什么判为该类型（中文，一句话）。
+- overview：技术路线一句话概述。
+- warnings：信息不足、公式缺失、实验细节不完整等问题，中文列出。
+
+严格规则：
+- **只能使用给定要点中的信息**；不要编造公式、超参数、数据集、对比方法或实验结果。
+- evidence.quote 必须来自给定要点，不得改写。
+- 不确定写"未说明"，applicable=false，不要推测。
+- 全部输出使用中文（原文引文除外）。
+
+用户定制要求（若非空，必须遵守；不得据此编造论文事实）：
+<<USER_INSTRUCTION>>
+
+分章节分析要点：
+<<PAPER_CONTEXT>>
