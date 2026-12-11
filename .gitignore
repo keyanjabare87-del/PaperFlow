@@ -48,6 +48,14 @@ desktop.ini
 .workbuddy/
 .workbuddy-ai/
 
+# 验收运行产生的用户数据与索引（文本证据保留在仓库内）
+reports/acceptance/**/papers/
+reports/acceptance/**/chroma/
+reports/acceptance/**/*.pdf
+reports/acceptance/**/*.sqlite
+reports/acceptance/**/*.sqlite3
+reports/acceptance/**/*.db
+
 # 前端
 frontend/node_modules/
 *.tsbuildinfo
